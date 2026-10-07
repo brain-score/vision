@@ -55,3 +55,11 @@ class TestImagenetC_Category:
         candidate = Static()
         scores = [benchmark(candidate) for benchmark in benchmarks]
         assert all([np.mean(score) == approx(0) for score in scores])
+
+
+def test_local_stimulus_directory_env(monkeypatch):
+    from brainscore_vision.benchmarks.imagenet_c import benchmark
+    monkeypatch.delenv(benchmark.STIMULUS_DIRECTORY_ENV, raising=False)
+    assert benchmark.local_stimulus_directory() == '/mnt/brainscore-ami/imagenet-c-brainscore-stimuli/'
+    monkeypatch.setenv(benchmark.STIMULUS_DIRECTORY_ENV, '/local/imagenet-c/')
+    assert benchmark.local_stimulus_directory() == '/local/imagenet-c/'

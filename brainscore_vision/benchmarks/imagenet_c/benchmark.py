@@ -16,6 +16,12 @@ from brainscore_vision.model_interface import BrainModel
 
 _logger = logging.getLogger(__name__)
 LOCAL_STIMULUS_DIRECTORY = '/mnt/brainscore-ami/imagenet-c-brainscore-stimuli/'
+STIMULUS_DIRECTORY_ENV = 'BRAINSCORE_IMAGENET_C_DIR'
+
+
+def local_stimulus_directory() -> str:
+    return os.environ.get(STIMULUS_DIRECTORY_ENV) or LOCAL_STIMULUS_DIRECTORY
+
 
 BIBTEX = """@ARTICLE{Hendrycks2019-di,
    title         = "Benchmarking Neural Network Robustness to Common Corruptions
@@ -97,7 +103,7 @@ class Imagenet_C_Category(BenchmarkBase):
         try:
             _logger.debug(f'Loading local Imagenet-C {self.noise_category}')
             category_path = os.path.join(
-                LOCAL_STIMULUS_DIRECTORY,
+                local_stimulus_directory(),
                 f'stimulus_imagenet_c_{self.noise_category}'
             )
             loader = SampledStimulusSetLoader(

@@ -28,6 +28,22 @@ class PytorchWrapperFixed(PytorchWrapper):
         hook = layer.register_forward_hook(hook_function)
         return hook
 
+class VisionTower(torch.nn.Module):
+    """CLIP's vision tower under the name ``vision_model`` on every transformers release.
+
+    Transformers 5 drops that level from ``CLIPVisionModel``; inside ``CLIPModel`` the
+    tower keeps it, so the registered layer names (``vision_model.encoder.layers.N``)
+    and the forward stay those of ``CLIPVisionModel`` on 4.x.
+    """
+
+    def __init__(self, identifier):
+        super().__init__()
+        self.vision_model = CLIPModel.from_pretrained(identifier).vision_model
+
+    def forward(self, pixel_values):
+        return self.vision_model(pixel_values=pixel_values)
+
+
 def get_model_list():
   return ['model-lecs-v1.0.1']
 
@@ -39,7 +55,7 @@ def get_model(name):
     # names, moving the default from PIL to torchvision and shifting pixels.
     processor = CLIPProcessor.from_pretrained('openai/clip-vit-base-patch32')
     processor = pin_image_processor(processor, 'openai/clip-vit-base-patch32')
-    model = CLIPVisionModel.from_pretrained('openai/clip-vit-base-patch32')
+    model = VisionTower('openai/clip-vit-base-patch32')
     preprocessing = functools.partial(load_preprocess_images, processor=processor, image_size=image_size)
     wrapper = PytorchWrapperFixed(identifier=name, model=model, preprocessing=preprocessing)
     #wrapper = PytorchWrapper(identifier='model-lecs', model=model, preprocessing=preprocessing)

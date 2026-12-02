@@ -68,7 +68,17 @@ def load_benchmark(identifier: str) -> Benchmark:
 def load_model(identifier: str) -> BrainModel:
     import_plugin('brainscore_vision', 'models', identifier)
 
-    return model_registry[identifier]()
+    model = model_registry[identifier]()
+    activations_model = getattr(model, 'activations_model', model)
+    extractor = getattr(activations_model, '_extractor', None)
+    if extractor is not None:
+        from brainscore_vision.model_helpers.activations.core import ActivationsExtractorHelper
+
+        if isinstance(extractor, ActivationsExtractorHelper):
+            # The registry identifies the plugin that supplied this model.
+            # Wrapper names are not necessarily unique across plugins.
+            extractor._registered_model_identifier = identifier
+    return model
 
 
 def load_model_bibtex(identifier: str) -> Union[str, None]:

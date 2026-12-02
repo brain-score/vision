@@ -121,6 +121,10 @@ def probe_preprocessing_resolution(preprocess, probe_paths=None):
 
 
 class ActivationsExtractorHelper:
+    # Bound by load_model for registered plugins. Standalone wrappers retain
+    # their own identifier, including its use in returned assemblies.
+    _registered_model_identifier = None
+
     def __init__(self, get_activations, preprocessing, identifier=False, batch_size=Defaults.batch_size):
         """
         :param identifier: an activations identifier for the stored results file. False to disable saving.
@@ -193,7 +197,8 @@ class ActivationsExtractorHelper:
         # otherwise -- so the returned assembly is unaffected. Either is None
         # when a revision was required but unresolvable, which means this
         # request must not be cached at all.
-        cache_identifier = model_cache_identifier(self.identifier) if self.identifier else None
+        model_identifier = self._registered_model_identifier or self.identifier
+        cache_identifier = model_cache_identifier(model_identifier) if self.identifier else None
         cache_stimuli_identifier = (stimulus_set_cache_identifier(stimuli_identifier)
                                     if stimuli_identifier else None)
         if cache_identifier and cache_stimuli_identifier:

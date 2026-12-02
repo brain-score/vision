@@ -1,0 +1,6 @@
+{
+    "V1": "features.layer3.0.relu@1",
+    "V2": "features.layer3.1.relu@3",
+    "V4": "features.layer3.2.relu@1",
+    "IT": "features.layer4.0.relu@3"
+}

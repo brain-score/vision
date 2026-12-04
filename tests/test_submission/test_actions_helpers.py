@@ -34,11 +34,13 @@ def test_get_pr_head_pull_request_event(monkeypatch):
     monkeypatch.setenv('GITHUB_HEAD_REF', PR_BRANCH_NAME)
     assert get_pr_head_from_github_event() == PR_BRANCH_NAME
 
-def test_get_statuses_result_len():
+def test_get_statuses_result_len(mocker):
+    # A stand-in for the request, not a live call: GitHub returns no status for an old commit.
+    rows = [{'context': 'Vision Unittests, Plugins', 'state': 'success', 'updated_at': '2026-02-10T19:32:19Z'}]
+    mocker.patch('brainscore_vision.submission.actions_helpers.requests.get',
+                 return_value=mocker.Mock(status_code=200, json=lambda: rows))
     data = get_data(f"{BASE_URL}/statuses/{PR_HEAD_SHA}")
-    # GitHub does not keep the statuses of an old commit, so the list can be empty.
-    # Each entry that exists must be well-formed.
-    assert isinstance(data, list)
+    assert len(data) >= 1
     assert all('context' in entry and 'state' in entry for entry in data)
 
 def test_get_statuses_result():

@@ -5,6 +5,7 @@ and ``look_at`` calls a legacy benchmark makes. A legacy benchmark that is
 given the adapter directly calls ``look_at`` on it and gets the same calls.
 """
 
+from pathlib import Path
 from typing import Any, Dict, List, Set
 
 from brainscore_core.compatibility import ExecutionNotFeasibleError
@@ -172,7 +173,11 @@ class VisionModelAdapter(Subject):
         """
         _shared_labels(task, self.identifier, 'behavior:choice')
         if task.fitting_stimuli is None:
-            self.start_task('label', list(task.response.labels))
+            # The 1000 ImageNet synsets are the legacy label set 'imagenet' (core's facade
+            # names them for start_task('label', 'imagenet')): the legacy model runs its own
+            # ImageNet task, as on a legacy benchmark.
+            labels = list(task.response.labels)
+            self.start_task('label', 'imagenet' if labels == _imagenet_synsets() else labels)
             answer = lambda rows: _choice_from_labels(rows, task.response.labels)
         else:
             self.start_task(_legacy_choice_task(task))
@@ -302,6 +307,13 @@ def _exact(value):
     if isinstance(value, np.generic):
         return ('scalar', value.dtype.str, value.tobytes())
     return (type(value).__name__, value)
+
+
+def _imagenet_synsets():
+    """The 1000 ImageNet synsets of the legacy label set 'imagenet', in the legacy order."""
+    import brainscore_vision
+    folder = Path(brainscore_vision.__file__).parent / 'model_helpers' / 'brain_transformation'
+    return (folder / 'imagenet_classes.txt').read_text().split()
 
 
 def _shared_labels(task, identifier, channel):

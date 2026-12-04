@@ -153,6 +153,27 @@ def test_the_old_label_metrics_give_the_identical_number(tmp_path):
     np.testing.assert_array_equal(new_score.attrs['raw'].values, old_score.attrs['raw'].values)
 
 
+def test_the_imagenet_label_task_through_the_facade_gives_the_old_answer(tmp_path):
+    """ImageNet-top1, ImageNet-C and ObjectNet send start_task('label', 'imagenet'): core's
+    facade asks a choice among the 1000 synsets, and the adapter gives the old model its own
+    'imagenet' task, so the old answer and the old accuracy are unchanged."""
+    import xarray as xr
+    from brainscore_core.legacy_facade import LegacyBenchmarkFacade
+    from brainscore_vision.metrics.accuracy.metric import Accuracy
+    table = stimuli(tmp_path)
+    old = label_model('tiny-imagenet-plain')
+    old.start_task('label', 'imagenet')
+    expected = old.look_at(table)
+    facade = LegacyBenchmarkFacade(VisionModelAdapter(label_model('tiny-imagenet-facade')), visual_degrees=8)
+    facade.start_task('label', 'imagenet')
+    received = facade.look_at(table)
+    assert len(facade._task.response.labels) == 1000
+    np.testing.assert_array_equal(received.values, expected.values)
+    xr.testing.assert_identical(received, expected)
+    truth = np.array(expected.values[0][::-1])
+    assert float(Accuracy()(received, truth)) == float(Accuracy()(expected, truth))
+
+
 def test_a_subject_without_a_choice_output_is_refused_on_a_label_task(tmp_path):
     from brainscore_core.compatibility import CompatibilityError
     from brainscore_core.legacy_facade import LegacyBenchmarkFacade
@@ -168,11 +189,9 @@ def test_a_subject_without_a_choice_output_is_refused_on_a_label_task(tmp_path):
         facade.look_at(stimuli(tmp_path))
 
 
-def test_the_imagenet_label_task_and_odd_one_out_stay_on_bare_behavior():
+def test_odd_one_out_stays_on_bare_behavior():
     from brainscore_core.legacy_facade import LegacyBenchmarkFacade
     facade = LegacyBenchmarkFacade(VisionModelAdapter(label_model()), visual_degrees=8)
-    facade.start_task('label', 'imagenet')
-    assert facade._task.response is None and facade._task.task_type == 'label'
     facade.start_task('odd_one_out')
     assert facade._task.response is None
 

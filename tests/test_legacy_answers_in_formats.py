@@ -439,8 +439,8 @@ def test_an_old_benchmark_that_asks_several_trials_of_each_image_receives_the_ol
     assert len(answer['presentation']) == 10 * len(shown)
 
     session = stimulus_session(shown, ['behavior:probabilities'],
-                               TaskContext(response=Choice(['left', 'right']), fitting_stimuli=fit),
-                               settings=settings)
+                               TaskContext(response=Choice(['left', 'right']), fitting_stimuli=fit))
+    session._settings = settings            # as the legacy facade sets it
     VisionModelAdapter(_trial_model('trials-session')).participate(session)
     stored = session.collect('behavior:probabilities')
     assert set(stored['response_state'].values) == {'missing'}

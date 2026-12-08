@@ -1,2 +1,2 @@
 # Unpublished v2 core, pinned for standalone CI and documentation builds.
-brainscore-core @ git+https://github.com/brain-score/core.git@555941fa419ef3747e7fabde7b72fb300e385301
+brainscore-core @ git+https://github.com/brain-score/core.git@bdad91226b06e24dde7ff70e4640b3e48c2bfd85

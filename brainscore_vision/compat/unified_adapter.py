@@ -12,12 +12,8 @@ from brainscore_core.compatibility import ExecutionNotFeasibleError
 from brainscore_core.contract import Subject, TaskContext
 from brainscore_core.legacy_facade import fitted_labels
 from brainscore_core.streaming import StreamEvent
-from brainscore_core.streaming_helpers import (
-    declared_only,
-    drain_session_inputs,
-    measurement_settings,
-    session_stimuli,
-)
+from brainscore_core.streaming_helpers import drain_session_inputs, session_stimuli
+from brainscore_core.session_drivers import declared_only, measurement_settings
 
 
 class VisionModelAdapter(Subject):
@@ -332,8 +328,7 @@ def _legacy_choice_task(task):
     with the fitting settings of the task (``metadata['task_settings']``, as an old benchmark
     passed them to ``start_task``)."""
     return TaskContext(task_type='probabilities', fitting_stimuli=task.fitting_stimuli,
-                       label_set=list(task.response.labels), instruction=task.instruction,
-                       metadata=dict(task.metadata))
+                       instruction=task.instruction, metadata=dict(task.metadata))
 
 
 def _presentation_columns(assembly):

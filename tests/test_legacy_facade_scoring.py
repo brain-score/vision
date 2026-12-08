@@ -151,7 +151,7 @@ def test_participate_only_subject_runs_a_legacy_benchmark(monkeypatch):
     assert score.attrs['output'].sizes['presentation'] == 2
     session, = subject.sessions
     assert session.time_bins == [(70, 170)]
-    assert session.settings['number_of_trials'] == 4
+    assert session._settings['number_of_trials'] == 4
 
 
 class _NoFieldSubject(_NativeSubject):

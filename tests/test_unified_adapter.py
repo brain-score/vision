@@ -150,7 +150,7 @@ class TestVisionAdapterProcess:
         stimuli = _vision_stimulus_set()
         legacy = _make_legacy_model(region_layer_map={'IT': 'layer4'})
         session = stimulus_session(stimuli, ('neural:IT',), time_bins=[(50, 100)])
-        session.settings = {'number_of_trials': 3}
+        session._settings = {'number_of_trials': 3}
         VisionModelAdapter(legacy).participate(session)
         legacy.start_recording.assert_called_once_with('IT', [(50, 100)])
         legacy.look_at.assert_called_once()
@@ -202,7 +202,7 @@ class TestVisionAdapterProcess:
         stimuli['sentence'] = ['a cat', 'a dog']
         legacy = _make_legacy_model(region_layer_map={'IT': 'layer4'})
         session = stimulus_session(stimuli, ('neural:IT',))
-        session.settings = {'number_of_trials': 2, 'require_variance': True}
+        session._settings = {'number_of_trials': 2, 'require_variance': True}
         VisionModelAdapter(legacy).participate(session)
         args, kwargs = legacy.look_at.call_args
         assert legacy.look_at.call_count == 1
@@ -235,7 +235,6 @@ class TestVisionAdapterStartTask:
         ctx = TaskContext(
             task_type='probabilities',
             fitting_stimuli=fitting,
-            label_set=['cat', 'dog'],
         )
 
         adapter.start_task(ctx)
@@ -985,8 +984,8 @@ def test_the_choice_routes_forward_the_trial_count_and_the_variance_request(chan
     legacy = _RecordsLookAt(['real', 'pseudo', 'real'])
     task = TaskContext(response=Choice(['real', 'pseudo']),
                        fitting_stimuli=_choice_stimuli() if fitting else None)
-    session = stimulus_session(_choice_stimuli(), [channel], task,
-                               settings={'number_of_trials': 3, 'require_variance': True})
+    session = stimulus_session(_choice_stimuli(), [channel], task)
+    session._settings = {'number_of_trials': 3, 'require_variance': True}     # as the legacy facade sets it
     VisionModelAdapter(legacy).participate(session)
     assert legacy.looks == [{'number_of_trials': 3, 'require_variance': True}]
 

@@ -328,8 +328,7 @@ def _legacy_choice_task(task):
     with the fitting settings of the task (``metadata['task_settings']``, as an old benchmark
     passed them to ``start_task``)."""
     return TaskContext(task_type='probabilities', fitting_stimuli=task.fitting_stimuli,
-                       label_set=list(task.response.labels), instruction=task.instruction,
-                       metadata=dict(task.metadata))
+                       instruction=task.instruction, metadata=dict(task.metadata))
 
 
 def _presentation_columns(assembly):

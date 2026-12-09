@@ -1,57 +1,494 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Rajalingham2018-i2n:
-        stimulus_set:
-            num_stimuli: 240
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.1024
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/rajalingham2018
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: behavioral
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/rajalingham2018
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: i2n
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/i1i2
-            extra_notes: null
-    Rajalingham2018public-i2n:
-        stimulus_set:
-            num_stimuli: 2160
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.9206
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/rajalingham2018
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: behavioral
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/rajalingham2018
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: i2n
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/i1i2
-            extra_notes: null
+  Rajalingham2018-i2n:
+    common:
+      dataset: Rajalingham2018
+      benchmark_version: 2
+      date_added: 2019-04-19 (migrated 2024-01-04)
+      citation: Rajalingham et al. 2018, J Neurosci
+      citation_description: Rajalingham R*, Issa EB*, Bashivan P, Kar K, Schmidt K,
+        DiCarlo JJ (2018). Large-scale, high-resolution comparison of the core visual
+        object recognition behavior of humans, monkeys, and state-of-the-art deep
+        artificial neural networks. bioRxiv 240614 (posted 12 Feb 2018); published
+        J. Neurosci. 38(33):7255-7269.
+      doi: 10.1101/240614 (bioRxiv)
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (image-level object discrimination consistency,
+        i2n)
+      data_public: 'no'
+      data_public_description: 'No for the scored data: the benchmark scores against
+        the private 240-image assembly ''Rajalingham2018.private'' (tests marked private_access).
+        Only the 2160-image fitting set is public (used for readout fitting and the
+        Rajalingham2018public-i2n variant). metadata.yaml nonetheless lists data_publicly_available:
+        true.'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: Not stated (code reference only)
+      data_normalized_description: Code lines are metric.py:153-161,180-182@182c5d8.
+      metric_type: I2n, Pearson r
+      metric_reference: Rajalingham et al. 2018 (J. Neurosci.)
+      summary: Online humans discriminated rendered objects; model image-level pattern
+        (I2n) correlated with humans.
+      summary_description: About 1,500 online volunteers on Amazon Mechanical Turk
+        each saw a briefly flashed (100 ms) rendered 3D object, one of 24, on a random
+        natural background and then clicked which of two object pictures matched it.
+        Pooling their roughly 0.9 million trials, the authors measured for each image
+        and each possible wrong alternative how well people told them apart, after
+        removing the average difficulty of that object pair (B.I2n). Brain-Score trains
+        a linear readout on a model's features using 2,160 other images, collects
+        its object probabilities for the 240 heavily tested images, and builds the
+        same image-by-alternative pattern. The model's score is the correlation between
+        its pattern and the human pattern, divided by the square root of how well
+        two random halves of the human data agree.
+      overall_confidence: high
+      stimulus_count: 240
+    image_level:
+      consistency_metric: I2n d', Pearson r
+      consistency_metric_description: 'B.I2n: per image x distractor-object d'' (z(hit
+        rate) - z(false-alarm rate)), with the mean over images of the same target-distractor
+        pair subtracted; 240 images x 23 distractors = 5520 values (shown as 240x24
+        matrices in the paper), compared by Pearson r. Brain-Score clips d'' at +/-5
+        and computes the false-alarm rate per object then averages, whereas the paper
+        used the flat vector over distractor images.'
+      human_human_ceiling: 0.4786
+      human_human_ceiling_description: 'Paper: a held-out pool of 5 MTurk subjects
+        vs the 1472-subject pooled human gave noise-adjusted B.I2n human-consistency
+        0.77 (pooled monkey 0.75). Brain-Score (computed): raw split-half Pearson
+        r of pooled-human I2n = 0.4786 (metric test; benchmark test asserts 0.479
+        +/- 0.0064), error 0.00537, not Spearman-Brown corrected; its square root
+        is the score divisor.'
+    subjects:
+      number_of_subjects: 1472
+      number_of_subjects_description: 'Humans: 1472 MTurk subjects in the pooled human
+        (Methods also states 1476 recruited; the 4-subject gap is unexplained) plus
+        5 separately recruited held-out subjects. Monkeys: 5 adult male rhesus macaques
+        (not used by Brain-Score). Brain-Score uses the pooled human data only.'
+      trials_per_subject: '~150 (held-out: 53,097)'
+      species_of_subject: human
+      species_of_subject_description: Human (Homo sapiens, MTurk workers) - the data
+        Brain-Score uses; paper also tests rhesus macaques (Macaca mulatta), not used
+        by this benchmark
+      subject_expertise: naive
+      subject_expertise_description: 'Humans: naive online workers, never explicitly
+        trained on the tasks; monkeys: extensively trained on the match-to-object
+        rule and on the 24 objects with separate training images'
+      age_range: 'Not stated (monkeys: adult)'
+      exclusion_criteria: Not stated
+      compensation_or_reward: Not stated (humans); juice (monkeys)
+    experimental_paradigm:
+      paradigm: 2-AFC match-to-sample object recognition
+      paradigm_tags:
+      - 2afc
+      - match-to-sample
+      response_format: Two-image match-to-sample (click/touch)
+      number_of_response_options: 2
+      number_of_response_options_description: 2 per trial (target and distractor,
+        drawn from 24 objects; 276 pairs)
+      response_modality: Mouse click; touchscreen (monkeys)
+      instructions: Report foreground object identity
+      feedback: 'no'
+      feedback_description: 'Humans: no feedback; monkeys: yes (juice for correct,
+        timeout for incorrect)'
+      practice_trials: Not stated (humans); monkeys trained
+    stimulus_presentation:
+      presentation_duration: 100
+      presentation_duration_description: 100 ms test image (after 500 ms central fixation
+        point) for humans and monkeys
+      masking: false
+      masking_description: No mask described (not explicitly stated); the two choice
+        images appear immediately after the test image is extinguished
+      response_window: Up to 1000 ms (humans); monkeys Not stated
+      viewing_conditions: 'Online MTurk (monkeys: tablet)'
+      visual_degrees: null
+      visual_degrees_description: 'Humans: estimated 6-8 deg; monkeys: ~6 deg; Brain-Score
+        uses 8 deg'
+      visual_degrees_brainscore: 8°
+      trial_order: Random, tasks interleaved
+      condition_manipulation: None; 24 objects, random view params
+    measurements:
+      dependent_measures: Binary choice → d' signatures
+      dependent_measures_description: Binary choice per trial (chosen object; correct
+        = choice equals sample object), converted to hit and false-alarm rates and
+        d' signatures (B.O1, B.O2, B.I1n, B.I2n); Brain-Score uses I2n
+      dependent_measures_brainscore: I2n
+      reaction_time_recorded: Not stated
+      confidence_recorded: Not stated
+      confidence_recorded_description: Not stated (no confidence report described;
+        responses are a single click on one of two images)
+      trials_per_image: 1424 ± 70 (primary images)
+      trials_per_subject_per_image: 1.5 ± 2.0 (pooled humans)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: ~1424 trials per image (pooled)
+        number_of_trials_total: '>1 million (incl. monkeys)'
+        number_of_stimuli_with_repeats: 240 test images (all 2400 repeated)
+        number_of_trials_per_subject: ~150 pooled; 53,097 held-out
+      noise:
+        noise_ceiling_method: Split-half trials, no Spearman-Brown
+        noise_ceiling_method_description: 'Split-half trial reliability: trials randomly
+          split into two equal halves, signature computed per half, Pearson r between
+          halves; human-consistency = r(model,human)/sqrt(r_model,model x r_human,human);
+          no Spearman-Brown since both use half data; 10 random splits. Primate zone
+          lower bound from extrapolated infinite monkey pool.'
+        paper_reported_reliability: Not stated (raw); adj. consistency 0.77
+        paper_reported_reliability_description: 'Raw human split-half reliability
+          of B.I2n not reported numerically. Reported noise-adjusted B.I2n consistency
+          to the pooled human: held-out human pool 0.77, monkey pool 0.75 (B.I1n:
+          0.96, 0.77). Monkey first- vs second-half B.I1 noise-adjusted r = 0.85 +/-
+          0.06.'
+      ceiling:
+        ceiling_value: 0.4786
+        ceiling_value_description: 0.4786 (expected value in metric test; benchmark
+          test asserts 0.479 +/- 0.0064); precomputed test values, not a stored constant.
+          Effective score divisor sqrt(0.479) ~0.692.
+        ceiling_error: 0.00537 (SD, test expected)
+        ceiling_method: Split-half I2n, 2 repeats
+        ceiling_method_description: 'Split-half: human trials shuffled with RandomState(seed=0)
+          and cut into two halves; I2n computed per half; Pearson r between halves;
+          repeated 2 times and averaged. The same seed gives the same halves for scoring:
+          per split, r(model, one human half) / sqrt(split ceiling), then averaged.'
+        consistency_metric: Pearson r of I2n matrices
+        correction: divide_by_sqrt_split_half_r
+        correction_description: No Spearman-Brown; per split, raw model-human r is
+          divided by sqrt(human split-half r), then averaged over splits; model treated
+          as noiseless (paper also divides by model reliability).
+        number_of_splits: 2
+        number_of_splits_description: 2 random split-halves; paper used 10
+        aggregation: Mean over splits
+        unit_of_reliability: trial
+        unit_of_reliability_description: Trials (random halves of pooled human trials,
+          ignoring subject identity); correlation computed over image x distractor
+          cells (240 x 23)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Split-half agreement of pooled human trials (r ≈ 0.48); model
+          divided by its square root.
+        ceiling_summary_description: Brain-Score randomly divides the pooled human
+          trials into two halves, builds the normalized image-by-distractor pattern
+          from each, and correlates them (about r = 0.48). Because a model is compared
+          with only one half of the human data, its correlation is divided by the
+          square root of this half-to-half agreement, so a model matching humans would
+          score near 1. This is done for two random divisions and averaged.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 240 primary test images scored
+        unit_inclusion_criteria_description: 'Images: only the 240 primary test images
+          (fixed random subsample, 10 per object, with many trials; ''enough_human_data''
+          flag) are scored; the other 2160 are used only for readout fitting. Subjects:
+          no inclusion criteria stated.'
+        units_before_after_filtering: 927,296 → 341,785 trials (240 images)
+      session_structure:
+        session_structure: Human MTurk HITs; monkeys ~3 months
+        session_structure_description: 'Humans: short MTurk HITs, ~150 trials each
+          on subsets of images and tasks (some biased toward the 240 primary images);
+          held-out humans did many sessions (~53k trials each). Monkeys: self-initiated
+          home-cage sessions, a few hours/day, ~2,000 trials/day (~40 trials/min),
+          over ~3 months.'
+        drift_handling: Not stated
+        drift_handling_brainscore: none
+        subject_variability_handling: 'None: trials pooled into one human'
+      description:
+        what_limits_reliability: Few trials per image-distractor cell; split-half
+          agreement only about 0.48.
+        what_limits_reliability_description: Each image-by-distractor cell rests on
+          a modest number of trials (roughly 60 per cell before splitting), and halving
+          the data for the ceiling makes the d' estimates noisier, so half-to-half
+          agreement reaches only about 0.48. Online testing without control of viewing
+          distance, acuity or gaze, and pooling many people with little data each,
+          adds further variability.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Logistic readout on 2160 images
+        mapping_hyperparameters: 'Logistic regression, C=1e-3 (paper: also SVM)'
+        comparison_metric: I2n Pearson r / sqrt(split-half r)
+      data_splits:
+        cross_validation: 'None: fixed 2160/240 split (paper: CV)'
+        split_unit: Image, 2160 fit/240 test
+        stratification: None in code (paper design balances)
+        train_test_overlap: none
+        train_test_overlap_description: 'None: the 2160 fitting images (objectome.public)
+          and 240 test images (objectome.private) are disjoint; same 24 objects and
+          rendering pipeline'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1101/240614
+        citation: Rajalingham R*, Issa EB*, Bashivan P, Kar K, Schmidt K, DiCarlo
+          JJ (2018). Large-scale, high-resolution comparison of the core visual object
+          recognition behavior of humans, monkeys, and state-of-the-art deep artificial
+          neural networks. bioRxiv 240614 (posted 12 Feb 2018); published J. Neurosci.
+          38(33):7255-7269.
+      dataset_documentation:
+        kind: other
+        citation: assignment note
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/rajalingham2018
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/rajalingham2018
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/i1i2
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/rajalingham2018
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/date_added
+      status: verified
+      sources:
+      - repository_history
+      note: 'Note: Two answers add the d03e50f file creation and one adds the 571ebb4
+        rename; both verified in git history.'
+    - path: /common/citation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: One answer cites benchmark.py:7-18; the BIBTEX is at lines 11-22.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_normalized
+      status: undocumented
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Dissent: Yes: per-image d'' values (clipped to +/-5) have the mean over
+        all images of the same object-distractor pair subtracted (the ''n'' in I2n).
+        | No; stored as raw per-trial choices (human pool). Normalization (subtracting
+        the per object/distractor mean d'') is done inside the i2n metric at scoring
+        time
+
+        Disagreement was: Two answers say Yes (normalization applied to the d'' signature);
+        one says No, judging the stored assembly (raw choices) and noting normalization
+        happens only at scoring time.
+
+        Reasons: metric.py:153-161 clips d'' at 5 and subtract_mean (180-182) groups
+        by truth/choice when normalize=True, while the assembly stores raw choices;
+        option 3 states both precisely.; metric.py:137-145 clips d'' at 5 and, for
+        i2n (normalize=True), calls subtract_mean grouped by truth/choice (164-166),
+        while the packaged assembly (rajalingham2018objectome.py:29-37) holds raw
+        choices; option 3 states both facts.; metric.py:137-145 clips d'' at +/-5
+        and calls subtract_mean when normalize=True (I2n), and preprint lines 405-416
+        define the normalized signature, so the compared data are normalized even
+        though'
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      note: 'Note: One answer cites metric.py:72-80; the docstring is at lines 56-64.'
+    - path: /common/summary
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: Monkey data exist in the paper but Brain-Score uses only the human
+        pool (noted by one answer).'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 62 High, 2 Medium, 4 Low of 68 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level/consistency_metric
+      status: verified
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Note: One answer writes ''240 images x 24 objects''; the paper displays
+        240x24 matrices but counts 5520 independent values, so not a contradiction.'
+    - path: /image_level/human_human_ceiling
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/age_range
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/exclusion_criteria
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/compensation_or_reward
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /experimental_paradigm/practice_trials
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/masking
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer frames this as ''Not stated''; all three report the
+        same observation (no mask mentioned, choice screen follows directly).'
+    - path: /stimulus_presentation/viewing_conditions
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer says monkeys were ''head-free'' without the juice-tube/armhole
+        constraint; the paper says both, so compatible.'
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+    - path: /measurements/reaction_time_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /measurements/confidence_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated (no confidence report described)
+
+        Disagreement was: Two answers say Not stated; one says No (binary choice only).
+
+        Reasons: Re-read Methods ''Testing human behavior'' (lines 198-247) and Fig.
+        1B legend: only a two-choice click is described, no confidence report is mentioned.;
+        Preprint Methods lines 210-215 and the Fig 1B legend describe each trial as
+        ending with a single click on one of two choice images, with no other response
+        collected, so ''No (binary choice only)'' is supported.; Preprint Methods
+        lines 199-219 describe only a click on one of two choice images and never
+        mention a confidence report, so it is not stated rather than explicitly denied.'
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: probable
+      sources:
+      - dataset_paper
+      note: 'Dissent: 927,296 pooled human trials over 2400 images; 341,785 on the
+        240 primary images used by Brain-Score; monkeys 836,117 (not used)
+
+        Disagreement was: Two answers give the Brain-Score assembly count as 341,785
+        (asserted in the packaging script); one says the assembly trial count is Not
+        stated.
+
+        Reasons: rajalingham2018objectome.py:160-161@182c5d8 asserts all_assembly
+        == 927296 and len(private_assembly) == 341785, so the assembly count is stated;
+        my ''Not stated'' was wrong.; rajalingham2018objectome.py:160-161@182c5d8
+        asserts 927296 total and 341785 private-assembly trials, and preprint line
+        225 gives 927,296 pooled human trials.; rajalingham2018objectome.py:160-161
+        asserts 927296 total and 341785 private-assembly trials, matching preprint
+        line 225 (927,296 pooled trials), so the assembly count is stated in code.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: Humans: Not stated. Monkeys: checked first vs second half of
+        trials (4% +/- 0.9% performance gain; B.I1 noise-adjusted r 0.85 +/- 0.06).
+        Brain-Score: none | Humans: Not stated (few trials per subject, few repeats
+        per image to limit memorization). Monkeys: first- vs second-half signatures
+        compared (B.I1 r = 0.85).
+
+        Disagreement was: Two answers report the limited per-subject image exposures
+        as the human-side measure; one says Not stated for humans.
+
+        Reasons: Paper lines 231-234 say images were drawn so each subject saw each
+        image ~1.5 times to mitigate memorization strategies, a human-side measure;
+        lines 274-280 give the monkey half-vs-half check; Brain-Score code has no
+        drift step.; Preprint lines 274-280 describe a first-half vs second-half drift
+        check for monkeys only; lines 231-234 describe limiting per-image exposure
+        to discourage memorization, which is a design choice, not drift handling.;
+        Preprint lines 231-234 say per-subject image exposure was limited (1.5 +/-
+        2.0 trials/image) specifically to mitigate memorization strategies, and lines
+        2'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: probable
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Dissent: Not stated (split defined by the paper''s random 240-image subsample,
+        10 images per object, with remaining 90 images per object for fitting)
+
+        Disagreement was: Two answers describe the per-object balance and unstratified
+        random trial halves; one says Not stated (while noting the same 10/90 per-object
+        counts).
+
+        Reasons: Paper lines 159-160 give 10 images per object in the 240-image primary
+        set (2160 remaining = 90/object), and generate_halves shuffles all trials
+        without stratification.; metric.py:174-178 shuffles all trials into halves
+        without stratification, and preprint lines 156-160 give 100 images per object
+        with a 10-per-object primary subset (90 per object left for fitting).; Preprint
+        lines 159-160 give a random but per-object balanced 240-image subset (10 per
+        object), and metric.py:174-178 shuffles trials into halves with no stratification.'

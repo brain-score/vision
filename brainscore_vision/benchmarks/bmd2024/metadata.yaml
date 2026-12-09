@@ -1,113 +1,1987 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    BMD2024.dotted_1Behavioral-accuracy_distance:
-        stimulus_set:
-            num_stimuli: 100
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0256
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 54
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: accuracy_distance
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
-            extra_notes: null
-    BMD2024.dotted_2Behavioral-accuracy_distance:
-        stimulus_set:
-            num_stimuli: 100
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0256
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 54
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: accuracy_distance
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
-            extra_notes: null
-    BMD2024.texture_1Behavioral-accuracy_distance:
-        stimulus_set:
-            num_stimuli: 100
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0257
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 51
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: accuracy_distance
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
-            extra_notes: null
-    BMD2024.texture_2Behavioral-accuracy_distance:
-        stimulus_set:
-            num_stimuli: 100
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0257
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 52
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: accuracy_distance
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
-            extra_notes: null
+  BMD2024.texture_1Behavioral-accuracy_distance:
+    common:
+      dataset: BMD2024
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Not stated (to appear)
+      citation_description: None; BIBTEX is empty with comment 'to appear in a future
+        article'
+      doi: N/A (no dataset paper)
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human object categorization accuracy);
+        parent BMD2024
+      data_public: 'yes'
+      data_public_description: 'Yes per metadata.yaml (data_publicly_available: true);
+        hosted in S3 bucket brainscore-storage/brainio-brainscore. Note: data and
+        ceiling tests are marked private_access'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No; the assembly stores raw per-trial category
+        answers (subject_answer) with truth labels, pre_processing null. Only the
+        final model score is ceiling-normalized (raw/ceiling, clipped at 1)
+      metric_type: Accuracy distance
+      metric_reference: Not stated (no metric paper)
+      summary: 211 people named degraded images in 10 categories; model accuracy compared,
+        no paper.
+      summary_description: Between 51 and 54 people per condition (211 in total) named
+        the object in 100 degraded images, 10 from each of 10 categories such as airplane,
+        bear and knife. The images were object silhouettes filled with a repeated
+        typed character ('3' or '%') or object outlines drawn as dots at a smaller
+        or larger spacing, giving four conditions, and each person took part in one
+        condition and answered once per image. A model picks one of the same 10 labels
+        for each image, using its ImageNet class probabilities grouped into those
+        categories. Its overall accuracy is compared with each person's accuracy,
+        and the average closeness is divided by how close people are to one another.
+        No paper describes the experiment yet, so these details come only from Brain-Score's
+        packaging code.
+      overall_confidence: low
+      stimulus_count: 100
+    image_level:
+      consistency_metric: N/A (overall accuracy only)
+      consistency_metric_description: N/A (no image-level consistency; benchmark compares
+        overall accuracy per subject, accuracy_distance with no condition variables)
+      human_human_ceiling: N/A (accuracy-level only)
+      human_human_ceiling_description: N/A (no image-level measure); the accuracy-level
+        human-human ceiling is computed by Brain-Score, see Ceiling value
+    subjects:
+      number_of_subjects: 51
+      number_of_subjects_description: 51 (from Brain-Score data packaging; no dataset
+        paper)
+      trials_per_subject: '100'
+      species_of_subject: human
+      subject_expertise: Not stated (no dataset paper)
+      age_range: Not stated (no dataset paper)
+      exclusion_criteria: Not stated (no dataset paper)
+      compensation_or_reward: Not stated (no dataset paper)
+    experimental_paradigm:
+      paradigm: 10-way degraded-shape categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - no-paper
+      response_format: Category label (interface not stated)
+      number_of_response_options: 10
+      number_of_response_options_description: 10 categories in the data (airplane,
+        bear, bicycle, bird, bottle, car, cat, chair, elephant, knife) (from Brain-Score
+        data packaging; no dataset paper); the exact response options shown to humans
+        are not stated; Brain-Score gives models these 10 sorted labels as choices
+      response_modality: Not stated (no dataset paper)
+      instructions: Not stated (no dataset paper)
+      feedback: Not stated (no dataset paper)
+      practice_trials: Not stated (no dataset paper)
+    stimulus_presentation:
+      presentation_duration: Not stated (no dataset paper)
+      masking: Not stated (no dataset paper)
+      response_window: Not stated (no dataset paper)
+      viewing_conditions: Not stated (no dataset paper)
+      visual_degrees: Not stated (label from commit message)
+      visual_degrees_description: Label as from a Brain-Score commit message (no dataset
+        paper); self_confidence Medium.
+      trial_order: Not stated (no dataset paper)
+      condition_manipulation: Silhouettes filled with '3' characters
+    measurements:
+      dependent_measures: Categorical answer
+      dependent_measures_description: Per-trial categorical answer (subject_answer),
+        scored correct/incorrect against truth; Brain-Score uses each subject's proportion
+        correct (from Brain-Score data packaging; no dataset paper)
+      dependent_measures_brainscore: proportion correct
+      reaction_time_recorded: Not stated (none in assembly)
+      reaction_time_recorded_description: Not stated (no dataset paper); assembly
+        stores no reaction-time field
+      confidence_recorded: Not stated (no dataset paper)
+      confidence_recorded_description: Not stated (no dataset paper); assembly stores
+        no confidence field
+      trials_per_image: 51 (one per subject)
+      trials_per_subject_per_image: '1'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 per subject; 51 across
+        number_of_trials_total: '5100'
+        number_of_stimuli_with_repeats: 0 within-subject (100 per condition)
+        number_of_trials_per_subject: '100'
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.98283
+        ceiling_value_description: 0.98283 (expected test value, abs tolerance 0.001)
+        ceiling_error: Runtime only (SD)
+        ceiling_method: Pairwise human accuracy distance
+        ceiling_method_description: 'Pairwise human-human accuracy distance: for every
+          unordered pair of subjects in a condition (itertools.combinations), one
+          is treated as source and the other as target and 1 - |acc_1 - acc_2| / max(acc_2,
+          1 - acc_2) is computed; ceiling = absolute value of the mean over all pairs,
+          error = SD over pairs'
+        consistency_metric: Accuracy distance
+        correction: none
+        correction_description: None (no Spearman-Brown or split-half correction);
+          absolute value of the mean is taken; model score = raw / ceiling, clipped
+          at 1
+        number_of_splits: N/A (all subject pairs)
+        number_of_splits_description: N/A (no random splits; all n(n-1)/2 subject
+          pairs used, e.g. 1275 pairs for 51 subjects)
+        aggregation: Mean over subject pairs
+        unit_of_reliability: subject_pair
+        unit_of_reliability_description: Subject pairs (each subject summarized by
+          overall accuracy over the 100 images)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Mean pairwise closeness of participants' accuracies per condition,
+          about 0.93 to 0.98.
+        ceiling_summary_description: 'For each condition, Brain-Score compares every
+          participant with every other participant, using the same accuracy-closeness
+          score applied to models: 1 when two overall accuracies match, falling toward
+          0 as the gap approaches the largest possible gap. The average over all pairs
+          is the ceiling, so it reflects how similar people''s accuracies are; test
+          values are about 0.93 to 0.98. A model''s raw score is divided by this ceiling
+          and capped at 1.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No filtering (paper: Not stated)'
+        unit_inclusion_criteria_description: Not stated (no dataset paper); Brain-Score
+          includes every packaged subject in a condition, filtering only by condition,
+          with no exclusions
+        units_before_after_filtering: Not stated → 5100 trials (51 subjects)
+      session_structure:
+        session_structure: 100 images per subject (between-subject)
+        session_structure_description: Each participant completed one condition of
+          100 images (between-subject; 51-54 per condition, 211 total) (from Brain-Score
+          data packaging; no dataset paper); other session details not stated
+        drift_handling: Not stated
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-subject comparison, averaged
+      description:
+        what_limits_reliability: One accuracy per person; ceiling mostly reflects
+          spread in individual accuracies.
+        what_limits_reliability_description: Each person sees each image once and
+          contributes one accuracy number from 100 trials, so individual accuracies
+          carry sampling noise and also reflect real differences in skill among roughly
+          51-54 people per condition. Because only overall accuracy is compared, the
+          ceiling mostly measures how spread out people's accuracies are, not agreement
+          on which images are hard. The larger-spacing dotted condition (dotted_2)
+          shows the most spread, with the lowest ceiling (0.931).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 10)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy distance / ceiling, clipped
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (no splits)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; all 100 images used for
+          scoring)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: commit 3c81b37 (#1017)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/bmd2024
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/bmd2024
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/citation
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/doi
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - plugin_metadata
+      - repository_history
+      note: 'Note: One answer wrote "None" rather than "Not stated"; same fact (no
+        metric paper cited).'
+    - path: /common/summary
+      status: verified
+      sources:
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer called participants ''online-style''; nothing in the
+        code, metadata or commits states how participants were recruited or tested,
+        so this was left out.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 21 High, 17 Medium, 21 Low of 59 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/species_of_subject
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /experimental_paradigm/paradigm
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/response_format
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/number_of_response_options
+      status: probable
+      sources:
+      - benchmark_code
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - repository_history
+      - curation_workbook
+    - path: /stimulus_presentation/visual_degrees
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      note: 'Dissent: Not stated (no dataset paper); Brain-Score uses 8 deg (brainscore_vision/benchmarks/bmd2024/benchmark.py:17@182c5d8)
+
+        Disagreement was: Two answers report 8 deg for the experiment from commit
+        3c81b37; one says the experimental value is Not stated (gives only Brain-Score''s
+        8 deg).
+
+        Reasons: Commit 3c81b37 (#1017, 2024-07-09) message quotes that 8 deg is what
+        stimulus presentation was calibrated to for participants, and benchmark.py:17
+        sets _visual_degrees = 8; I had missed this commit.; Commit 3c81b37, which
+        sets _visual_degrees = 8 at benchmark.py:17, quotes that 8 deg is how stimulus
+        presentation was calibrated for participants in the actual experiments.; Commit
+        3c81b37 message explicitly quotes that 8 degrees is what stimulus presentation
+        was calibrated to for participants in the actual experiments, and benchmark.py:17
+        sets _visual_degrees = 8.'
+    - path: /stimulus_presentation/condition_manipulation
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /measurements/dependent_measures
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_image
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_subject_per_image
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Note: Two answers gave the family range (51-54 subjects) rather than
+        this condition''s count; compatible.
+
+        Capped at Medium: no dataset paper exists; value comes from Brain-Score data
+        packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: Not stated (no dataset paper) | N/A (no dataset paper)
+
+        Disagreement was: Two answers say Not stated; one says N/A.
+
+        Reasons: Reliability of the experiment is a real quantity that no source reports;
+        no paper exists, so Not stated (not N/A) is the brief''s rule.; No dataset
+        paper exists and the packaging, tests and commits state no reliability, so
+        the value is unresolved (Not stated) rather than inapplicable (N/A).; Paper-reported
+        reliability is a data-collection field, and the assignment says such fields
+        with no source get ''Not stated (no dataset paper)'' rather than N/A; I revise
+        my earlier N/A.'
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/number_of_splits
+      status: probable
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote "None"; same fact.'
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: uncertain
+      sources:
+      - data_packaging
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/session_structure
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: N/A (single categorical answers; no drift handling in code)
+        | N/A (behavioral accuracy, no drift correction); not stated in any source
+
+        Disagreement was: Two answers give N/A; one gives Not stated (no dataset paper).
+
+        Reasons: No packaging file, commit or metric code (metric.py:74-90) describes
+        drift handling in the experiment, so the experimental value cannot be established.;
+        This is a data-collection field and nothing in the packaging, data tests or
+        commit messages under data/bmd2024 mentions drift, so under the never-guess
+        rule it is Not stated, not N/A.; Session structure, drift handling included,
+        is a data-collection field; neither the packaging scripts nor commit 74db9a3
+        or 3c81b37 say anything about it, so the assignment calls for ''Not stated
+        (no dataset paper)''; I revise my earlier N/A.'
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Note: One answer wrote "None"; same fact.'
+  BMD2024.texture_2Behavioral-accuracy_distance:
+    common:
+      dataset: BMD2024
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Not stated (to appear)
+      citation_description: None; BIBTEX is empty with comment 'to appear in a future
+        article'
+      doi: N/A (no dataset paper)
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human object categorization accuracy);
+        parent BMD2024
+      data_public: 'yes'
+      data_public_description: 'Yes per metadata.yaml (data_publicly_available: true);
+        hosted in S3 bucket brainscore-storage/brainio-brainscore. Note: data and
+        ceiling tests are marked private_access'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No; the assembly stores raw per-trial category
+        answers (subject_answer) with truth labels, pre_processing null. Only the
+        final model score is ceiling-normalized (raw/ceiling, clipped at 1)
+      metric_type: Accuracy distance
+      metric_reference: Not stated (no metric paper)
+      summary: 211 people named degraded images in 10 categories; model accuracy compared,
+        no paper.
+      summary_description: Between 51 and 54 people per condition (211 in total) named
+        the object in 100 degraded images, 10 from each of 10 categories such as airplane,
+        bear and knife. The images were object silhouettes filled with a repeated
+        typed character ('3' or '%') or object outlines drawn as dots at a smaller
+        or larger spacing, giving four conditions, and each person took part in one
+        condition and answered once per image. A model picks one of the same 10 labels
+        for each image, using its ImageNet class probabilities grouped into those
+        categories. Its overall accuracy is compared with each person's accuracy,
+        and the average closeness is divided by how close people are to one another.
+        No paper describes the experiment yet, so these details come only from Brain-Score's
+        packaging code.
+      overall_confidence: low
+      stimulus_count: 100
+    image_level:
+      consistency_metric: N/A (overall accuracy only)
+      consistency_metric_description: N/A (no image-level consistency; benchmark compares
+        overall accuracy per subject, accuracy_distance with no condition variables)
+      human_human_ceiling: N/A (accuracy-level only)
+      human_human_ceiling_description: N/A (no image-level measure); the accuracy-level
+        human-human ceiling is computed by Brain-Score, see Ceiling value
+    subjects:
+      number_of_subjects: 52
+      number_of_subjects_description: 52 (from Brain-Score data packaging; no dataset
+        paper)
+      trials_per_subject: '100'
+      species_of_subject: human
+      subject_expertise: Not stated (no dataset paper)
+      age_range: Not stated (no dataset paper)
+      exclusion_criteria: Not stated (no dataset paper)
+      compensation_or_reward: Not stated (no dataset paper)
+    experimental_paradigm:
+      paradigm: 10-way degraded-shape categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - no-paper
+      response_format: Category label (interface not stated)
+      number_of_response_options: 10
+      number_of_response_options_description: 10 categories in the data (airplane,
+        bear, bicycle, bird, bottle, car, cat, chair, elephant, knife) (from Brain-Score
+        data packaging; no dataset paper); the exact response options shown to humans
+        are not stated; Brain-Score gives models these 10 sorted labels as choices
+      response_modality: Not stated (no dataset paper)
+      instructions: Not stated (no dataset paper)
+      feedback: Not stated (no dataset paper)
+      practice_trials: Not stated (no dataset paper)
+    stimulus_presentation:
+      presentation_duration: Not stated (no dataset paper)
+      masking: Not stated (no dataset paper)
+      response_window: Not stated (no dataset paper)
+      viewing_conditions: Not stated (no dataset paper)
+      visual_degrees: Not stated (label from commit message)
+      visual_degrees_description: Label as from a Brain-Score commit message (no dataset
+        paper); self_confidence Medium.
+      trial_order: Not stated (no dataset paper)
+      condition_manipulation: Silhouettes filled with '%' characters
+    measurements:
+      dependent_measures: Categorical answer
+      dependent_measures_description: Per-trial categorical answer (subject_answer),
+        scored correct/incorrect against truth; Brain-Score uses each subject's proportion
+        correct (from Brain-Score data packaging; no dataset paper)
+      dependent_measures_brainscore: proportion correct
+      reaction_time_recorded: Not stated (none in assembly)
+      reaction_time_recorded_description: Not stated (no dataset paper); assembly
+        stores no reaction-time field
+      confidence_recorded: Not stated (no dataset paper)
+      confidence_recorded_description: Not stated (no dataset paper); assembly stores
+        no confidence field
+      trials_per_image: 52 (one per subject)
+      trials_per_subject_per_image: '1'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 per subject; 52 across
+        number_of_trials_total: '5200'
+        number_of_stimuli_with_repeats: 0 within-subject (100 per condition)
+        number_of_trials_per_subject: '100'
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.97337
+        ceiling_value_description: 0.97337 (expected test value, abs tolerance 0.001)
+        ceiling_error: Runtime only (SD)
+        ceiling_method: Pairwise human accuracy distance
+        ceiling_method_description: 'Pairwise human-human accuracy distance: for every
+          unordered pair of subjects in a condition (itertools.combinations), one
+          is treated as source and the other as target and 1 - |acc_1 - acc_2| / max(acc_2,
+          1 - acc_2) is computed; ceiling = absolute value of the mean over all pairs,
+          error = SD over pairs'
+        consistency_metric: Accuracy distance
+        correction: none
+        correction_description: None (no Spearman-Brown or split-half correction);
+          absolute value of the mean is taken; model score = raw / ceiling, clipped
+          at 1
+        number_of_splits: N/A (all subject pairs)
+        number_of_splits_description: N/A (no random splits; all n(n-1)/2 subject
+          pairs used, e.g. 1275 pairs for 51 subjects)
+        aggregation: Mean over subject pairs
+        unit_of_reliability: subject_pair
+        unit_of_reliability_description: Subject pairs (each subject summarized by
+          overall accuracy over the 100 images)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Mean pairwise closeness of participants' accuracies per condition,
+          about 0.93 to 0.98.
+        ceiling_summary_description: 'For each condition, Brain-Score compares every
+          participant with every other participant, using the same accuracy-closeness
+          score applied to models: 1 when two overall accuracies match, falling toward
+          0 as the gap approaches the largest possible gap. The average over all pairs
+          is the ceiling, so it reflects how similar people''s accuracies are; test
+          values are about 0.93 to 0.98. A model''s raw score is divided by this ceiling
+          and capped at 1.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No filtering (paper: Not stated)'
+        unit_inclusion_criteria_description: Not stated (no dataset paper); Brain-Score
+          includes every packaged subject in a condition, filtering only by condition,
+          with no exclusions
+        units_before_after_filtering: Not stated → 5200 trials (52 subjects)
+      session_structure:
+        session_structure: 100 images per subject (between-subject)
+        session_structure_description: Each participant completed one condition of
+          100 images (between-subject; 51-54 per condition, 211 total) (from Brain-Score
+          data packaging; no dataset paper); other session details not stated
+        drift_handling: Not stated
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-subject comparison, averaged
+      description:
+        what_limits_reliability: One accuracy per person; ceiling mostly reflects
+          spread in individual accuracies.
+        what_limits_reliability_description: Each person sees each image once and
+          contributes one accuracy number from 100 trials, so individual accuracies
+          carry sampling noise and also reflect real differences in skill among roughly
+          51-54 people per condition. Because only overall accuracy is compared, the
+          ceiling mostly measures how spread out people's accuracies are, not agreement
+          on which images are hard. The larger-spacing dotted condition (dotted_2)
+          shows the most spread, with the lowest ceiling (0.931).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 10)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy distance / ceiling, clipped
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (no splits)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; all 100 images used for
+          scoring)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: commit 3c81b37 (#1017)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/bmd2024
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/bmd2024
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/citation
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/doi
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - plugin_metadata
+      - repository_history
+      note: 'Note: One answer wrote "None" rather than "Not stated"; same fact (no
+        metric paper cited).'
+    - path: /common/summary
+      status: verified
+      sources:
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer called participants ''online-style''; nothing in the
+        code, metadata or commits states how participants were recruited or tested,
+        so this was left out.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 21 High, 17 Medium, 21 Low of 59 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/species_of_subject
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /experimental_paradigm/paradigm
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/response_format
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/number_of_response_options
+      status: probable
+      sources:
+      - benchmark_code
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - repository_history
+      - curation_workbook
+    - path: /stimulus_presentation/visual_degrees
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      note: 'Dissent: Not stated (no dataset paper); Brain-Score uses 8 deg (brainscore_vision/benchmarks/bmd2024/benchmark.py:17@182c5d8)
+
+        Disagreement was: Two answers report 8 deg for the experiment from commit
+        3c81b37; one says the experimental value is Not stated (gives only Brain-Score''s
+        8 deg).
+
+        Reasons: Commit 3c81b37 (#1017, 2024-07-09) message quotes that 8 deg is what
+        stimulus presentation was calibrated to for participants, and benchmark.py:17
+        sets _visual_degrees = 8; I had missed this commit.; Commit 3c81b37, which
+        sets _visual_degrees = 8 at benchmark.py:17, quotes that 8 deg is how stimulus
+        presentation was calibrated for participants in the actual experiments.; Commit
+        3c81b37 message explicitly quotes that 8 degrees is what stimulus presentation
+        was calibrated to for participants in the actual experiments, and benchmark.py:17
+        sets _visual_degrees = 8.'
+    - path: /stimulus_presentation/condition_manipulation
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /measurements/dependent_measures
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_image
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_subject_per_image
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Note: Two answers gave the family range (51-54 subjects) rather than
+        this condition''s count; compatible.
+
+        Capped at Medium: no dataset paper exists; value comes from Brain-Score data
+        packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: Not stated (no dataset paper) | N/A (no dataset paper)
+
+        Disagreement was: Two answers say Not stated; one says N/A.
+
+        Reasons: Reliability of the experiment is a real quantity that no source reports;
+        no paper exists, so Not stated (not N/A) is the brief''s rule.; No dataset
+        paper exists and the packaging, tests and commits state no reliability, so
+        the value is unresolved (Not stated) rather than inapplicable (N/A).; Paper-reported
+        reliability is a data-collection field, and the assignment says such fields
+        with no source get ''Not stated (no dataset paper)'' rather than N/A; I revise
+        my earlier N/A.'
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/number_of_splits
+      status: probable
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote "None"; same fact.'
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: uncertain
+      sources:
+      - data_packaging
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/session_structure
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: N/A (single categorical answers; no drift handling in code)
+        | N/A (behavioral accuracy, no drift correction); not stated in any source
+
+        Disagreement was: Two answers give N/A; one gives Not stated (no dataset paper).
+
+        Reasons: No packaging file, commit or metric code (metric.py:74-90) describes
+        drift handling in the experiment, so the experimental value cannot be established.;
+        This is a data-collection field and nothing in the packaging, data tests or
+        commit messages under data/bmd2024 mentions drift, so under the never-guess
+        rule it is Not stated, not N/A.; Session structure, drift handling included,
+        is a data-collection field; neither the packaging scripts nor commit 74db9a3
+        or 3c81b37 say anything about it, so the assignment calls for ''Not stated
+        (no dataset paper)''; I revise my earlier N/A.'
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Note: One answer wrote "None"; same fact.'
+  BMD2024.dotted_1Behavioral-accuracy_distance:
+    common:
+      dataset: BMD2024
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Not stated (to appear)
+      citation_description: None; BIBTEX is empty with comment 'to appear in a future
+        article'
+      doi: N/A (no dataset paper)
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human object categorization accuracy);
+        parent BMD2024
+      data_public: 'yes'
+      data_public_description: 'Yes per metadata.yaml (data_publicly_available: true);
+        hosted in S3 bucket brainscore-storage/brainio-brainscore. Note: data and
+        ceiling tests are marked private_access'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No; the assembly stores raw per-trial category
+        answers (subject_answer) with truth labels, pre_processing null. Only the
+        final model score is ceiling-normalized (raw/ceiling, clipped at 1)
+      metric_type: Accuracy distance
+      metric_reference: Not stated (no metric paper)
+      summary: 211 people named degraded images in 10 categories; model accuracy compared,
+        no paper.
+      summary_description: Between 51 and 54 people per condition (211 in total) named
+        the object in 100 degraded images, 10 from each of 10 categories such as airplane,
+        bear and knife. The images were object silhouettes filled with a repeated
+        typed character ('3' or '%') or object outlines drawn as dots at a smaller
+        or larger spacing, giving four conditions, and each person took part in one
+        condition and answered once per image. A model picks one of the same 10 labels
+        for each image, using its ImageNet class probabilities grouped into those
+        categories. Its overall accuracy is compared with each person's accuracy,
+        and the average closeness is divided by how close people are to one another.
+        No paper describes the experiment yet, so these details come only from Brain-Score's
+        packaging code.
+      overall_confidence: low
+      stimulus_count: 100
+    image_level:
+      consistency_metric: N/A (overall accuracy only)
+      consistency_metric_description: N/A (no image-level consistency; benchmark compares
+        overall accuracy per subject, accuracy_distance with no condition variables)
+      human_human_ceiling: N/A (accuracy-level only)
+      human_human_ceiling_description: N/A (no image-level measure); the accuracy-level
+        human-human ceiling is computed by Brain-Score, see Ceiling value
+    subjects:
+      number_of_subjects: 54
+      number_of_subjects_description: 54 (from Brain-Score data packaging; no dataset
+        paper)
+      trials_per_subject: '100'
+      species_of_subject: human
+      subject_expertise: Not stated (no dataset paper)
+      age_range: Not stated (no dataset paper)
+      exclusion_criteria: Not stated (no dataset paper)
+      compensation_or_reward: Not stated (no dataset paper)
+    experimental_paradigm:
+      paradigm: 10-way degraded-shape categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - no-paper
+      response_format: Category label (interface not stated)
+      number_of_response_options: 10
+      number_of_response_options_description: 10 categories in the data (airplane,
+        bear, bicycle, bird, bottle, car, cat, chair, elephant, knife) (from Brain-Score
+        data packaging; no dataset paper); the exact response options shown to humans
+        are not stated; Brain-Score gives models these 10 sorted labels as choices
+      response_modality: Not stated (no dataset paper)
+      instructions: Not stated (no dataset paper)
+      feedback: Not stated (no dataset paper)
+      practice_trials: Not stated (no dataset paper)
+    stimulus_presentation:
+      presentation_duration: Not stated (no dataset paper)
+      masking: Not stated (no dataset paper)
+      response_window: Not stated (no dataset paper)
+      viewing_conditions: Not stated (no dataset paper)
+      visual_degrees: Not stated (label from commit message)
+      visual_degrees_description: Label as from a Brain-Score commit message (no dataset
+        paper); self_confidence Medium.
+      trial_order: Not stated (no dataset paper)
+      condition_manipulation: Dotted outlines, first spacing variant
+    measurements:
+      dependent_measures: Categorical answer
+      dependent_measures_description: Per-trial categorical answer (subject_answer),
+        scored correct/incorrect against truth; Brain-Score uses each subject's proportion
+        correct (from Brain-Score data packaging; no dataset paper)
+      dependent_measures_brainscore: proportion correct
+      reaction_time_recorded: Not stated (none in assembly)
+      reaction_time_recorded_description: Not stated (no dataset paper); assembly
+        stores no reaction-time field
+      confidence_recorded: Not stated (no dataset paper)
+      confidence_recorded_description: Not stated (no dataset paper); assembly stores
+        no confidence field
+      trials_per_image: 54 (one per subject)
+      trials_per_subject_per_image: '1'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 per subject; 54 across
+        number_of_trials_total: '5400'
+        number_of_stimuli_with_repeats: 0 within-subject (100 per condition)
+        number_of_trials_per_subject: '100'
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.97837
+        ceiling_value_description: 0.97837 (expected test value, abs tolerance 0.001)
+        ceiling_error: Runtime only (SD)
+        ceiling_method: Pairwise human accuracy distance
+        ceiling_method_description: 'Pairwise human-human accuracy distance: for every
+          unordered pair of subjects in a condition (itertools.combinations), one
+          is treated as source and the other as target and 1 - |acc_1 - acc_2| / max(acc_2,
+          1 - acc_2) is computed; ceiling = absolute value of the mean over all pairs,
+          error = SD over pairs'
+        consistency_metric: Accuracy distance
+        correction: none
+        correction_description: None (no Spearman-Brown or split-half correction);
+          absolute value of the mean is taken; model score = raw / ceiling, clipped
+          at 1
+        number_of_splits: N/A (all subject pairs)
+        number_of_splits_description: N/A (no random splits; all n(n-1)/2 subject
+          pairs used, e.g. 1275 pairs for 51 subjects)
+        aggregation: Mean over subject pairs
+        unit_of_reliability: subject_pair
+        unit_of_reliability_description: Subject pairs (each subject summarized by
+          overall accuracy over the 100 images)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Mean pairwise closeness of participants' accuracies per condition,
+          about 0.93 to 0.98.
+        ceiling_summary_description: 'For each condition, Brain-Score compares every
+          participant with every other participant, using the same accuracy-closeness
+          score applied to models: 1 when two overall accuracies match, falling toward
+          0 as the gap approaches the largest possible gap. The average over all pairs
+          is the ceiling, so it reflects how similar people''s accuracies are; test
+          values are about 0.93 to 0.98. A model''s raw score is divided by this ceiling
+          and capped at 1.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No filtering (paper: Not stated)'
+        unit_inclusion_criteria_description: Not stated (no dataset paper); Brain-Score
+          includes every packaged subject in a condition, filtering only by condition,
+          with no exclusions
+        units_before_after_filtering: Not stated → 5400 trials (54 subjects)
+      session_structure:
+        session_structure: 100 images per subject (between-subject)
+        session_structure_description: Each participant completed one condition of
+          100 images (between-subject; 51-54 per condition, 211 total) (from Brain-Score
+          data packaging; no dataset paper); other session details not stated
+        drift_handling: Not stated
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-subject comparison, averaged
+      description:
+        what_limits_reliability: One accuracy per person; ceiling mostly reflects
+          spread in individual accuracies.
+        what_limits_reliability_description: Each person sees each image once and
+          contributes one accuracy number from 100 trials, so individual accuracies
+          carry sampling noise and also reflect real differences in skill among roughly
+          51-54 people per condition. Because only overall accuracy is compared, the
+          ceiling mostly measures how spread out people's accuracies are, not agreement
+          on which images are hard. The larger-spacing dotted condition (dotted_2)
+          shows the most spread, with the lowest ceiling (0.931).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 10)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy distance / ceiling, clipped
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (no splits)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; all 100 images used for
+          scoring)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: commit 3c81b37 (#1017)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/bmd2024
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/bmd2024
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/citation
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/doi
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - plugin_metadata
+      - repository_history
+      note: 'Note: One answer wrote "None" rather than "Not stated"; same fact (no
+        metric paper cited).'
+    - path: /common/summary
+      status: verified
+      sources:
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer called participants ''online-style''; nothing in the
+        code, metadata or commits states how participants were recruited or tested,
+        so this was left out.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 21 High, 17 Medium, 21 Low of 59 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/species_of_subject
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /experimental_paradigm/paradigm
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/response_format
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/number_of_response_options
+      status: probable
+      sources:
+      - benchmark_code
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - repository_history
+      - curation_workbook
+    - path: /stimulus_presentation/visual_degrees
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      note: 'Dissent: Not stated (no dataset paper); Brain-Score uses 8 deg (brainscore_vision/benchmarks/bmd2024/benchmark.py:17@182c5d8)
+
+        Disagreement was: Two answers report 8 deg for the experiment from commit
+        3c81b37; one says the experimental value is Not stated (gives only Brain-Score''s
+        8 deg).
+
+        Reasons: Commit 3c81b37 (#1017, 2024-07-09) message quotes that 8 deg is what
+        stimulus presentation was calibrated to for participants, and benchmark.py:17
+        sets _visual_degrees = 8; I had missed this commit.; Commit 3c81b37, which
+        sets _visual_degrees = 8 at benchmark.py:17, quotes that 8 deg is how stimulus
+        presentation was calibrated for participants in the actual experiments.; Commit
+        3c81b37 message explicitly quotes that 8 degrees is what stimulus presentation
+        was calibrated to for participants in the actual experiments, and benchmark.py:17
+        sets _visual_degrees = 8.'
+    - path: /stimulus_presentation/condition_manipulation
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Dissent: Dotted object outlines, smaller dot spacing; 100 images, 10
+        per category x 10 categories (from Brain-Score data packaging; no dataset
+        paper) | dotted_1: dotted outlines, smaller dot spacing; 100 images, 10 per
+        category (from Brain-Score data packaging; no dataset paper)
+
+        Disagreement was: Two answers say smaller dot spacing; one says the mapping
+        of dotted_1/dotted_2 to spacing is not stated. The docstring lists dotted_1
+        then dotted_2 and says the two conditions correspond to a smaller and larger
+        dot distance, but never maps them explicitly.
+
+        Reasons: BMD_2024_data_assembly.py:21-22 only says the two dotted conditions
+        correspond to a smaller and larger distance without mapping dotted_1 to either;
+        assigning smaller is an inference from list order.; BMD_2024_data_assembly.py:21-22
+        only says the two dotted conditions correspond to a smaller and a larger distance
+        and never maps dotted_1 to either, so assigning smaller spacing is an inference.;
+        BMD_2024_data_assembly.py:21-22 says only that the two dotted conditions use
+        a smaller and a larger dot distance and never says which is dotted_1; I revise
+        my earlier answer, which read the mapping from t
+
+        Capped at Medium: no dataset paper exists; value comes from Brain-Score data
+        packaging.'
+    - path: /measurements
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /measurements/dependent_measures
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_image
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_subject_per_image
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Note: Two answers gave the family range (51-54 subjects) rather than
+        this condition''s count; compatible.
+
+        Capped at Medium: no dataset paper exists; value comes from Brain-Score data
+        packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: Not stated (no dataset paper) | N/A (no dataset paper)
+
+        Disagreement was: Two answers say Not stated; one says N/A.
+
+        Reasons: Reliability of the experiment is a real quantity that no source reports;
+        no paper exists, so Not stated (not N/A) is the brief''s rule.; No dataset
+        paper exists and the packaging, tests and commits state no reliability, so
+        the value is unresolved (Not stated) rather than inapplicable (N/A).; Paper-reported
+        reliability is a data-collection field, and the assignment says such fields
+        with no source get ''Not stated (no dataset paper)'' rather than N/A; I revise
+        my earlier N/A.'
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/number_of_splits
+      status: probable
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote "None"; same fact.'
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: uncertain
+      sources:
+      - data_packaging
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/session_structure
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: N/A (single categorical answers; no drift handling in code)
+        | N/A (behavioral accuracy, no drift correction); not stated in any source
+
+        Disagreement was: Two answers give N/A; one gives Not stated (no dataset paper).
+
+        Reasons: No packaging file, commit or metric code (metric.py:74-90) describes
+        drift handling in the experiment, so the experimental value cannot be established.;
+        This is a data-collection field and nothing in the packaging, data tests or
+        commit messages under data/bmd2024 mentions drift, so under the never-guess
+        rule it is Not stated, not N/A.; Session structure, drift handling included,
+        is a data-collection field; neither the packaging scripts nor commit 74db9a3
+        or 3c81b37 say anything about it, so the assignment calls for ''Not stated
+        (no dataset paper)''; I revise my earlier N/A.'
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Note: One answer wrote "None"; same fact.'
+  BMD2024.dotted_2Behavioral-accuracy_distance:
+    common:
+      dataset: BMD2024
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Not stated (to appear)
+      citation_description: None; BIBTEX is empty with comment 'to appear in a future
+        article'
+      doi: N/A (no dataset paper)
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human object categorization accuracy);
+        parent BMD2024
+      data_public: 'yes'
+      data_public_description: 'Yes per metadata.yaml (data_publicly_available: true);
+        hosted in S3 bucket brainscore-storage/brainio-brainscore. Note: data and
+        ceiling tests are marked private_access'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No; the assembly stores raw per-trial category
+        answers (subject_answer) with truth labels, pre_processing null. Only the
+        final model score is ceiling-normalized (raw/ceiling, clipped at 1)
+      metric_type: Accuracy distance
+      metric_reference: Not stated (no metric paper)
+      summary: 211 people named degraded images in 10 categories; model accuracy compared,
+        no paper.
+      summary_description: Between 51 and 54 people per condition (211 in total) named
+        the object in 100 degraded images, 10 from each of 10 categories such as airplane,
+        bear and knife. The images were object silhouettes filled with a repeated
+        typed character ('3' or '%') or object outlines drawn as dots at a smaller
+        or larger spacing, giving four conditions, and each person took part in one
+        condition and answered once per image. A model picks one of the same 10 labels
+        for each image, using its ImageNet class probabilities grouped into those
+        categories. Its overall accuracy is compared with each person's accuracy,
+        and the average closeness is divided by how close people are to one another.
+        No paper describes the experiment yet, so these details come only from Brain-Score's
+        packaging code.
+      overall_confidence: low
+      stimulus_count: 100
+    image_level:
+      consistency_metric: N/A (overall accuracy only)
+      consistency_metric_description: N/A (no image-level consistency; benchmark compares
+        overall accuracy per subject, accuracy_distance with no condition variables)
+      human_human_ceiling: N/A (accuracy-level only)
+      human_human_ceiling_description: N/A (no image-level measure); the accuracy-level
+        human-human ceiling is computed by Brain-Score, see Ceiling value
+    subjects:
+      number_of_subjects: 54
+      number_of_subjects_description: 54 (from Brain-Score data packaging; no dataset
+        paper)
+      trials_per_subject: '100'
+      species_of_subject: human
+      subject_expertise: Not stated (no dataset paper)
+      age_range: Not stated (no dataset paper)
+      exclusion_criteria: Not stated (no dataset paper)
+      compensation_or_reward: Not stated (no dataset paper)
+    experimental_paradigm:
+      paradigm: 10-way degraded-shape categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - no-paper
+      response_format: Category label (interface not stated)
+      number_of_response_options: 10
+      number_of_response_options_description: 10 categories in the data (airplane,
+        bear, bicycle, bird, bottle, car, cat, chair, elephant, knife) (from Brain-Score
+        data packaging; no dataset paper); the exact response options shown to humans
+        are not stated; Brain-Score gives models these 10 sorted labels as choices
+      response_modality: Not stated (no dataset paper)
+      instructions: Not stated (no dataset paper)
+      feedback: Not stated (no dataset paper)
+      practice_trials: Not stated (no dataset paper)
+    stimulus_presentation:
+      presentation_duration: Not stated (no dataset paper)
+      masking: Not stated (no dataset paper)
+      response_window: Not stated (no dataset paper)
+      viewing_conditions: Not stated (no dataset paper)
+      visual_degrees: Not stated (label from commit message)
+      visual_degrees_description: Label as from a Brain-Score commit message (no dataset
+        paper); self_confidence Medium.
+      trial_order: Not stated (no dataset paper)
+      condition_manipulation: Dotted outlines, second spacing variant
+    measurements:
+      dependent_measures: Categorical answer
+      dependent_measures_description: Per-trial categorical answer (subject_answer),
+        scored correct/incorrect against truth; Brain-Score uses each subject's proportion
+        correct (from Brain-Score data packaging; no dataset paper)
+      dependent_measures_brainscore: proportion correct
+      reaction_time_recorded: Not stated (none in assembly)
+      reaction_time_recorded_description: Not stated (no dataset paper); assembly
+        stores no reaction-time field
+      confidence_recorded: Not stated (no dataset paper)
+      confidence_recorded_description: Not stated (no dataset paper); assembly stores
+        no confidence field
+      trials_per_image: 54 (one per subject)
+      trials_per_subject_per_image: '1'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 per subject; 54 across
+        number_of_trials_total: '5400'
+        number_of_stimuli_with_repeats: 0 within-subject (100 per condition)
+        number_of_trials_per_subject: '100'
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.93071
+        ceiling_value_description: 0.93071 (expected test value, abs tolerance 0.001)
+        ceiling_error: Runtime only (SD)
+        ceiling_method: Pairwise human accuracy distance
+        ceiling_method_description: 'Pairwise human-human accuracy distance: for every
+          unordered pair of subjects in a condition (itertools.combinations), one
+          is treated as source and the other as target and 1 - |acc_1 - acc_2| / max(acc_2,
+          1 - acc_2) is computed; ceiling = absolute value of the mean over all pairs,
+          error = SD over pairs'
+        consistency_metric: Accuracy distance
+        correction: none
+        correction_description: None (no Spearman-Brown or split-half correction);
+          absolute value of the mean is taken; model score = raw / ceiling, clipped
+          at 1
+        number_of_splits: N/A (all subject pairs)
+        number_of_splits_description: N/A (no random splits; all n(n-1)/2 subject
+          pairs used, e.g. 1275 pairs for 51 subjects)
+        aggregation: Mean over subject pairs
+        unit_of_reliability: subject_pair
+        unit_of_reliability_description: Subject pairs (each subject summarized by
+          overall accuracy over the 100 images)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Mean pairwise closeness of participants' accuracies per condition,
+          about 0.93 to 0.98.
+        ceiling_summary_description: 'For each condition, Brain-Score compares every
+          participant with every other participant, using the same accuracy-closeness
+          score applied to models: 1 when two overall accuracies match, falling toward
+          0 as the gap approaches the largest possible gap. The average over all pairs
+          is the ceiling, so it reflects how similar people''s accuracies are; test
+          values are about 0.93 to 0.98. A model''s raw score is divided by this ceiling
+          and capped at 1.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No filtering (paper: Not stated)'
+        unit_inclusion_criteria_description: Not stated (no dataset paper); Brain-Score
+          includes every packaged subject in a condition, filtering only by condition,
+          with no exclusions
+        units_before_after_filtering: Not stated → 5400 trials (54 subjects)
+      session_structure:
+        session_structure: 100 images per subject (between-subject)
+        session_structure_description: Each participant completed one condition of
+          100 images (between-subject; 51-54 per condition, 211 total) (from Brain-Score
+          data packaging; no dataset paper); other session details not stated
+        drift_handling: Not stated
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-subject comparison, averaged
+      description:
+        what_limits_reliability: One accuracy per person; ceiling mostly reflects
+          spread in individual accuracies.
+        what_limits_reliability_description: Each person sees each image once and
+          contributes one accuracy number from 100 trials, so individual accuracies
+          carry sampling noise and also reflect real differences in skill among roughly
+          51-54 people per condition. Because only overall accuracy is compared, the
+          ceiling mostly measures how spread out people's accuracies are, not agreement
+          on which images are hard. The larger-spacing dotted condition (dotted_2)
+          shows the most spread, with the lowest ceiling (0.931).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 10)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy distance / ceiling, clipped
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (no splits)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; all 100 images used for
+          scoring)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: commit 3c81b37 (#1017)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/bmd2024
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bmd2024
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/accuracy_distance
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/bmd2024
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/citation
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/doi
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - plugin_metadata
+      - repository_history
+      note: 'Note: One answer wrote "None" rather than "Not stated"; same fact (no
+        metric paper cited).'
+    - path: /common/summary
+      status: verified
+      sources:
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer called participants ''online-style''; nothing in the
+        code, metadata or commits states how participants were recruited or tested,
+        so this was left out.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 21 High, 17 Medium, 21 Low of 59 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/species_of_subject
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /experimental_paradigm/paradigm
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/response_format
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /experimental_paradigm/number_of_response_options
+      status: probable
+      sources:
+      - benchmark_code
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - repository_history
+      - curation_workbook
+    - path: /stimulus_presentation/visual_degrees
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      note: 'Dissent: Not stated (no dataset paper); Brain-Score uses 8 deg (brainscore_vision/benchmarks/bmd2024/benchmark.py:17@182c5d8)
+
+        Disagreement was: Two answers report 8 deg for the experiment from commit
+        3c81b37; one says the experimental value is Not stated (gives only Brain-Score''s
+        8 deg).
+
+        Reasons: Commit 3c81b37 (#1017, 2024-07-09) message quotes that 8 deg is what
+        stimulus presentation was calibrated to for participants, and benchmark.py:17
+        sets _visual_degrees = 8; I had missed this commit.; Commit 3c81b37, which
+        sets _visual_degrees = 8 at benchmark.py:17, quotes that 8 deg is how stimulus
+        presentation was calibrated for participants in the actual experiments.; Commit
+        3c81b37 message explicitly quotes that 8 degrees is what stimulus presentation
+        was calibrated to for participants in the actual experiments, and benchmark.py:17
+        sets _visual_degrees = 8.'
+    - path: /stimulus_presentation/condition_manipulation
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Dissent: Dotted object outlines, larger dot spacing; 100 images, 10 per
+        category x 10 categories (from Brain-Score data packaging; no dataset paper)
+        | dotted_2: dotted outlines, larger dot spacing; 100 images, 10 per category
+        (from Brain-Score data packaging; no dataset paper)
+
+        Disagreement was: Two answers say larger dot spacing; one says the mapping
+        of dotted_1/dotted_2 to spacing is not stated. The docstring lists dotted_1
+        then dotted_2 and says the two conditions correspond to a smaller and larger
+        dot distance, but never maps them explicitly.
+
+        Reasons: BMD_2024_data_assembly.py:21-22 never states which dotted condition
+        has the larger distance; the mapping is inferred from order only.; BMD_2024_data_assembly.py:21-22
+        never explicitly maps dotted_2 to the larger dot distance; it only says the
+        pair corresponds to smaller and larger distances.; BMD_2024_data_assembly.py:21-22
+        never says which dotted condition has the larger spacing; the lower dotted_2
+        ceiling (0.93071 in test.py) only hints at it and does not establish it.
+
+        Capped at Medium: no dataset paper exists; value comes from Brain-Score data
+        packaging.'
+    - path: /measurements
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /measurements/dependent_measures
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_image
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /measurements/trials_per_subject_per_image
+      status: probable
+      sources:
+      - data_packaging
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Note: Two answers gave the family range (51-54 subjects) rather than
+        this condition''s count; compatible.
+
+        Capped at Medium: no dataset paper exists; value comes from Brain-Score data
+        packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: Not stated (no dataset paper) | N/A (no dataset paper)
+
+        Disagreement was: Two answers say Not stated; one says N/A.
+
+        Reasons: Reliability of the experiment is a real quantity that no source reports;
+        no paper exists, so Not stated (not N/A) is the brief''s rule.; No dataset
+        paper exists and the packaging, tests and commits state no reliability, so
+        the value is unresolved (Not stated) rather than inapplicable (N/A).; Paper-reported
+        reliability is a data-collection field, and the assignment says such fields
+        with no source get ''Not stated (no dataset paper)'' rather than N/A; I revise
+        my earlier N/A.'
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/number_of_splits
+      status: probable
+      sources:
+      - metric_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote "None"; same fact.'
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: uncertain
+      sources:
+      - data_packaging
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/session_structure
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: N/A (single categorical answers; no drift handling in code)
+        | N/A (behavioral accuracy, no drift correction); not stated in any source
+
+        Disagreement was: Two answers give N/A; one gives Not stated (no dataset paper).
+
+        Reasons: No packaging file, commit or metric code (metric.py:74-90) describes
+        drift handling in the experiment, so the experimental value cannot be established.;
+        This is a data-collection field and nothing in the packaging, data tests or
+        commit messages under data/bmd2024 mentions drift, so under the never-guess
+        rule it is Not stated, not N/A.; Session structure, drift handling included,
+        is a data-collection field; neither the packaging scripts nor commit 74db9a3
+        or 3c81b37 say anything about it, so the assignment calls for ''Not stated
+        (no dataset paper)''; I revise my earlier N/A.'
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - metric_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Note: One answer wrote "None"; same fact.'

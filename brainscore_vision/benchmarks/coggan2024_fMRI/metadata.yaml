@@ -1,113 +1,1455 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    tong.Coggan2024_fMRI.IT-rdm:
-        stimulus_set:
-            num_stimuli: 24
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0119
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: IT
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: fMRI
-            num_subjects: 9
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: custom
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
-            extra_notes: null
-    tong.Coggan2024_fMRI.V1-rdm:
-        stimulus_set:
-            num_stimuli: 24
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0119
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V1
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: fMRI
-            num_subjects: 9
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: custom
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
-            extra_notes: null
-    tong.Coggan2024_fMRI.V2-rdm:
-        stimulus_set:
-            num_stimuli: 24
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0119
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V2
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: fMRI
-            num_subjects: 9
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: custom
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
-            extra_notes: null
-    tong.Coggan2024_fMRI.V4-rdm:
-        stimulus_set:
-            num_stimuli: 24
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0119
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V4
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: fMRI
-            num_subjects: 9
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: custom
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
-            extra_notes: null
+  tong.Coggan2024_fMRI.V1-rdm:
+    common:
+      dataset: Coggan2024 fMRI
+      benchmark_version: 1
+      benchmark_version_description: 1 (set to 2 on 2026-01-13 in 0af14b46, reverted
+        to 1 on 2026-01-30 in ff2fafd9)
+      date_added: '2024-07-06'
+      citation: Coggan & Tong 2024, under review
+      citation_description: Coggan, D. D. & Tong, F. (2024). Evidence of strong amodal
+        completion in both early and high-level visual cortices. Under review (no
+        URL)
+      doi: Not stated (under review)
+      benchmark_type: neural
+      data_public: 'yes'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: Not stated (humans; model units z-scored)
+      data_normalized_description: 'Human data are stored as precomputed per-subject
+        24x24 RSMs (preprocessing Not stated). Model units: zero-variance units removed,
+        units with |mean| > 3.1 x SD of unit means kept, then z-scored per unit across
+        the 24 conditions before computing the model RSM'
+      metric_type: RSA, Pearson of RSMs, (r/ceiling)²
+      metric_reference: 'Not stated (ceiling: Nili et al. 2014)'
+      summary: fMRI of 9 people viewing 8 objects in 3 occlusion conditions; RSM comparison,
+        V1–IT.
+      summary_description: 'Human brain activity from 9 people was measured with fMRI
+        while they viewed 24 images: 8 objects from ImageNet, each in 3 occlusion
+        conditions. For each person and each of V1, V2, V4 and IT, Brain-Score stores
+        a 24x24 matrix of how similar the response patterns were for every image pair.
+        A model''s strongest-responding units are used to build the same kind of matrix,
+        which is correlated with each person''s matrix and averaged. That average
+        is compared with how well each person matches the rest of the group.'
+      overall_confidence: low
+      stimulus_count: 24
+    subjects:
+      species: human
+      species_description: Human (from Brain-Score data packaging; no dataset paper)
+      number_of_subjects: 9
+      number_of_subjects_description: 9 (from Brain-Score data packaging; no dataset
+        paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: fMRI (no paper)
+      field_strength: Not stated (no dataset paper)
+      tr: Not stated (no paper)
+      tr_description: Not stated (no dataset paper)
+      brain_region: v1
+      brain_region_description: V1 (ROI definition Not stated; no dataset paper)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+      number_of_neurons_or_sites_description: Not stated (no dataset paper); voxel
+        counts not provided - data are one 24x24 RSM per subject per region
+    response_processing:
+      time_window: Not stated
+      time_window_brainscore: 0–250 ms
+      binning_sorting_normalization: N/A (fMRI); Not stated (no dataset paper)
+      binning_sorting_normalization_description: N/A (fMRI, not electrophysiology);
+        voxel selection and pattern normalization in the fMRI analysis Not stated
+        (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: Not stated
+      visual_degrees_description: 9 deg (Brain-Score visual_degrees) (from Brain-Score
+        data packaging; no dataset paper)
+      visual_degrees_brainscore: 9°
+      presentation_duration: Not stated (no dataset paper)
+      repetitions_per_image: Not stated (no dataset paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: Not stated (no dataset paper)
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (24 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: None (no error term)
+        ceiling_method: Leave-one-subject-out RSM (Nili lower bound)
+        ceiling_method_description: 'Leave-one-subject-out lower-bound noise ceiling
+          (Nili et al. 2014 style): Pearson r between each subject''s off-diagonal
+          RSM entries and the mean RSM of the other 8 subjects, averaged over 9 subjects.
+          Ceiled score = (raw / ceiling)^2, clipped to [0, 1]'
+        consistency_metric: Pearson r of off-diagonal RSM entries
+        correction: none
+        correction_description: None (no Spearman-Brown); ceiling applied as (r/ceiling)^2.
+          A Jan 2026 change to r^2/ceiling (fe9cd00d) was reverted in ff2fafd9
+        number_of_splits: 9
+        number_of_splits_description: 9 (deterministic leave-one-subject-out, one
+          fold per subject; no random splits)
+        aggregation: Mean across 9 subjects
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subject-level RSM per region (ROI)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Each person's similarity matrix versus the others' average,
+          over nine; a conservative bound.
+        ceiling_summary_description: Each person's similarity matrix is compared with
+          the average matrix of the other participants, and these agreements are averaged
+          over all nine. This is the same test the model faces against each person,
+          and is a conservative (lower-bound) estimate of the best achievable agreement.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'Not stated (model: |mean| > 3.1 SD)'
+        unit_inclusion_criteria_description: 'Human voxel selection Not stated (no
+          dataset paper; data prepackaged as RSMs, no selection by Brain-Score). Model
+          units: drop zero-variance units, keep units with |mean response| > 3.1 x
+          SD of unit means, then z-score each unit'
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Per-subject RSMs (9 subjects), averaged
+      description:
+        what_limits_reliability: Subject differences and only 24 images from 9 subjects;
+          ceiling is a lower bound.
+        what_limits_reliability_description: No dataset paper, so the authors' account
+          is unknown. From the code, the ceiling is bounded by how much individual
+          subjects' similarity patterns differ from the group, and each matrix rests
+          on only 24 images (276 unique pairs) from 9 subjects. Because the ceiling
+          is a lower bound, ceiled scores can exceed 1 and are clipped.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (RSA)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: RSM Pearson r, (r/ceiling)², clipped
+      data_splits:
+        cross_validation: 'None: all 24 images used'
+        split_unit: N/A (no split)
+        stratification: N/A (no split)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; same 24 images used for
+          model and human RSMs)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
+        citation: Data packaging
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/benchmark_version
+      status: verified
+      sources:
+      - benchmark_code
+      note: 'Dissent: 1 | 1 (briefly 2 in fe9cd00d, reverted to 1 in ff2fafd9 on 2026-01-30)
+
+        Disagreement was: Value 1 agreed by all; one answer attributes the temporary
+        bump to 2 to commit fe9cd00d, but git shows 0af14b46 set version=2 (fe9cd00d
+        changed only the ceiling formula).
+
+        Reasons: git show 0af14b46 changes Coggan version=1 to version=2, fe9cd00d
+        has no version change, and ff2fafd9 reverts it to 1 (benchmark.py:180).; benchmark.py:180
+        has version=1; git show 0af14b46 changes version 1->2, fe9cd00d changes only
+        the ceiler and tests, and ff2fafd9 reverts the version to 1.; git log -S ''version=2''
+        on coggan2024_fMRI/benchmark.py shows 0af14b46 (2026-01-13) set version=2
+        and ff2fafd9 reverted it, while fe9cd00d changed only the ceiler; the current
+        line 180 is version=1.'
+    - path: /common/doi
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_normalized
+      status: undocumented
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - benchmark_code
+      - plugin_metadata
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 26 High, 3 Medium, 25 Low of 54 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /subjects/species
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /recording
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/modality
+      status: verified
+      sources:
+      - plugin_metadata
+    - path: /recording/brain_region
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /response_processing/time_window
+      status: undocumented
+      sources:
+      - benchmark_code
+      note: 'Dissent: N/A for data (fMRI response estimation not stated); model recorded
+        at time_bins [(0, 250)] ms | Not stated (no dataset paper); Brain-Score records
+        models in a 0-250 ms bin
+
+        Disagreement was: One answer labels the data side N/A rather than Not stated.
+
+        Reasons: benchmark.py:47 sets only the model''s time bin (0-250 ms); the fMRI
+        response window applies to the data but is undocumented, so it is Not stated
+        rather than N/A.; A time window applies to fMRI response estimation but is
+        undocumented, so Not stated fits better than N/A; benchmark.py:47 sets only
+        the model bin (0, 250) ms. I am revising my earlier answer.; benchmark.py:47
+        sets only the model recording bin (0, 250) ms, and with no paper the fMRI
+        response window is unknown, not inapplicable, so Not stated is right.'
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/consistency_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/correction
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /reliability/ceiling/number_of_splits
+      status: verified
+      sources:
+      - benchmark_code
+      - plugin_metadata
+      note: 'Note: One answer wrote N/A but also gave 9 deterministic folds; same
+        fact.'
+    - path: /reliability/ceiling/aggregation
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/unit_of_reliability
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_summary
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+  tong.Coggan2024_fMRI.V2-rdm:
+    common:
+      dataset: Coggan2024 fMRI
+      benchmark_version: 1
+      benchmark_version_description: 1 (set to 2 on 2026-01-13 in 0af14b46, reverted
+        to 1 on 2026-01-30 in ff2fafd9)
+      date_added: '2024-07-06'
+      citation: Coggan & Tong 2024, under review
+      citation_description: Coggan, D. D. & Tong, F. (2024). Evidence of strong amodal
+        completion in both early and high-level visual cortices. Under review (no
+        URL)
+      doi: Not stated (under review)
+      benchmark_type: neural
+      data_public: 'yes'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: Not stated (humans; model units z-scored)
+      data_normalized_description: 'Human data are stored as precomputed per-subject
+        24x24 RSMs (preprocessing Not stated). Model units: zero-variance units removed,
+        units with |mean| > 3.1 x SD of unit means kept, then z-scored per unit across
+        the 24 conditions before computing the model RSM'
+      metric_type: RSA, Pearson of RSMs, (r/ceiling)²
+      metric_reference: 'Not stated (ceiling: Nili et al. 2014)'
+      summary: fMRI of 9 people viewing 8 objects in 3 occlusion conditions; RSM comparison,
+        V1–IT.
+      summary_description: 'Human brain activity from 9 people was measured with fMRI
+        while they viewed 24 images: 8 objects from ImageNet, each in 3 occlusion
+        conditions. For each person and each of V1, V2, V4 and IT, Brain-Score stores
+        a 24x24 matrix of how similar the response patterns were for every image pair.
+        A model''s strongest-responding units are used to build the same kind of matrix,
+        which is correlated with each person''s matrix and averaged. That average
+        is compared with how well each person matches the rest of the group.'
+      overall_confidence: low
+      stimulus_count: 24
+    subjects:
+      species: human
+      species_description: Human (from Brain-Score data packaging; no dataset paper)
+      number_of_subjects: 9
+      number_of_subjects_description: 9 (from Brain-Score data packaging; no dataset
+        paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: fMRI (no paper)
+      field_strength: Not stated (no dataset paper)
+      tr: Not stated (no paper)
+      tr_description: Not stated (no dataset paper)
+      brain_region: v2
+      brain_region_description: V2 (ROI definition Not stated; no dataset paper)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+      number_of_neurons_or_sites_description: Not stated (no dataset paper); voxel
+        counts not provided - data are one 24x24 RSM per subject per region
+    response_processing:
+      time_window: Not stated
+      time_window_brainscore: 0–250 ms
+      binning_sorting_normalization: N/A (fMRI); Not stated (no dataset paper)
+      binning_sorting_normalization_description: N/A (fMRI, not electrophysiology);
+        voxel selection and pattern normalization in the fMRI analysis Not stated
+        (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: Not stated
+      visual_degrees_description: 9 deg (Brain-Score visual_degrees) (from Brain-Score
+        data packaging; no dataset paper)
+      visual_degrees_brainscore: 9°
+      presentation_duration: Not stated (no dataset paper)
+      repetitions_per_image: Not stated (no dataset paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: Not stated (no dataset paper)
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (24 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: None (no error term)
+        ceiling_method: Leave-one-subject-out RSM (Nili lower bound)
+        ceiling_method_description: 'Leave-one-subject-out lower-bound noise ceiling
+          (Nili et al. 2014 style): Pearson r between each subject''s off-diagonal
+          RSM entries and the mean RSM of the other 8 subjects, averaged over 9 subjects.
+          Ceiled score = (raw / ceiling)^2, clipped to [0, 1]'
+        consistency_metric: Pearson r of off-diagonal RSM entries
+        correction: none
+        correction_description: None (no Spearman-Brown); ceiling applied as (r/ceiling)^2.
+          A Jan 2026 change to r^2/ceiling (fe9cd00d) was reverted in ff2fafd9
+        number_of_splits: 9
+        number_of_splits_description: 9 (deterministic leave-one-subject-out, one
+          fold per subject; no random splits)
+        aggregation: Mean across 9 subjects
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subject-level RSM per region (ROI)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Each person's similarity matrix versus the others' average,
+          over nine; a conservative bound.
+        ceiling_summary_description: Each person's similarity matrix is compared with
+          the average matrix of the other participants, and these agreements are averaged
+          over all nine. This is the same test the model faces against each person,
+          and is a conservative (lower-bound) estimate of the best achievable agreement.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'Not stated (model: |mean| > 3.1 SD)'
+        unit_inclusion_criteria_description: 'Human voxel selection Not stated (no
+          dataset paper; data prepackaged as RSMs, no selection by Brain-Score). Model
+          units: drop zero-variance units, keep units with |mean response| > 3.1 x
+          SD of unit means, then z-score each unit'
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Per-subject RSMs (9 subjects), averaged
+      description:
+        what_limits_reliability: Subject differences and only 24 images from 9 subjects;
+          ceiling is a lower bound.
+        what_limits_reliability_description: No dataset paper, so the authors' account
+          is unknown. From the code, the ceiling is bounded by how much individual
+          subjects' similarity patterns differ from the group, and each matrix rests
+          on only 24 images (276 unique pairs) from 9 subjects. Because the ceiling
+          is a lower bound, ceiled scores can exceed 1 and are clipped.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (RSA)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: RSM Pearson r, (r/ceiling)², clipped
+      data_splits:
+        cross_validation: 'None: all 24 images used'
+        split_unit: N/A (no split)
+        stratification: N/A (no split)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; same 24 images used for
+          model and human RSMs)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
+        citation: Data packaging
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/benchmark_version
+      status: verified
+      sources:
+      - benchmark_code
+      note: 'Dissent: 1 | 1 (briefly 2 in fe9cd00d, reverted to 1 in ff2fafd9 on 2026-01-30)
+
+        Disagreement was: Value 1 agreed by all; one answer attributes the temporary
+        bump to 2 to commit fe9cd00d, but git shows 0af14b46 set version=2 (fe9cd00d
+        changed only the ceiling formula).
+
+        Reasons: git show 0af14b46 changes Coggan version=1 to version=2, fe9cd00d
+        has no version change, and ff2fafd9 reverts it to 1 (benchmark.py:180).; benchmark.py:180
+        has version=1; git show 0af14b46 changes version 1->2, fe9cd00d changes only
+        the ceiler and tests, and ff2fafd9 reverts the version to 1.; git log -S ''version=2''
+        on coggan2024_fMRI/benchmark.py shows 0af14b46 (2026-01-13) set version=2
+        and ff2fafd9 reverted it, while fe9cd00d changed only the ceiler; the current
+        line 180 is version=1.'
+    - path: /common/doi
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_normalized
+      status: undocumented
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - benchmark_code
+      - plugin_metadata
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 26 High, 3 Medium, 25 Low of 54 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /subjects/species
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /recording
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/modality
+      status: verified
+      sources:
+      - plugin_metadata
+    - path: /recording/brain_region
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /response_processing/time_window
+      status: undocumented
+      sources:
+      - benchmark_code
+      note: 'Dissent: N/A for data (fMRI response estimation not stated); model recorded
+        at time_bins [(0, 250)] ms | Not stated (no dataset paper); Brain-Score records
+        models in a 0-250 ms bin
+
+        Disagreement was: One answer labels the data side N/A rather than Not stated.
+
+        Reasons: benchmark.py:47 sets only the model''s time bin (0-250 ms); the fMRI
+        response window applies to the data but is undocumented, so it is Not stated
+        rather than N/A.; A time window applies to fMRI response estimation but is
+        undocumented, so Not stated fits better than N/A; benchmark.py:47 sets only
+        the model bin (0, 250) ms. I am revising my earlier answer.; benchmark.py:47
+        sets only the model recording bin (0, 250) ms, and with no paper the fMRI
+        response window is unknown, not inapplicable, so Not stated is right.'
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/consistency_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/correction
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /reliability/ceiling/number_of_splits
+      status: verified
+      sources:
+      - benchmark_code
+      - plugin_metadata
+      note: 'Note: One answer wrote N/A but also gave 9 deterministic folds; same
+        fact.'
+    - path: /reliability/ceiling/aggregation
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/unit_of_reliability
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_summary
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+  tong.Coggan2024_fMRI.V4-rdm:
+    common:
+      dataset: Coggan2024 fMRI
+      benchmark_version: 1
+      benchmark_version_description: 1 (set to 2 on 2026-01-13 in 0af14b46, reverted
+        to 1 on 2026-01-30 in ff2fafd9)
+      date_added: '2024-07-06'
+      citation: Coggan & Tong 2024, under review
+      citation_description: Coggan, D. D. & Tong, F. (2024). Evidence of strong amodal
+        completion in both early and high-level visual cortices. Under review (no
+        URL)
+      doi: Not stated (under review)
+      benchmark_type: neural
+      data_public: 'yes'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: Not stated (humans; model units z-scored)
+      data_normalized_description: 'Human data are stored as precomputed per-subject
+        24x24 RSMs (preprocessing Not stated). Model units: zero-variance units removed,
+        units with |mean| > 3.1 x SD of unit means kept, then z-scored per unit across
+        the 24 conditions before computing the model RSM'
+      metric_type: RSA, Pearson of RSMs, (r/ceiling)²
+      metric_reference: 'Not stated (ceiling: Nili et al. 2014)'
+      summary: fMRI of 9 people viewing 8 objects in 3 occlusion conditions; RSM comparison,
+        V1–IT.
+      summary_description: 'Human brain activity from 9 people was measured with fMRI
+        while they viewed 24 images: 8 objects from ImageNet, each in 3 occlusion
+        conditions. For each person and each of V1, V2, V4 and IT, Brain-Score stores
+        a 24x24 matrix of how similar the response patterns were for every image pair.
+        A model''s strongest-responding units are used to build the same kind of matrix,
+        which is correlated with each person''s matrix and averaged. That average
+        is compared with how well each person matches the rest of the group.'
+      overall_confidence: low
+      stimulus_count: 24
+    subjects:
+      species: human
+      species_description: Human (from Brain-Score data packaging; no dataset paper)
+      number_of_subjects: 9
+      number_of_subjects_description: 9 (from Brain-Score data packaging; no dataset
+        paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: fMRI (no paper)
+      field_strength: Not stated (no dataset paper)
+      tr: Not stated (no paper)
+      tr_description: Not stated (no dataset paper)
+      brain_region: v4
+      brain_region_description: V4 (ROI definition Not stated; no dataset paper)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+      number_of_neurons_or_sites_description: Not stated (no dataset paper); voxel
+        counts not provided - data are one 24x24 RSM per subject per region
+    response_processing:
+      time_window: Not stated
+      time_window_brainscore: 0–250 ms
+      binning_sorting_normalization: N/A (fMRI); Not stated (no dataset paper)
+      binning_sorting_normalization_description: N/A (fMRI, not electrophysiology);
+        voxel selection and pattern normalization in the fMRI analysis Not stated
+        (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: Not stated
+      visual_degrees_description: 9 deg (Brain-Score visual_degrees) (from Brain-Score
+        data packaging; no dataset paper)
+      visual_degrees_brainscore: 9°
+      presentation_duration: Not stated (no dataset paper)
+      repetitions_per_image: Not stated (no dataset paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: Not stated (no dataset paper)
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (24 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: None (no error term)
+        ceiling_method: Leave-one-subject-out RSM (Nili lower bound)
+        ceiling_method_description: 'Leave-one-subject-out lower-bound noise ceiling
+          (Nili et al. 2014 style): Pearson r between each subject''s off-diagonal
+          RSM entries and the mean RSM of the other 8 subjects, averaged over 9 subjects.
+          Ceiled score = (raw / ceiling)^2, clipped to [0, 1]'
+        consistency_metric: Pearson r of off-diagonal RSM entries
+        correction: none
+        correction_description: None (no Spearman-Brown); ceiling applied as (r/ceiling)^2.
+          A Jan 2026 change to r^2/ceiling (fe9cd00d) was reverted in ff2fafd9
+        number_of_splits: 9
+        number_of_splits_description: 9 (deterministic leave-one-subject-out, one
+          fold per subject; no random splits)
+        aggregation: Mean across 9 subjects
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subject-level RSM per region (ROI)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Each person's similarity matrix versus the others' average,
+          over nine; a conservative bound.
+        ceiling_summary_description: Each person's similarity matrix is compared with
+          the average matrix of the other participants, and these agreements are averaged
+          over all nine. This is the same test the model faces against each person,
+          and is a conservative (lower-bound) estimate of the best achievable agreement.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'Not stated (model: |mean| > 3.1 SD)'
+        unit_inclusion_criteria_description: 'Human voxel selection Not stated (no
+          dataset paper; data prepackaged as RSMs, no selection by Brain-Score). Model
+          units: drop zero-variance units, keep units with |mean response| > 3.1 x
+          SD of unit means, then z-score each unit'
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Per-subject RSMs (9 subjects), averaged
+      description:
+        what_limits_reliability: Subject differences and only 24 images from 9 subjects;
+          ceiling is a lower bound.
+        what_limits_reliability_description: No dataset paper, so the authors' account
+          is unknown. From the code, the ceiling is bounded by how much individual
+          subjects' similarity patterns differ from the group, and each matrix rests
+          on only 24 images (276 unique pairs) from 9 subjects. Because the ceiling
+          is a lower bound, ceiled scores can exceed 1 and are clipped.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (RSA)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: RSM Pearson r, (r/ceiling)², clipped
+      data_splits:
+        cross_validation: 'None: all 24 images used'
+        split_unit: N/A (no split)
+        stratification: N/A (no split)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; same 24 images used for
+          model and human RSMs)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
+        citation: Data packaging
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/benchmark_version
+      status: verified
+      sources:
+      - benchmark_code
+      note: 'Dissent: 1 | 1 (briefly 2 in fe9cd00d, reverted to 1 in ff2fafd9 on 2026-01-30)
+
+        Disagreement was: Value 1 agreed by all; one answer attributes the temporary
+        bump to 2 to commit fe9cd00d, but git shows 0af14b46 set version=2 (fe9cd00d
+        changed only the ceiling formula).
+
+        Reasons: git show 0af14b46 changes Coggan version=1 to version=2, fe9cd00d
+        has no version change, and ff2fafd9 reverts it to 1 (benchmark.py:180).; benchmark.py:180
+        has version=1; git show 0af14b46 changes version 1->2, fe9cd00d changes only
+        the ceiler and tests, and ff2fafd9 reverts the version to 1.; git log -S ''version=2''
+        on coggan2024_fMRI/benchmark.py shows 0af14b46 (2026-01-13) set version=2
+        and ff2fafd9 reverted it, while fe9cd00d changed only the ceiler; the current
+        line 180 is version=1.'
+    - path: /common/doi
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_normalized
+      status: undocumented
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - benchmark_code
+      - plugin_metadata
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 26 High, 3 Medium, 25 Low of 54 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /subjects/species
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /recording
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/modality
+      status: verified
+      sources:
+      - plugin_metadata
+    - path: /recording/brain_region
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /response_processing/time_window
+      status: undocumented
+      sources:
+      - benchmark_code
+      note: 'Dissent: N/A for data (fMRI response estimation not stated); model recorded
+        at time_bins [(0, 250)] ms | Not stated (no dataset paper); Brain-Score records
+        models in a 0-250 ms bin
+
+        Disagreement was: One answer labels the data side N/A rather than Not stated.
+
+        Reasons: benchmark.py:47 sets only the model''s time bin (0-250 ms); the fMRI
+        response window applies to the data but is undocumented, so it is Not stated
+        rather than N/A.; A time window applies to fMRI response estimation but is
+        undocumented, so Not stated fits better than N/A; benchmark.py:47 sets only
+        the model bin (0, 250) ms. I am revising my earlier answer.; benchmark.py:47
+        sets only the model recording bin (0, 250) ms, and with no paper the fMRI
+        response window is unknown, not inapplicable, so Not stated is right.'
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/consistency_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/correction
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /reliability/ceiling/number_of_splits
+      status: verified
+      sources:
+      - benchmark_code
+      - plugin_metadata
+      note: 'Note: One answer wrote N/A but also gave 9 deterministic folds; same
+        fact.'
+    - path: /reliability/ceiling/aggregation
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/unit_of_reliability
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_summary
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+  tong.Coggan2024_fMRI.IT-rdm:
+    common:
+      dataset: Coggan2024 fMRI
+      benchmark_version: 1
+      benchmark_version_description: 1 (set to 2 on 2026-01-13 in 0af14b46, reverted
+        to 1 on 2026-01-30 in ff2fafd9)
+      date_added: '2024-07-06'
+      citation: Coggan & Tong 2024, under review
+      citation_description: Coggan, D. D. & Tong, F. (2024). Evidence of strong amodal
+        completion in both early and high-level visual cortices. Under review (no
+        URL)
+      doi: Not stated (under review)
+      benchmark_type: neural
+      data_public: 'yes'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: Not stated (humans; model units z-scored)
+      data_normalized_description: 'Human data are stored as precomputed per-subject
+        24x24 RSMs (preprocessing Not stated). Model units: zero-variance units removed,
+        units with |mean| > 3.1 x SD of unit means kept, then z-scored per unit across
+        the 24 conditions before computing the model RSM'
+      metric_type: RSA, Pearson of RSMs, (r/ceiling)²
+      metric_reference: 'Not stated (ceiling: Nili et al. 2014)'
+      summary: fMRI of 9 people viewing 8 objects in 3 occlusion conditions; RSM comparison,
+        V1–IT.
+      summary_description: 'Human brain activity from 9 people was measured with fMRI
+        while they viewed 24 images: 8 objects from ImageNet, each in 3 occlusion
+        conditions. For each person and each of V1, V2, V4 and IT, Brain-Score stores
+        a 24x24 matrix of how similar the response patterns were for every image pair.
+        A model''s strongest-responding units are used to build the same kind of matrix,
+        which is correlated with each person''s matrix and averaged. That average
+        is compared with how well each person matches the rest of the group.'
+      overall_confidence: low
+      stimulus_count: 24
+    subjects:
+      species: human
+      species_description: Human (from Brain-Score data packaging; no dataset paper)
+      number_of_subjects: 9
+      number_of_subjects_description: 9 (from Brain-Score data packaging; no dataset
+        paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: fMRI (no paper)
+      field_strength: Not stated (no dataset paper)
+      tr: Not stated (no paper)
+      tr_description: Not stated (no dataset paper)
+      brain_region: it
+      brain_region_description: IT (ROI definition Not stated; no dataset paper)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+      number_of_neurons_or_sites_description: Not stated (no dataset paper); voxel
+        counts not provided - data are one 24x24 RSM per subject per region
+    response_processing:
+      time_window: Not stated
+      time_window_brainscore: 0–250 ms
+      binning_sorting_normalization: N/A (fMRI); Not stated (no dataset paper)
+      binning_sorting_normalization_description: N/A (fMRI, not electrophysiology);
+        voxel selection and pattern normalization in the fMRI analysis Not stated
+        (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: Not stated
+      visual_degrees_description: 9 deg (Brain-Score visual_degrees) (from Brain-Score
+        data packaging; no dataset paper)
+      visual_degrees_brainscore: 9°
+      presentation_duration: Not stated (no dataset paper)
+      repetitions_per_image: Not stated (no dataset paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: Not stated (no dataset paper)
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (24 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: None (no error term)
+        ceiling_method: Leave-one-subject-out RSM (Nili lower bound)
+        ceiling_method_description: 'Leave-one-subject-out lower-bound noise ceiling
+          (Nili et al. 2014 style): Pearson r between each subject''s off-diagonal
+          RSM entries and the mean RSM of the other 8 subjects, averaged over 9 subjects.
+          Ceiled score = (raw / ceiling)^2, clipped to [0, 1]'
+        consistency_metric: Pearson r of off-diagonal RSM entries
+        correction: none
+        correction_description: None (no Spearman-Brown); ceiling applied as (r/ceiling)^2.
+          A Jan 2026 change to r^2/ceiling (fe9cd00d) was reverted in ff2fafd9
+        number_of_splits: 9
+        number_of_splits_description: 9 (deterministic leave-one-subject-out, one
+          fold per subject; no random splits)
+        aggregation: Mean across 9 subjects
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subject-level RSM per region (ROI)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Each person's similarity matrix versus the others' average,
+          over nine; a conservative bound.
+        ceiling_summary_description: Each person's similarity matrix is compared with
+          the average matrix of the other participants, and these agreements are averaged
+          over all nine. This is the same test the model faces against each person,
+          and is a conservative (lower-bound) estimate of the best achievable agreement.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'Not stated (model: |mean| > 3.1 SD)'
+        unit_inclusion_criteria_description: 'Human voxel selection Not stated (no
+          dataset paper; data prepackaged as RSMs, no selection by Brain-Score). Model
+          units: drop zero-variance units, keep units with |mean response| > 3.1 x
+          SD of unit means, then z-score each unit'
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Per-subject RSMs (9 subjects), averaged
+      description:
+        what_limits_reliability: Subject differences and only 24 images from 9 subjects;
+          ceiling is a lower bound.
+        what_limits_reliability_description: No dataset paper, so the authors' account
+          is unknown. From the code, the ceiling is bounded by how much individual
+          subjects' similarity patterns differ from the group, and each matrix rests
+          on only 24 images (276 unique pairs) from 9 subjects. Because the ceiling
+          is a lower bound, ceiled scores can exceed 1 and are clipped.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (RSA)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: RSM Pearson r, (r/ceiling)², clipped
+      data_splits:
+        cross_validation: 'None: all 24 images used'
+        split_unit: N/A (no split)
+        stratification: N/A (no split)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; same 24 images used for
+          model and human RSMs)
+    sources:
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_fMRI
+        citation: Data packaging
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/coggan2024_fMRI
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/benchmark_version
+      status: verified
+      sources:
+      - benchmark_code
+      note: 'Dissent: 1 | 1 (briefly 2 in fe9cd00d, reverted to 1 in ff2fafd9 on 2026-01-30)
+
+        Disagreement was: Value 1 agreed by all; one answer attributes the temporary
+        bump to 2 to commit fe9cd00d, but git shows 0af14b46 set version=2 (fe9cd00d
+        changed only the ceiling formula).
+
+        Reasons: git show 0af14b46 changes Coggan version=1 to version=2, fe9cd00d
+        has no version change, and ff2fafd9 reverts it to 1 (benchmark.py:180).; benchmark.py:180
+        has version=1; git show 0af14b46 changes version 1->2, fe9cd00d changes only
+        the ceiler and tests, and ff2fafd9 reverts the version to 1.; git log -S ''version=2''
+        on coggan2024_fMRI/benchmark.py shows 0af14b46 (2026-01-13) set version=2
+        and ff2fafd9 reverted it, while fe9cd00d changed only the ceiler; the current
+        line 180 is version=1.'
+    - path: /common/doi
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_normalized
+      status: undocumented
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /common/metric_reference
+      status: undocumented
+      sources:
+      - benchmark_code
+      - plugin_metadata
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 26 High, 3 Medium, 25 Low of 54 applicable fields.
+
+        Set to Low (was Medium): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /subjects/species
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /subjects/number_of_subjects
+      status: probable
+      sources:
+      - data_packaging
+      - plugin_metadata
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /recording
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/modality
+      status: verified
+      sources:
+      - plugin_metadata
+    - path: /recording/brain_region
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /response_processing/time_window
+      status: undocumented
+      sources:
+      - benchmark_code
+      note: 'Dissent: N/A for data (fMRI response estimation not stated); model recorded
+        at time_bins [(0, 250)] ms | Not stated (no dataset paper); Brain-Score records
+        models in a 0-250 ms bin
+
+        Disagreement was: One answer labels the data side N/A rather than Not stated.
+
+        Reasons: benchmark.py:47 sets only the model''s time bin (0-250 ms); the fMRI
+        response window applies to the data but is undocumented, so it is Not stated
+        rather than N/A.; A time window applies to fMRI response estimation but is
+        undocumented, so Not stated fits better than N/A; benchmark.py:47 sets only
+        the model bin (0, 250) ms. I am revising my earlier answer.; benchmark.py:47
+        sets only the model recording bin (0, 250) ms, and with no paper the fMRI
+        response window is unknown, not inapplicable, so Not stated is right.'
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/consistency_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/correction
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /reliability/ceiling/number_of_splits
+      status: verified
+      sources:
+      - benchmark_code
+      - plugin_metadata
+      note: 'Note: One answer wrote N/A but also gave 9 deterministic folds; same
+        fact.'
+    - path: /reliability/ceiling/aggregation
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/unit_of_reliability
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_summary
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/session_structure/subject_variability_handling
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code

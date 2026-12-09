@@ -1,29 +1,377 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Bracci2019.anteriorVTC-rdm:
-        stimulus_set:
-            num_stimuli: 27
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0074
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bracci2019
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: IT
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: null
-            num_subjects: 12
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bracci2019
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: rdm
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/rdm
-            extra_notes: null
+  Bracci2019.anteriorVTC-rdm:
+    common:
+      dataset: Bracci2019
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Bracci et al. 2019, J Neurosci
+      citation_description: Bracci S, Ritchie JB, Kalfas I, Op de Beeck HP (2019).
+        The ventral visual pathway represents animal appearance over animacy, unlike
+        human behavior and deep neural networks. J Neurosci 39(33):6513-6525.
+      doi: 10.1523/JNEUROSCI.1714-18.2019
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, representational similarity
+        analysis)
+      data_public: partial
+      data_public_description: 'Partly. The paper puts the data used for the final
+        statistics on OSF (https://osf.io/k6qne/); other images and data on request.
+        Brain-Score''s copy is private (data_publicly_available: false; data test
+        marked private_access).'
+      data_access:
+        recorded_data: partial
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Per subject, each voxel is mean-centered across
+        the 27 conditions (no z-scoring); centered voxels are then averaged across
+        subjects. The paper also subtracted the mean response across conditions.
+      metric_type: RSA, Spearman of RDMs
+      metric_reference: Kriegeskorte et al. 2008
+      summary: Sixteen adults' fMRI to animals, objects and lookalikes; group RDM
+        compared by rank correlation.
+      summary_description: 'Sixteen adults had fMRI scans while viewing 27 photos
+        in nine sets of three: an animal, an everyday object, and an object shaped
+        like that animal (e.g. a cow, a mug, and a cow-shaped mug). In anterior ventral
+        temporal cortex, the animal-shaped objects were represented close to the real
+        animals. Brain-Score builds a group dissimilarity matrix for this region over
+        the 27 images. It compares that matrix with the model''s own by rank correlation,
+        then divides by how well single subjects agree with the rest of the group.'
+      overall_confidence: high
+      stimulus_count: 27
+    subjects:
+      species: human
+      number_of_subjects: 16
+      number_of_subjects_description: '17 recruited, 16 analysed (1 excluded for head
+        motion); Brain-Score metadata.yaml lists num_subjects: 12 (the count in the
+        assembly cannot be checked)'
+      number_of_subjects_brainscore: '12'
+      sex: 'Not stated (recruited: 9 of 17 male)'
+      age: Mean 30 years (adults)
+      awake_or_anesthetized: awake
+      task_during_recording: Animacy / appearance yes-no tasks
+      task_during_recording_tags:
+      - categorization
+      - button-press
+    recording:
+      modality: fMRI BOLD, event-related
+      field_strength: 3
+      field_strength_description: 3 T (Philips, 32-channel head coil)
+      tr: 2
+      tr_description: 2 s (TE 30 ms, flip 90 deg, 37 axial 3 mm slices, 72x72 matrix,
+        FoV 216 mm)
+      brain_region: it
+      brain_region_description: Anterior ventral occipitotemporal cortex (ant-VTC),
+        a group-level ROI; Brain-Score uses roi index 2 and records model region 'IT'
+      brain_region_brainscore: IT
+      hemisphere: Not stated
+      number_of_neurons_or_sites: Not stated
+      number_of_neurons_or_sites_description: Not stated (voxel count per ROI not
+        reported; set by group-level ROI mask)
+    response_processing:
+      time_window: 3 s GLM trial
+      time_window_brainscore: 70–170 ms
+      binning_sorting_normalization: N/A (fMRI); SPM12 GLM betas, mean-centered
+      binning_sorting_normalization_description: 'N/A (fMRI): SPM12 realignment, coregistration,
+        MNI normalization, 4 mm FWHM smoothing; GLM beta per condition per run with
+        6 motion regressors; betas mean-centered across conditions'
+    stimulus_presentation:
+      visual_degrees: Not stated
+      visual_degrees_description: Not stated in paper; Brain-Score uses 8 deg
+      visual_degrees_brainscore: 8°
+      presentation_duration: 1500
+      presentation_duration_description: 1500 ms, followed by 1500 ms fixation
+      repetitions_per_image: '48'
+      repetitions_per_image_brainscore: '1'
+      fixation_requirement: Not stated
+      fixation_requirement_description: Not stated (fixation screens between trials;
+        no eye tracking or fixation requirement reported)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 48 per subject
+        number_of_trials_total: Not stated (~20,088 derived)
+        number_of_stimuli_with_repeats: 27 of 27 (×4 per run)
+        number_of_trials_per_subject: 1,296 stimulus trials (derived)
+      noise:
+        noise_ceiling_method: Leave-one-subject-out RDM correlation
+        noise_ceiling_method_description: Per ROI, each subject's 27x27 correlation
+          matrix correlated with the mean matrix of the remaining subjects, averaged
+          across subjects (Op de Beeck et al. 2008)
+        paper_reported_reliability: Not stated (Fig. 4B bands only)
+        paper_reported_reliability_description: Not stated as numbers; reliability
+          per ROI is shown only as shaded bands in Fig. 4B
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only (ceiling_func returns 1)
+        ceiling_value_description: Not stated (computed at runtime); ceiling_func
+          returns 1, but __call__ divides by a runtime inter-subject ceiling
+        ceiling_error: Not stated (no error computed)
+        ceiling_method: Leave-one-subject-out RSA
+        ceiling_method_description: Leave-one-subject-out. For each subject, the subject-centered
+          ROI data give an RDM (1 - Pearson r). Its lower triangle is Spearman-correlated
+          with the mean RDM of the other subjects, and the result is averaged over
+          subjects. Score = raw Spearman / ceiling.
+        consistency_metric: Spearman of RDM lower triangles
+        correction: none
+        number_of_splits: null
+        number_of_splits_description: One fold per subject (leave-one-subject-out;
+          no random splits)
+        aggregation: Mean across subjects
+        unit_of_reliability: subject
+        unit_of_reliability_description: 'Subject: one whole-ROI RDM per subject'
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (static fMRI betas; the model is recorded in a single
+          70-170 ms time bin, which is squeezed out)
+        ceiling_summary: Leave-one-out RDM agreement over 27 images, computed at runtime;
+          scores can exceed 1.
+        ceiling_summary_description: The ceiling measures how well one person's dissimilarity
+          pattern for the 27 images matches the average pattern of everyone else,
+          averaged over people. It is recomputed each time a model is scored, and
+          the model's rank correlation is divided by it. The model is compared with
+          the full group average, which is less noisy than one person, so the normalized
+          score can go above 1.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: No further filtering (roi == 2)
+        unit_inclusion_criteria_description: 'Paper: a group-level ROI of visually
+          active voxels (all stimuli vs baseline, p < 0.001 uncorrected) that are
+          spatially contiguous within the Neuromorphometrics atlas ant-VTC ROI. Brain-Score:
+          all voxels with roi == 2; no further filtering.'
+        units_before_after_filtering: Not stated
+      session_structure:
+        session_structure: 2 sessions × 6 runs
+        session_structure_description: Two scanning sessions on separate days (at
+          most 7 days apart), 6 experimental runs each (12 total). Each run had 230
+          volumes (paper prints '7 min and 14 ms'), began and ended with 14 s fixation,
+          and showed 27 images x 4 plus 9 fixation trials x 4 in random order.
+        drift_handling: Motion correction only
+        drift_handling_brainscore: none
+        subject_variability_handling: 'Group RDM (paper: per-subject stats)'
+      description:
+        what_limits_reliability: Only 27 images, so rank correlations are coarse;
+          patterns differ between people.
+        what_limits_reliability_description: With only 27 images there are 351 image
+          pairs, so rank correlations are coarse and noisy. fMRI patterns differ between
+          people, and the ceiling depends on how well they agree. Head motion cost
+          one participant and several runs. The lookalike images drew stronger responses
+          tied to task difficulty, which may add structure unrelated to appearance.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (RSA)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: RDM Spearman vs group RDM / ceiling
+      data_splits:
+        cross_validation: 'None: all 27 images in one RDM'
+        split_unit: N/A (no cross-validation)
+        stratification: N/A (no cross-validation)
+        train_test_overlap: N/A (no training)
+        train_test_overlap_description: N/A (no training; all 27 stimuli used in one
+          comparison)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1523/JNEUROSCI.1714-18.2019
+        citation: Bracci S, Ritchie JB, Kalfas I, Op de Beeck HP (2019). The ventral
+          visual pathway represents animal appearance over animacy, unlike human behavior
+          and deep neural networks. J Neurosci 39(33):6513-6525.
+      dataset_documentation:
+        kind: other
+        citation: Experimental design; Participants
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/bracci2019
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/bracci2019
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/rdm
+        citation: Metric code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/bracci2019
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - plugin_metadata
+      note: 'Note: One answer leads with ''No in Brain-Score''; it gives the same
+        facts in a different order.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/summary
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer does not give the subject count; this is an omission,
+        not a contradiction.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 45 High, 0 Medium, 10 Low of 55 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - plugin_metadata
+    - path: /subjects/number_of_subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+      note: 'Note: One answer cites p.6515 for ''Participants''; the text is on p.6514.'
+    - path: /subjects/sex
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+      - plugin_metadata
+    - path: /response_processing/time_window
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/presentation_duration
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/repetitions_per_image
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Note: One answer does not put ''Not stated'' first; it gives the same
+        derived count.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer leaves out the fixation trials.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/number_of_splits
+      status: verified
+      sources:
+      - benchmark_code
+      note: 'Note: One answer writes ''N/A'' before the same description.'
+    - path: /reliability/ceiling/reliability_threshold
+      status: verified
+      sources:
+      - benchmark_code
+      note: 'Note: ''None'' and ''N/A (no threshold)'' state the same fact.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: Only one answer each mentions that the group ROI blurs individual
+        anatomy and that tasks differed by run.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code

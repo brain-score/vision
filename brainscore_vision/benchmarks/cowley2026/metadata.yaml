@@ -1,0 +1,441 @@
+schema_version: '2.0'
+domain: vision
+benchmarks:
+  Cowley2026.V4-pls:
+    common:
+      dataset: Cowley2026
+      benchmark_version: 1
+      date_added: '2026-09-08'
+      citation: Cowley et al. 2026, Nature
+      citation_description: Cowley BR, Stan PL, Pillow JW, Smith MA (2026). Compact
+        deep neural network models of the visual cortex. Nature 652(8111):947-954.
+      doi: 10.1038/s41586-026-10150-1
+      benchmark_type: neural
+      benchmark_type_description: Neural (macaque V4 electrophysiology, PLS regression)
+      data_public: 'yes'
+      data_public_description: 'Yes, from the authors: processed responses and images
+        are on GitHub (cowleygroup/V4_compact_models) and raw data at doi:10.1184/R1/30500090.
+        Brain-Score''s copy is in a private S3 bucket (data tests marked private_access).'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No. Raw spike counts (50-150 ms) are averaged over
+        repetitions and used as is; no z-scoring or centering (PLS scale=False).
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4 array spiking in three macaques; PLS fit over four test sessions,
+        ceiled by split-half.
+      summary_description: Electrode arrays in visual area V4 of three male rhesus
+        monkeys recorded spiking while the animals held their gaze on a dot and colourful
+        natural photos flashed for 100 ms each. Brain-Score uses the four held-out
+        test sessions, each with 1,200 to 1,600 new images shown about ten times (219
+        neurons in all). A linear (PLS) mapping from model features to each session's
+        neurons is fit on 90% of the images and tested on the rest. The squared prediction
+        correlation is divided by the neurons' split-half reliability, and the result
+        is averaged over the four sessions.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Rhesus macaque (Macaca mulatta)
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (WE, PE, RA); 4 test sessions, two from PE
+        5 months apart
+      sex: All male (3)
+      age: 13, 12, 7 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, then saccade
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 96-electrode Utah array electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      brain_region_description: V4 (prelunate gyrus, medial to the inferior occipital
+        sulcus; likely layers 4-5, not checked histologically); Brain-Score selects
+        region 'V4'
+      hemisphere: left
+      number_of_neurons_or_sites: 219
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '219 V4 units across the 4 test sessions,
+        one unit per channel: 33 (190923, WE), 89 (201025, PE), 55 (210225, PE), 42
+        (211022, RA). Across all 50 sessions: 21-89 units (median 58). 96 electrodes
+        per array.'
+    response_processing:
+      time_window: 50–150 ms
+      binning_sorting_normalization: 100 ms bin from 50 ms; no normalization
+      binning_sorting_normalization_description: Automated deep-learning spike classification
+        (Issar et al. 2020; custom MATLAB), one unit per channel (mix of single and
+        multi-units). Units under 1 spike/s or with SNR < 0.15 were dropped. Manual
+        sorting of the test sessions changed R^2 by < 0.02. Spike counts in a single
+        100 ms bin starting 50 ms after onset; no further normalization.
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: 11.2, 10.6 and 8.0 deg square images for WE, PE
+        and RA; Brain-Score uses 11.2 deg for all sessions
+      visual_degrees_brainscore: 11.2°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image with a 100 ms grey screen
+        between images; 6 or 8 images per trial after a 150 ms initial fixation
+      repetitions_per_image: ~10
+      repetitions_per_image_brainscore: '14'
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: central fixation on a blue dot (150
+        ms initial hold, held through the sequence), monitored with an EyeLink 1000.
+        A repeat was kept if the animal fixated while that image was shown, even if
+        fixation broke later in the trial.'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: ~10 average (2–24)
+        number_of_trials_total: Not stated
+        number_of_stimuli_with_repeats: 5,200 test images (≥2 repeats)
+        number_of_trials_per_subject: Not stated (per-session only)
+      noise:
+        noise_ceiling_method: Unbiased R²_ER (Pospisil & Bair)
+        noise_ceiling_method_description: Noise-corrected R^2_ER (Pospisil & Bair
+          2021 unbiased estimator, removing repeat-to-repeat variance). The authors
+          compared it with Brain-Score's split-half Spearman-Brown R^2 and found little
+          difference.
+        paper_reported_reliability: Not stated (SNR ≥ 0.15 cutoff)
+        paper_reported_reliability_description: 'No split-half reliability value is
+          reported. Units were kept only if SNR >= 0.15. Median noise-corrected model
+          R^2 is reported: deep ensemble 0.62, ResNet50-robust 0.48.'
+        signal_to_noise_ratio: Not stated (threshold SNR >= 0.15)
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime); test.py gives
+          only expected AlexNet score 0.3319 (+/-0.005), not the ceiling
+        ceiling_error: Runtime only (per-session SEM)
+        ceiling_method: Even/odd split-half + Spearman-Brown
+        ceiling_method_description: Per session, repetitions are relabelled into even/odd
+          halves (repetition % 2) and each half is repeat-averaged. Per-neuron Pearson
+          r across images is Spearman-Brown corrected, then the median over neurons
+          and the mean over 10 splits are taken. Benchmark ceiling = mean of the 4
+          session ceilings; each session's score = r^2 / that session's ceiling.
+        consistency_metric: Pearson r per neuron, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        number_of_splits_description: 10 (ShuffleSplit, train_size 0.5, random_state
+          1). With only 2 repetition labels, every split is the same even/odd partition.
+        aggregation: Neuron median, split, 4-session mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Single neuron (electrode unit), within each
+          session
+        reliability_threshold: 'None (paper: SNR >= 0.15)'
+        temporal: false
+        temporal_description: No (single 50-150 ms bin)
+        ceiling_summary: Per-session alternating split-half neuron reliability, scaled
+          up; median neuron per session.
+        ceiling_summary_description: For each session, every image's repeats are split
+          into two alternating halves. Each neuron's half-averaged responses are correlated
+          across images, and the result is scaled up to estimate full-data reliability.
+          The median neuron's value is that session's ceiling. A model's squared prediction
+          correlation is divided by it session by session, then averaged over sessions.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No further filtering (paper: SNR ≥ 0.15)'
+        unit_inclusion_criteria_description: 'Paper: one unit per channel, firing
+          rate >= 1 spike/s and SNR >= 0.15; Brain-Score: all packaged V4 units, no
+          further filtering'
+        units_before_after_filtering: Not stated → 219 units
+      session_structure:
+        session_structure: 50 sessions
+        session_structure_description: 'Each session lasted multiple hours: all images
+          were shown once in random order, then re-shown in new random orders until
+          satiation, in trials of 6-8 images. There were 50 sessions in total (44
+          training, 1 validation, 1 comparison, 4 test). Brain-Score uses the 4 test
+          sessions (2019-09-23, 2020-10-25, 2021-02-25, 2021-10-22), each with unique
+          images, scores each separately and averages them.'
+        session_structure_brainscore: 4 test sessions
+        drift_handling: None; sessions separate
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-session mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Modest uneven repeats, mixed single/multi-unit sites,
+          partial receptive-field coverage.
+        what_limits_reliability_description: Repeat counts are modest and uneven across
+          images and sessions, and the single 100 ms window keeps spike counts noisy.
+          Units are a mix of single and multi-unit activity. Receptive fields cover
+          only part of each image, especially in monkey RA. Each session has its own
+          set of neurons because the array shifts between sessions.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: 'PLS (paper: factorized L2 readout)'
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median neuron Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: '10 shuffle splits, 90/10 (paper: eightfold)'
+        split_unit: Image, within session
+        stratification: None (no object categories)
+        train_test_overlap: none
+        train_test_overlap_description: 'None: repetitions are averaged before splitting,
+          so train and test images are disjoint within each split; images are also
+          unique across sessions'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1038/s41586-026-10150-1
+        citation: Cowley BR, Stan PL, Pillow JW, Smith MA (2026). Compact deep neural
+          network models of the visual cortex. Nature 652(8111):947-954.
+      dataset_documentation:
+        kind: other
+        citation: official release github.com/cowleygroup/V4_compact_models (data_V4_responses/readme.txt
+          data table; responses_raw/*.npy); official release github.com/cowleygroup/V4_compact_models,
+          data_V4_responses/readme.txt data table
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/cowley2026
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/cowley2026
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/cowley2026
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      note: 'Note: All three cite the same two papers. One answer wrongly says the
+        metric code has no BIBTEX; the module defines BIBTEX (Schrimpf 2018) and BIBTEX_PLS
+        (Yamins 2014).'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 53 High, 1 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+    - path: /subjects/age
+      status: probable
+      sources:
+      - dataset_paper
+      note: 'Dissent: 13, 12 and 7 years (WE, PE, RA)
+
+        Disagreement was: One answer says the exact age is not stated; two give 13,
+        12 and 7 years.
+
+        Reasons: Rechecked Methods ''Experimental animals'' (papers/Cowley2026_Nature.txt
+        line 1002), which says only ''three adult male rhesus macaques''; the local
+        text has no reporting summary, and the DOI page was not reachable, so the
+        per-animal ages could not be checked.; Reporting summary ''Laboratory animals''
+        (papers/Cowley2026_Nature.txt line 2091) states ages 13, 12 and 7 years for
+        WE, PE and RA; Methods only says ''adult'', so the reporting summary resolves
+        it.; The reporting summary''s ''Laboratory animals'' entry (Cowley2026_Nature.txt,
+        reporting-summary section) gives ages of 13, 12 and 7 years for WE, PE'
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/number_of_neurons_or_sites
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      note: 'Note: Two answers say the per-session counts are in Supplementary Table
+        1, which was not available. The third gives them from the release''s readme
+        table, and they sum to 219. This is not a contradiction.'
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/repetitions_per_image
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      note: 'Note: One answer adds per-session means it computed itself from the raw
+        files (14.4, 11.8, 6.0, 20.0). Those are left out; the readme''s stated per-session
+        values agree with them.'
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Dissent: Average ~10 per image in test sessions (variable per image;
+        >= 2, images with 1 repeat discarded); exact values in Supplementary Table
+        1 | Per-image repeats: 190923 4-28 (median 14), 201025 11-19 (median 12),
+        210225 5-15 (median 6), 211022 18-28 (median 20); images with only 1 repeat
+        discarded
+
+        Disagreement was: One answer gives per-session ranges and medians it computed
+        itself from the downloaded raw arrays (e.g. 190923 4-28, 211022 18-28). These
+        do not come from a stated source, and the maxima go beyond the paper''s 2-24
+        range.
+
+        Reasons: Methods (lines 1033-1039, 1116-1117) state 2-24 repeats per image
+        across sessions, an average of 10 in test sessions, and single-repeat images
+        discarded; option 1''s self-computed maxima of 28 contradict the paper''s
+        stated range.; Methods ''Predicting V4 responses'' gives an average of 10
+        repeats per test image and ''Experimental task'' says images with one repeat
+        were discarded, with exact values in Supplementary Table 1; self-computed
+        per-session ranges are not from a stated source and exceed the paper''s 2-24
+        range.; Methods p.954 says per-session repeats ranged from 2 to 24 and test
+        sessions ave
+
+        Cross-check note: The 2-24 range is reported across all 50 sessions, not specifically
+        the test sessions.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated (Supplementary Table 1 not available); roughly 5,200
+        images x ~10 repeats = ~52,000 image presentations across the 4 test sessions
+        (estimate) | 70,643 image presentations across the 4 test sessions (17,303
+        + 14,176 + 7,206 + 31,958)
+
+        Disagreement was: One answer gives 70,643 presentations, a sum it computed
+        itself from the downloaded raw files; the other two say Not stated.
+
+        Reasons: Methods give only averages (1,200-1,600 images, ~10 repeats) and
+        defer exact counts to Supplementary Table 1; no stated source gives a total,
+        and option 2''s 70,643 is the researcher''s own computation.; Methods report
+        only averages (1,200-1,600 images, ~10 repeats) and point to Supplementary
+        Table 1, which is not in the text; neither a self-computed sum nor an estimate
+        is a stated value.; Neither the paper text nor the release readme states a
+        total trial count; my 70,643 was a sum I computed from the raw arrays, so
+        it should not be reported as a stated value.
+
+        Cross-check note: Not stated (the release readme gives per-session images
+        and repeats per image; per-image counts are in responses_raw).'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer says every image has >= 4 repeats, based on its own
+        count from the raw files. This does not contradict >= 2, but no source states
+        it, so it is left out.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated (per session ~1,200-1,600 images x ~10 repeats; exact
+        counts in Supplementary Table 1) | WE 17,303; PE 21,382 (two sessions); RA
+        31,958 image presentations
+
+        Disagreement was: One answer gives per-animal totals (WE 17,303; PE 21,382;
+        RA 31,958) that it computed itself from the downloaded raw files.
+
+        Reasons: Methods ''Experimental task and data collection'' and ''Predicting
+        V4 responses'' report no per-animal trial counts (Supplementary Table 1 only),
+        so option 2''s sums are not from a stated source.; Methods give no per-animal
+        trial counts, only per-session averages with exact values in the unavailable
+        Supplementary Table 1; per-animal sums computed from raw files are not a stated
+        source.; Neither the paper Methods nor the release readme states per-animal
+        trial totals; my per-animal sums were my own computation from the raw files.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/ceiling/number_of_splits
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer leaves out that the splits are all the same partition.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      note: 'Note: Two answers do not give the per-session split; the readme states
+        it.'
+    - path: /reliability/session_structure/drift_handling
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer says PE''s two test sessions were ~5 months apart; the
+        session dates (2020-10-25, 2021-02-25) give 4 months, so this is left out.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+      - brainscore_code

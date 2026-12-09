@@ -1,29 +1,401 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    tong.Coggan2024_behavior-ConditionWiseAccuracySimilarity:
-        stimulus_set:
-            num_stimuli: 22560
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 12.6584
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_behavior
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 30
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_behavior
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: custom
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_behavior
-            extra_notes: null
+  tong.Coggan2024_behavior-ConditionWiseAccuracySimilarity:
+    common:
+      dataset: Coggan2024 behavior
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Coggan & Tong 2024, CCN poster
+      citation_description: 'Benchmark BIBTEX: Coggan, D. D. & Tong, F. (2024). Modeling
+        human visual recognition of occluded objects. In prep (unavailable). Write-up
+        read: Coggan, D. D. & Tong, F. (2024). Naturalistic dataset augmentations
+        lead to more human-like recognition of occluded objects in convolutional neural
+        networks. CCN 2024, Poster B69.'
+      doi: Not stated (in prep)
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human 8-way object classification of
+        occluded images)
+      data_public: 'yes'
+      data_public_description: 'Yes per metadata.yaml (data_publicly_available: true);
+        hosted on Brain-Score S3 bucket brainscore-storage/brainio-brainscore, though
+        the data and benchmark tests are marked @pytest.mark.private_access'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No; the BehavioralAssembly holds raw per-trial
+        human 8-AFC category choices plus a 0/1 human_accuracy coordinate, with no
+        normalization
+      metric_type: Condition accuracy Pearson r, (r/ceiling)²
+      metric_reference: 'N/A (custom; ceiling: Nili et al. 2014)'
+      summary: Thirty adults categorized occluded ImageNet objects; model's 18-condition
+        accuracy pattern correlated with humans.
+      summary_description: Thirty adults saw grayscale ImageNet photos of objects
+        from eight categories, mostly partly covered by black or white shapes of nine
+        kinds that left 10% to 80% of the object visible. Each image appeared for
+        100 ms and was then replaced by a noise pattern, after which the person chose
+        one of eight category names. Accuracy was summarized for each occluder kind,
+        color and visibility level. Brain-Score fits a simple classifier on model
+        features from separate clean ImageNet images, measures the model's accuracy
+        in each of the 18 occluder kind-by-color conditions, and correlates that pattern
+        with each person's, scaled by how well people agree with one another.
+      overall_confidence: high
+      stimulus_count: 22560
+    image_level:
+      consistency_metric: N/A (condition-level accuracy r)
+      consistency_metric_description: 'N/A (no image-level metric; object-occluder
+        pairings were randomized per subject, so scoring is condition-level: Pearson
+        r of mean accuracy across 18 occluder type x color conditions per subject)'
+      human_human_ceiling: N/A (condition-level; runtime only)
+      human_human_ceiling_description: N/A at image level; condition-level human-human
+        ceiling computed by Brain-Score at runtime (Not stated numerically). Paper
+        shows a noise ceiling as a grey bar in Fig. 2B with no number given
+    subjects:
+      number_of_subjects: 30
+      trials_per_subject: '752 (packaging comment: 753)'
+      species_of_subject: human
+      subject_expertise: Not stated
+      age_range: Not stated
+      exclusion_criteria: Not stated
+      compensation_or_reward: Not stated
+    experimental_paradigm:
+      paradigm: 8-AFC masked occluded-object categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - masked
+      response_format: 8-way category choice
+      number_of_response_options: 8
+      number_of_response_options_description: 8 (bear, bison, elephant, hare, jeep,
+        table lamp, sports car, teapot)
+      response_modality: Not stated
+      instructions: Not stated
+      feedback: Not stated
+      practice_trials: Not stated
+    stimulus_presentation:
+      presentation_duration: 100
+      masking: true
+      masking_description: 'Yes, backward mask: pink Fourier noise pattern replaced
+        the image'
+      response_window: Not stated
+      viewing_conditions: Not stated (10° images)
+      visual_degrees: 10
+      visual_degrees_description: 10 deg; Brain-Score uses 10 deg (source_visual_degrees,
+        rescaled to each model's visual_degrees via place_on_screen)
+      visual_degrees_brainscore: 10°
+      trial_order: Not stated (pairing randomized)
+      condition_manipulation: 9 occluders × color × visibility
+      condition_manipulation_brainscore: '18'
+    measurements:
+      dependent_measures: 8-AFC category choice + accuracy
+      dependent_measures_description: 8-AFC category choice per trial and its correctness
+        (0/1 accuracy); analysed as classification accuracy by occluder type, color
+        and visibility
+      reaction_time_recorded: Not stated (none in assembly)
+      reaction_time_recorded_description: Not stated (not in paper; no RT coordinate
+        in Brain-Score assembly)
+      confidence_recorded: Not stated
+      confidence_recorded_description: Not stated (not in paper; no confidence field
+        in assembly)
+      trials_per_image: 1 (one per subject)
+      trials_per_subject_per_image: '1'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 (no repeats)
+        number_of_trials_total: '22560'
+        number_of_stimuli_with_repeats: 0 (all 22560 stimuli unique)
+        number_of_trials_per_subject: '752'
+      noise:
+        noise_ceiling_method: 'Not stated (paper; BS: leave-one-subject-out)'
+        noise_ceiling_method_description: Noise ceiling shown as a grey bar in Fig.
+          2B; method not described in the CCN paper. Brain-Score uses leave-one-subject-out
+          correlation with the group mean (see Ceiling method)
+        paper_reported_reliability: Not stated (Fig. 2B only)
+        paper_reported_reliability_description: Not stated numerically (noise ceiling
+          only shown graphically in Fig. 2B)
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 30 LOO)
+        ceiling_method: Leave-one-subject-out accuracy correlation
+        ceiling_method_description: 'Leave-one-subject-out: for each subject, Pearson
+          r between that subject''s mean accuracies in the 18 occluder type x color
+          conditions (visibility < 1) and the mean of the other 29 subjects; ceiling
+          = mean r (lower-bound noise ceiling, Nili et al. 2014)'
+        consistency_metric: Pearson r of condition mean accuracy
+        correction: none
+        correction_description: None on the ceiling (no Spearman-Brown). Model score
+          ceiled as (mean r_model / ceiling)^2, assuming equal reliabilities (Yamins
+          2014). Briefly changed to r^2/ceiling (fe9cd00d, 2026-01-15) and reverted
+          (ff2fafd9, 2026-01-30)
+        number_of_splits: 30
+        number_of_splits_description: 30 (one leave-one-subject-out split per subject)
+        aggregation: Mean of 30 leave-one-out r
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subjects (individual subject vs rest-of-group,
+          over 18 conditions)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Each person's 18-condition accuracy profile versus the other
+          29's average; conservative bound.
+        ceiling_summary_description: Brain-Score checks how well each person's accuracy
+          profile across the 18 occluder kind-and-color conditions is predicted by
+          the average profile of the other 29 people, then averages these correlations
+          over all 30 people. Because the comparison uses a finite group average,
+          the value is a conservative lower bound. A model's mean correlation with
+          individuals is divided by this value and squared.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: All 30 kept; occluded trials only
+        unit_inclusion_criteria_description: All 30 subjects included; no subject
+          or trial exclusion in code; only occluded trials (visibility < 1) enter
+          score and ceiling
+        units_before_after_filtering: 30 → 30 subjects
+      session_structure:
+        session_structure: Not stated
+        drift_handling: Not stated
+        subject_variability_handling: Per-subject condition correlations, averaged
+      description:
+        what_limits_reliability: Each image seen once; agreement only over 18 condition
+          means, so noisy.
+        what_limits_reliability_description: Each person saw every occluded image
+          once, with randomized object-occluder pairings, so agreement can only be
+          measured on accuracy averaged within 18 broad conditions, not per image.
+          Each condition mean rests on a few dozen binary responses pooled over visibility
+          levels and categories, and each per-person correlation uses only 18 points,
+          so individual correlations are noisy.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Logistic readout on 2048 images
+        mapping_hyperparameters: Logistic regression, C=1e-3
+        comparison_metric: Accuracy-profile Pearson r, (r/ceiling)²
+      data_splits:
+        cross_validation: 'None: separate fitting set'
+        split_unit: Stimulus set, 2048 fit/22560 test
+        stratification: Not stated (same 8 classes)
+        train_test_overlap: none
+        train_test_overlap_description: 'None intended: fitting images are an independent
+          set of ImageNet images from the same 8 classes; overlap not verified in
+          code'
+    sources:
+      dataset_paper:
+        kind: paper
+        citation: 'Benchmark BIBTEX: Coggan, D. D. & Tong, F. (2024). Modeling human
+          visual recognition of occluded objects. In prep (unavailable). Write-up
+          read: Coggan, D. D. & Tong, F. (2024). Naturalistic dataset augmentations
+          lead to more human-like recognition of occluded objects in convolutional
+          neural networks. CCN 2024, Poster B69.'
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/coggan2024_behavior
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/coggan2024_behavior
+        citation: Data packaging
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/coggan2024_behavior
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/doi
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: probable
+      sources:
+      - benchmark_code
+      - plugin_metadata
+      note: 'Dissent: N/A (custom metric defined in benchmark code; metadata reference:
+        null) | Not stated (metadata reference: null; custom in-benchmark metric).
+        Ceiling docstring cites Nili et al., 2014 for the lower-bound noise-ceiling
+        approach
+
+        Disagreement was: Two answers give N/A (custom in-benchmark metric); one gives
+        Not stated.
+
+        Reasons: metadata.yaml:26 has reference: null and the metric is custom (line
+        25), so N/A applies; benchmark.py:99 cites Nili et al. 2014 for the ceiling
+        and line 121 cites Yamins 2014 for the ceiler.; metadata.yaml:26 gives reference:
+        null and the metric is defined in benchmark.py:77-93; the Nili 2014 and Yamins
+        2014 mentions (benchmark.py:99,121) are ceiling and correction references,
+        not the metric''s paper, so N/A is right.; metadata.yaml:26 has reference:
+        null and the metric is a custom correlation defined in benchmark.py:77-93,
+        so no metric paper applies; the docstring at benchmark.py:96-101 cites'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 45 High, 0 Medium, 20 Low of 65 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/number_of_subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - plugin_metadata
+    - path: /subjects/trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/species_of_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /experimental_paradigm
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/paradigm
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/response_format
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/number_of_response_options
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/response_window
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/viewing_conditions
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/trial_order
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/reaction_time_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/confidence_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - curation_workbook
+      note: 'Dissent: N/A (behavioral accuracy; no drift correction described or applied)
+        | Not stated
+
+        Disagreement was: Two answers give Not stated; one gives N/A (behavioral accuracy;
+        no drift correction described or applied).
+
+        Reasons: Drift handling is a data-collection fact; the CCN paper never mentions
+        sessions, blocks or drift, and the benchmark code (benchmark.py:77-90) cannot
+        show whether the authors corrected for it, so the answer should be Not stated,
+        not N/A.; The CCN paper''s Human Behavior section says nothing about sessions
+        or drift, and benchmark.py:77-90 having no drift step does not show the field
+        is inapplicable, so Not stated is safer than N/A.; The CCN paper''s Human
+        Behavior section and benchmark.py say nothing about drift across sessions,
+        and drift can occur in behavior too, so the honest value is Not state
+
+        Cross-check note: Not stated (no drift handling described in the CCN paper;
+        Brain-Score code applies none, benchmark.py:77-90@15e53e3)'
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: undocumented
+      sources:
+      - data_packaging

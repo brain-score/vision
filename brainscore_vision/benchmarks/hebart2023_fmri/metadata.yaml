@@ -1,0 +1,2793 @@
+schema_version: '2.0'
+domain: vision
+benchmarks:
+  Hebart2023_fmri.IT-ridge:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: it
+      brain_region_description: 'IT, defined by Brain-Score as the union of 9 Glasser
+        HCP-MMP parcels: TE1p, TE2p, FFC, VVC, VMV2, VMV3, PHA1, PHA2, PHA3 (this
+        grouping is not described in the paper)'
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 759
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '759 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 250/389/120)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same IT ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → IT 759 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α=1, per subject
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.IT-ridgecv:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: it
+      brain_region_description: 'IT, defined by Brain-Score as the union of 9 Glasser
+        HCP-MMP parcels: TE1p, TE2p, FFC, VVC, VMV2, VMV3, PHA1, PHA2, PHA3 (this
+        grouping is not described in the paper)'
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 759
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '759 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 250/389/120)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same IT ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → IT 759 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per subject
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, GCV
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer omits the internal alpha-selection LOO; not a contradiction.'
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.V1-ridge:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: v1
+      brain_region_description: V1 (dataset retinotopic ROI 'V1', Bayesian pRF atlas;
+        Benson & Winawer 2018)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 915
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '915 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 385/356/174)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same V1 ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → V1 915 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α=1, per subject
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.V1-ridgecv:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: v1
+      brain_region_description: V1 (dataset retinotopic ROI 'V1', Bayesian pRF atlas;
+        Benson & Winawer 2018)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 915
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '915 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 385/356/174)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same V1 ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → V1 915 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per subject
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, GCV
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer omits the internal alpha-selection LOO; not a contradiction.'
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.V2-ridge:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: v2
+      brain_region_description: V2 (dataset retinotopic ROI 'V2', Bayesian pRF atlas)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 666
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '666 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 257/278/131)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same V2 ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → V2 666 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α=1, per subject
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.V2-ridgecv:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: v2
+      brain_region_description: V2 (dataset retinotopic ROI 'V2', Bayesian pRF atlas)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 666
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '666 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 257/278/131)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same V2 ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → V2 666 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per subject
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, GCV
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer omits the internal alpha-selection LOO; not a contradiction.'
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.V4-ridge:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: v4
+      brain_region_description: V4 (dataset retinotopic ROI 'hV4', Bayesian pRF atlas)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 478
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '478 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 152/225/101)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same V4 ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → V4 478 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α=1, per subject
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'
+  Hebart2023_fmri.V4-ridgecv:
+    common:
+      dataset: THINGS-fMRI (Hebart2023)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY,
+        Kidder A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+        collection of large-scale datasets for investigating object representations
+        in human brain and behavior. eLife 12:e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: neural
+      benchmark_type_description: Neural (human fMRI, voxel-wise response prediction
+        / encoding)
+      data_public: partial
+      data_public_description: Partly. Original THINGS-fMRI data are public (raw MRI
+        on OpenNeuro ds004192; derivatives incl. single-trial betas on figshare; CC0).
+        Brain-Score neural assemblies are on a public S3 bucket, but THINGS stimuli
+        must be obtained by the user under the THINGS license and packaged locally;
+        benchmark tests are marked private_access.
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: Yes. Brain-Score z-scores each voxel (mean 0, SD
+        1 across presentations) separately within the train split (8,640 trials) and
+        test split (1,200 trials incl. repeats) at packaging, per subject and ROI.
+        Source betas are single-trial GLM estimates from percent-signal-change time
+        series.
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: 3 T fMRI of three adults viewing THINGS photos; ridge prediction of
+        100 held-out images.
+      summary_description: Three adults were scanned with 3 T fMRI over 12 main sessions
+        while they viewed about 8,740 photos of everyday objects from the THINGS database,
+        flashed briefly while they watched for odd artificial catch images. For each
+        image the authors estimated one response value per voxel. Most images were
+        shown once; 100 test images were repeated 12 times to gauge reliability. Brain-Score
+        fits a ridge mapping from model features to each subject's reliable voxels
+        in V1, V2, V4 or an IT-like ventral region on the 8,640 training images, then
+        scores how well it predicts responses to the 100 held-out images, relative
+        to the data's own repeat reliability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 3
+      number_of_subjects_description: 3 (F1-F3); Brain-Score uses all 3 (subjects
+        '01','02','03')
+      sex: 1 male, 2 female
+      age: Mean 25.33 years
+      awake_or_anesthetized: awake
+      task_during_recording: Fixation + oddball catch detection
+      task_during_recording_tags:
+      - oddball-detection
+      - fixation
+      - button-press
+    recording:
+      modality: Whole-brain fMRI, single-trial betas
+      field_strength: 3
+      field_strength_description: 3 T (Siemens Magnetom Prisma, 32-channel head coil)
+      tr: 1.5
+      tr_description: 1.5 s (TE 33 ms, flip angle 75 deg, 2 mm isotropic, multiband
+        factor 3)
+      brain_region: v4
+      brain_region_description: V4 (dataset retinotopic ROI 'hV4', Bayesian pRF atlas)
+      hemisphere: Not stated
+      hemisphere_description: Not stated (paper does not specify ROI lateralization;
+        Brain-Score applies no hemisphere selection)
+      hemisphere_brainscore: no selection
+      number_of_neurons_or_sites: 478
+      number_of_neurons_or_sites_unit: voxels
+      number_of_neurons_or_sites_description: '478 voxels after nc_testset > 30% filter
+        (subjects 01/02/03: 152/225/101)'
+    response_processing:
+      time_window: 'N/A (fMRI; BS: 70–170 ms)'
+      binning_sorting_normalization: N/A (fMRI); BS z-scores betas per split
+      binning_sorting_normalization_description: 'N/A (fMRI, not electrophysiology).
+        Paper: fMRIPrep 20.2.0, ICA noise regressors and degree-4 polynomials regressed
+        out, per-voxel HRF from 20-HRF library, fractional ridge single-trial GLM,
+        rescaled betas. Brain-Score: per-voxel z-score within split.'
+    stimulus_presentation:
+      visual_degrees: 10
+      visual_degrees_description: 10 deg (fixation crosshair 0.5 deg); Brain-Score
+        VISUAL_DEGREES = 10
+      visual_degrees_brainscore: 10°
+      presentation_duration: 500
+      presentation_duration_description: 500 ms, followed by 4 s fixation (SOA 4.5
+        s)
+      repetitions_per_image: 1 train, 12 test
+      fixation_requirement: true
+      fixation_requirement_description: Yes, instructed to keep eyes on a central
+        0.5 deg fixation crosshair; no eye tracking reported for the fMRI study (eye
+        tracking described for MEG only)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 12 test, 1 train
+        number_of_trials_total: 33,120
+        number_of_trials_total_brainscore: 9,840 per subject
+        number_of_stimuli_with_repeats: 100 test images
+        number_of_trials_per_subject: 11,040
+        number_of_trials_per_subject_brainscore: 9,840
+      noise:
+        noise_ceiling_method: Analytical ceiling, per voxel
+        noise_ceiling_method_description: 'Analytical noise ceiling (Allen et al.
+          2022): noise variance pooled across repeats, signal variance from image
+          means; NC = signal/(signal+noise), adjusted for 12-trial averaging (test)
+          and unadjusted (single trial), per voxel'
+        paper_reported_reliability: NC up to ~80% (12-trial, EVC)
+        paper_reported_reliability_description: Test-set (12-trial) noise ceilings
+          up to ~80% explainable variance in early visual cortex, highest in F1 and
+          F2; single-trial ceilings lower and more variable across participants; ICA
+          denoising increased ceilings. No per-ROI numbers given.
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime; same V4 ceiling
+          for ridge and ridgecv)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median voxel
+        ceiling_method_description: 'internal_consistency split-half on the 1,200
+          unaveraged test trials: 12 repetitions split 6 vs 6 (ShuffleSplit, 10 splits,
+          random_state=1), each half averaged, Pearson r per voxel across 100 test
+          images, Spearman-Brown corrected; median over voxels, mean over splits.
+          In scoring, a per-subject ceiling = mean over splits of median over that
+          subject''s voxels.'
+        consistency_metric: Pearson r per voxel, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2
+        number_of_splits: 10
+        aggregation: Voxel median, split mean, per subject
+        unit_of_reliability: voxel
+        reliability_threshold: nc_testset > 30
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-voxel split-half of 12 viewings on 100 test images, Spearman-Brown;
+          median voxel.
+        ceiling_summary_description: 'The ceiling measures how repeatable each voxel''s
+          responses to the 100 test images are: the 12 viewings are split randomly
+          into two sets of six, each set is averaged, and the two averages are correlated
+          per voxel, then stepped up to full-data size with Spearman-Brown. The median
+          voxel is taken and averaged over 10 random splits, per subject. A model''s
+          squared prediction correlation is divided by this value.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: ROI mask + nc_testset > 30%
+        unit_inclusion_criteria_description: Voxel lies in the region's ROI mask (V1,
+          V2, hV4 from the retinotopic atlas; IT = 9 Glasser parcels) and its test-set
+          noise ceiling nc_testset > 30%. All voxels were uploaded; filtering is applied
+          at load time.
+        units_before_after_filtering: 18,394 (all ROIs) → V4 478 voxels
+      session_structure:
+        session_structure: 15–16 sessions; 12 main × 10 runs
+        session_structure_description: '15-16 MRI sessions per participant: 1-2 localizer/pRF
+          sessions, 12 main THINGS sessions, 2 final sessions for other datasets.
+          Each main session: 10 runs (~7 min) of 92 trials (72 object, 10 test, 10
+          catch), covering all 720 concepts and all 100 test images once; resting-state
+          run at end; sessions at similar time of day (+/-2 h).'
+        drift_handling: Head casts, noise regressors
+        drift_handling_brainscore: z-score
+        subject_variability_handling: Per-subject regression and ceiling, averaged
+      description:
+        what_limits_reliability: Three subjects, single-trial training images, and
+          only 100 repeated test images.
+        what_limits_reliability_description: Only three people were scanned, and each
+          training image was seen once, so the mapping is fit on noisy single-trial
+          estimates. Only 100 repeated test images set the ceiling. Reliability differs
+          across participants and areas, with higher-level regions such as IT and
+          V4 having fewer reliable voxels than early visual cortex. The fast 4.5 s
+          design means neighboring trial responses overlap, adding modelling uncertainty.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per subject
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, GCV
+        comparison_metric: Median voxel Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 8,640/100 split'
+        split_unit: Image, predefined train/test
+        stratification: None (fixed split; paper chose test set)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap; object concepts overlap
+          (the 100 test images are other exemplars drawn from the same 720 concepts)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart MN, Contier O, Teichmann L, Rockter AH, Zheng CY, Kidder
+          A, Corriveau A, Vaziri-Pashkam M, Baker CI (2023). THINGS-data, a multimodal
+          collection of large-scale datasets for investigating object representations
+          in human brain and behavior. eLife 12:e82580.
+      dataset_documentation:
+        kind: other
+        citation: bumped 2->3 in commit 0af14b4 (2026-01-13); Noise ceiling estimation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023_fmri
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023_fmri
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Partly. Original THINGS-fMRI data are public (OpenNeuro ds004192,
+        Figshare); Brain-Score neural assemblies are on a public S3 bucket, but THINGS
+        stimuli must be | Yes. Paper: all THINGS-data freely available (raw MRI on
+        OpenNeuro ds004192, derivatives incl. single-trial betas on figshare, CC0).
+        Brain-Score: neural assembl
+
+        Disagreement was: Two answers say ''Partly''; one says ''Yes''. All three
+        report the same underlying facts (public paper data, public S3 neural assemblies,
+        stimuli withheld for licensing), so the difference is the headline yes/partly
+        label.
+
+        Reasons: Rechecked get_local_stimuli.py:2-3@a2b5473 (stimuli must be self-obtained
+        under THINGS license, only neural data on public S3), benchmarks/hebart2023_fmri/test.py:8@a2b5473
+        (private_access marker; option 1''s test.py:95 does not exist in this 38-line
+        file), and paper Data availability p.27 (data freely available); since Brain-Score
+        does not distribute the stimuli, ''Partly'' fits better than ''Yes''.; Rechecked
+        get_local_stimuli.py:2-3 (stimuli must be obtained by the user due to licensing;
+        only neural data on public S3), benchmarks test.py:8,26 (private_access marks)
+        and paper Data availability p.
+
+        Cross-check note: Add that the THINGS images can be downloaded by anyone from
+        OSF (osf.io/jum2f), after accepting the license and using the provided password;
+        Brain-Score just doesn''t serve them.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /response_processing
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+      - brainscore_code
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer adds that F3 had clearly lower reliability; the paper
+        says F1/F2 were highest but all were qualitatively similar, so this was not
+        kept.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/cross_validation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer omits the internal alpha-selection LOO; not a contradiction.'
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+      note: 'Note: One answer writes N/A rather than None; same fact.'

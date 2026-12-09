@@ -46,9 +46,7 @@ benchmarks:
     subjects:
       species: macaque
       species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
-        (M. fascicularis); Brain-Score metadata.yaml lists ''human'', which is inconsistent
-        with the paper'
-      species_brainscore: human
+        (M. fascicularis)'
       number_of_subjects: 13
       number_of_subjects_description: '13 monkeys (neurons pooled across animals;
         per-area animal counts not given; Brain-Score metadata num_subjects: null)'
@@ -397,9 +395,7 @@ benchmarks:
     subjects:
       species: macaque
       species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
-        (M. fascicularis); Brain-Score metadata.yaml lists ''human'', which is inconsistent
-        with the paper'
-      species_brainscore: human
+        (M. fascicularis)'
       number_of_subjects: 13
       number_of_subjects_description: '13 monkeys (neurons pooled across animals;
         per-area animal counts not given; Brain-Score metadata num_subjects: null)'
@@ -747,9 +743,7 @@ benchmarks:
     subjects:
       species: macaque
       species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
-        (M. fascicularis); Brain-Score metadata.yaml lists ''human'', which is inconsistent
-        with the paper'
-      species_brainscore: human
+        (M. fascicularis)'
       number_of_subjects: 13
       number_of_subjects_description: '13 monkeys (neurons pooled across animals;
         per-area animal counts not given; Brain-Score metadata num_subjects: null)'
@@ -1096,9 +1090,7 @@ benchmarks:
     subjects:
       species: macaque
       species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
-        (M. fascicularis); Brain-Score metadata.yaml lists ''human'', which is inconsistent
-        with the paper'
-      species_brainscore: human
+        (M. fascicularis)'
       number_of_subjects: 13
       number_of_subjects_description: '13 monkeys (neurons pooled across animals;
         per-area animal counts not given; Brain-Score metadata num_subjects: null)'

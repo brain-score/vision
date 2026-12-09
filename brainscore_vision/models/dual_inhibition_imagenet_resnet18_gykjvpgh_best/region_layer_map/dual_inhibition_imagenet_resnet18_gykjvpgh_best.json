@@ -1,0 +1,6 @@
+{
+    "V1": "features.maxpool",
+    "V2": "features.layer3",
+    "V4": "features.layer3",
+    "IT": "features.layer4"
+}

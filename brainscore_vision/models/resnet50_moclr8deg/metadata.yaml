@@ -1,0 +1,219 @@
+schema_version: '2.0'
+domain: vision
+models:
+  resnet50-moclr8deg:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: probable
+      sources:
+      - curation_workbook
+    model:
+      display_name: resnet50-moclr8deg
+      version: Checkpoint resnet50_moclr_linear_sdnoattn.pth
+      architecture:
+        family: convolutional_neural_network
+        description: CNN (ResNet-50) with custom head; self-supervised MoCLR-pretrained
+          features (inferred)
+      parameter_count: 25600000
+      parameter_count_exact: false
+      trainable_layers: All layers trained during external MoCLR self-supervised pretraining;
+        loaded frozen (strict=False) for inference
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 224
+        width: 224
+      visual_degrees: null
+      visual_degrees_description: null
+      supervision:
+        type: self_supervised
+        description: Self-supervised pretrain (MoCLR) + linear probe
+    training:
+      process: Custom ResNet-50 (attn_pool=False) loaded with MoCLR self-supervised
+        linear-probe weights from Brain-Score S3; strict=False load; 224x224
+      objective: MoCLR contrastive self-supervised objective (external, not in this
+        file)
+      loss: Contrastive (MoCLR, external)
+      learning_rate: null
+      batch_size: null
+      preprocessing: load_preprocess_images, image_size=224 (standard)
+    data:
+      summary: Self-supervised MoCLR pretraining dataset (likely ImageNet, per Tomasev
+        et al. 2022 DeepMind paper - inferred, not stated in file)
+      training_datasets:
+      - identifier: self-supervised-moclr-pretraining-datase
+        name: Self-supervised MoCLR pretraining dataset (likely ImageNet, per Tomasev
+          et al. 2022 DeepMind paper - inferred, not stated in file)
+        description: null
+        role: training
+    io:
+      modality: image
+      interface: RGB tensor 3x224x224 -> intermediate activations at named layers
+        incl. fc
+      input_format: RGB tensor 3x224x224
+      output_format: intermediate activations at named layers incl. fc
+      tokenizer: null
+    provenance:
+      weights_provider: Brain-Score S3 storage; underlying MoCLR pretraining likely
+        Google DeepMind (Tomasev et al.) by naming convention
+      checkpoint: resnet50_moclr_linear_sdnoattn.pth, SHA1 e09f117c...
+      source_url: null
+      curation_confidence: medium
+    legal:
+      license: 'Submission code: MIT; underlying weights license unconfirmed'
+    eval:
+      test_datasets:
+      - identifier: brain-score-neural-behavioral-benchmark
+        name: Brain-Score neural/behavioral benchmark stimulus sets (confirmed via
+          ModelCommitment/metadata registration)
+        description: null
+    use:
+      applications:
+      - Self-supervised-representation / human-alignment research
+      - Brain-Score benchmarking
+      biases:
+      - Inherits biases of underlying self-supervised pretraining corpus
+      limitations:
+      - Self-supervised features may transfer less directly to some Brain-Score benchmarks
+        than supervised training
+      users:
+      - Self-supervised-learning and human-alignment researchers
+    people:
+      creators:
+      - Likely Tomasev et al. (Google DeepMind, MoCLR paper) by naming convention
+        - unconfirmed in file
+      organizations:
+      - Likely Google DeepMind by naming convention; unconfirmed
+    lineage:
+      base_models:
+      - identifier: resnet-50
+        name: ResNet-50
+        relationship: variant_of
+    legacy:
+      architecture: DCNN
+      total_parameter_count: 25600000
+      runnable: true

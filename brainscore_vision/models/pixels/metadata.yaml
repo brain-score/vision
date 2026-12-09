@@ -1,0 +1,204 @@
+schema_version: '2.0'
+domain: vision
+models:
+  pixels:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: verified
+      sources:
+      - curation_workbook
+    model:
+      display_name: pixels
+      version: null
+      architecture:
+        family: raw_pixels
+        description: null
+      parameter_count: 0
+      parameter_count_exact: true
+      trainable_layers: '0'
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 256
+        width: 256
+      visual_degrees: null
+      visual_degrees_description: null
+      supervision:
+        type: null
+        description: null
+    training:
+      process: null
+      objective: null
+      loss: null
+      learning_rate: null
+      batch_size: null
+      preprocessing: Convert image to RGB, resize to 256x256; no normalization applied
+    data:
+      summary: null
+    io:
+      modality: image
+      interface: image, single 'pixels' pseudo-layer – raw RGB array resized to 256x256x3
+        (196,608 values)
+      input_format: image, single 'pixels' pseudo-layer – raw RGB array resized to
+        256x256x3 (196,608 values)
+      output_format: null
+      tokenizer: null
+    provenance:
+      weights_provider: null
+      checkpoint: null
+      source_url: null
+      curation_confidence: null
+    legal:
+      license: MIT License (Brain-Score repo)
+    eval:
+      test_datasets:
+      - identifier: brain-score-benchmark-stimuli-sets-free
+        name: Brain-Score benchmark stimuli sets (FreemanZiemba2013 V1/V2, MajajHong2015
+          V4/IT, Sanghavi2020/SanghaviJozwik2020/SanghaviMurty2020, Rajalingham2018-i2n
+          behavioral, etc.) – not a classification test set
+        description: null
+    use:
+      applications:
+      - Baseline/floor ("null model") for interpreting Brain-Score results – isolates
+        how much of a real model's score reflects learned representation vs. trivial
+        pixel similarity
+      limitations:
+      - Captures no learned/semantic features
+      - scores near the bottom of the public leaderboard on nearly all neural (V1,
+        V2, V4, IT) and behavioral benchmarks (~490-510th of ~511 models)
+      users:
+      - Brain-Score benchmark developers/researchers needing a reference floor score
+    people:
+      creators:
+      - Martin Schrimpf
+      organizations:
+      - DiCarlo Lab, MIT
+    legacy:
+      architecture: Pixels
+      total_parameter_count: 0
+      trainable_layers: 0
+      runnable: true

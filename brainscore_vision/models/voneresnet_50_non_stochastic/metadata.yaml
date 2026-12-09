@@ -1,15 +1,234 @@
+schema_version: '2.0'
+domain: vision
 models:
-    voneresnet-50-non_stochastic:
-        architecture: DCNN
-        model_family: resnet, vone
-        total_parameter_count: 27500264
-        trainable_parameter_count: 25580264
-        total_layers: 157
-        trainable_layers: 54
-        model_size_mb: 110.0
-        training_dataset: null
-        task_specialization: null
-        brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/models/voneresnet_50_non_stochastic
-        huggingface_link: null
-        extra_notes: null
-        runnable: true
+  voneresnet-50-non_stochastic:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+      legacy:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+    assertions:
+    - path: /data/summary
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /provenance/source_url
+      status: probable
+      sources:
+      - legacy
+    model:
+      display_name: voneresnet-50-non_stochastic
+      version: v0.1 weights release (Jun 30, 2020)
+      architecture:
+        family: hybrid_biological_convolutional
+        description: Biologically-fixed V1 front-end + CNN (ResNet) back-end
+      parameter_count: 25600000
+      parameter_count_exact: false
+      trainable_layers: All ResNet-50 conv/BN/FC layers trainable; VOneBlock Gabor
+        filters fixed
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 224
+        width: 224
+      visual_degrees: 8.0
+      visual_degrees_description: 8 degrees
+      supervision:
+        type: supervised
+        description: Fully supervised (1000-way classification)
+    training:
+      process: Gabor filter bank (fixed) -> simple/complex-cell nonlinearity -> noise
+        generator disabled -> bottleneck -> ResNet-50 stages 1-4 -> classifier
+      objective: Cross-entropy classification loss on ImageNet labels
+      loss: Cross-entropy
+      learning_rate: null
+      batch_size: null
+      preprocessing: Normalize mean=[0.5,0.5,0.5], std=[0.5,0.5,0.5]
+    data:
+      summary: ImageNet (ILSVRC2012)
+      training_datasets:
+      - identifier: imagenet-ilsvrc2012
+        name: ImageNet (ILSVRC2012)
+        description: 1K
+        role: training
+    io:
+      modality: image
+      interface: RGB tensor 3x224x224 -> 1000-class logits or intermediate activations
+        (Brain-Score API)
+      input_format: RGB tensor 3x224x224
+      output_format: 1000-class logits or intermediate activations (Brain-Score API)
+      tokenizer: null
+    provenance:
+      weights_provider: DiCarlo Lab (github.com/dicarlolab/vonenet); S3-hosted
+      checkpoint: Epoch-70 checkpoint, noise generator disabled at inference
+      source_url: https://github.com/brain-score/vision/tree/master/brainscore_vision/models/voneresnet_50_non_stochastic
+      curation_confidence: null
+    legal:
+      license: GNU GPL v3+
+    eval:
+      test_datasets:
+      - identifier: imagenet-val-50k-brain-score-benchma
+        name: ImageNet val (50K) + Brain-Score benchmark stimulus sets
+        description: null
+      validation_datasets:
+      - identifier: imagenet-1k-standard-validation-split
+        name: ImageNet-1K standard validation split
+        description: null
+    use:
+      applications:
+      - Computational neuroscience (V1 modeling)
+      - adversarial robustness research
+      - Brain-Score benchmarking
+      biases:
+      - Inherits ImageNet dataset biases (object-centric, Western-centric sourcing)
+      limitations:
+      - Clean accuracy/robustness trade off with V1 channel count
+      - lacks noise-driven robustness gains
+      users:
+      - Vision neuroscientists, ML robustness researchers
+    people:
+      creators:
+      - Dapello, Marques, Schrimpf, Geiger, Cox, DiCarlo
+      organizations:
+      - MIT DiCarlo Lab
+    lineage:
+      base_models:
+      - identifier: resnet-50
+        name: ResNet-50
+        relationship: variant_of
+    legacy:
+      architecture: DCNN
+      model_family: resnet, vone
+      total_parameter_count: 27500264
+      trainable_parameter_count: 25580264
+      total_layers: 157
+      trainable_layers: 54
+      model_size_mb: 110.0
+      training_dataset: null
+      task_specialization: null
+      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/models/voneresnet_50_non_stochastic
+      huggingface_link: null
+      extra_notes: null
+      runnable: true

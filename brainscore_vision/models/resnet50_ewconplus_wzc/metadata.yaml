@@ -1,0 +1,219 @@
+schema_version: '2.0'
+domain: vision
+models:
+  resnet50_ewconplus_wzc:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: uncertain
+      sources:
+      - curation_workbook
+    model:
+      display_name: resnet50_ewconplus_wzc
+      version: Checkpoint resnet50_ewcon+_wzc_checkpoint_89.pth (epoch 89), user-submitted
+        (S3 path user_672)
+      architecture:
+        family: convolutional_neural_network
+        description: CNN (ResNet-50), custom checkpoint; possible EWC-style continual-learning
+          regularization (unconfirmed)
+      parameter_count: 25600000
+      parameter_count_exact: false
+      trainable_layers: All layers trained during external fine-tuning (through epoch
+        89); loaded frozen for inference
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 224
+        width: 224
+      visual_degrees: null
+      visual_degrees_description: null
+      supervision:
+        type: supervised
+        description: Fully supervised
+    training:
+      process: torchvision resnet50() loaded from a custom user-submitted checkpoint
+        (epoch 89, DataParallel-stripped); custom preprocessing with NO ImageNet mean/std
+        normalization applied
+      objective: null
+      loss: null
+      learning_rate: null
+      batch_size: null
+      preprocessing: 'Custom Compose: Resize(224,224) -> ToTensor -> unsqueeze; NO
+        normalization applied (real difference from other entries)'
+    data:
+      summary: ImageNet-1k (assumed, standard classification checkpoint); training_dataset
+        not stated in file
+      training_datasets:
+      - identifier: imagenet-1k-assumed-standard-classific
+        name: ImageNet-1k (assumed, standard classification checkpoint)
+        description: null
+        role: training
+      - identifier: training-dataset-not-stated-in-file
+        name: training_dataset not stated in file
+        description: null
+        role: training
+    io:
+      modality: image
+      interface: RGB tensor 3x224x224 (unnormalized) -> intermediate activations
+      input_format: RGB tensor 3x224x224 (unnormalized)
+      output_format: intermediate activations
+      tokenizer: null
+    provenance:
+      weights_provider: Individual Brain-Score user submission (S3 path user_672)
+      checkpoint: resnet50_ewcon+_wzc_checkpoint_89.pth
+      source_url: null
+      curation_confidence: medium
+    legal:
+      license: 'Submission code: MIT (assumed)'
+    eval:
+      test_datasets:
+      - identifier: brain-score-neural-behavioral-benchmark
+        name: Brain-Score neural/behavioral benchmark stimulus sets (confirmed via
+          ModelCommitment/metadata registration)
+        description: null
+    use:
+      applications:
+      - Continual-learning / regularization research (if EWC-related)
+      - Brain-Score benchmarking
+      biases:
+      - Inherits ImageNet dataset biases (assumed)
+      limitations:
+      - Custom preprocessing omits normalization - may cause distribution mismatch
+        vs standard-trained expectations
+      users:
+      - Continual-learning researchers (tentative)
+    people:
+      organizations:
+      - Individual Brain-Score contributor
+    lineage:
+      base_models:
+      - identifier: resnet-50
+        name: ResNet-50
+        relationship: variant_of
+    legacy:
+      architecture: DCNN
+      total_parameter_count: 25600000
+      runnable: true

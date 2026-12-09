@@ -1,0 +1,176 @@
+schema_version: '2.0'
+domain: vision
+models:
+  AT_efficientnet-b2:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: undocumented
+      sources:
+      - curation_workbook
+    model:
+      display_name: AT_efficientnet-b2
+      version: null
+      architecture:
+        family: convolutional_neural_network
+        description: null
+      parameter_count: null
+      parameter_count_exact: null
+      trainable_layers: null
+      recurrent: null
+      input_resolution:
+        channels: null
+        height: null
+        width: null
+      visual_degrees: null
+      visual_degrees_description: null
+      supervision:
+        type: null
+        description: null
+    training:
+      process: null
+      objective: null
+      loss: null
+      learning_rate: null
+      batch_size: null
+      preprocessing: null
+    data:
+      summary: null
+    io:
+      modality: image
+      interface: null
+      input_format: null
+      output_format: null
+      tokenizer: null
+    provenance:
+      weights_provider: null
+      checkpoint: null
+      source_url: null
+      curation_confidence: null
+    legal:
+      license: null
+    legacy:
+      runnable: true

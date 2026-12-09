@@ -1,0 +1,205 @@
+schema_version: '2.0'
+domain: vision
+models:
+  grcnn:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: uncertain
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: uncertain
+      sources:
+      - curation_workbook
+    model:
+      display_name: grcnn
+      version: checkpoint_params_grcnn55.pt
+      architecture:
+        family: recurrent_convolutional_neural_network
+        description: CNN with explicit recurrent gating at each stage (Gated Recurrent
+          CNN family, inferred)
+      parameter_count: null
+      parameter_count_exact: null
+      trainable_layers: All GRCNN-55 layers trained during external training; loaded
+        frozen for inference
+      recurrent: true
+      input_resolution:
+        channels: 3
+        height: 224
+        width: 224
+      visual_degrees: null
+      visual_degrees_description: null
+      supervision:
+        type: supervised
+        description: Fully supervised (assumed)
+    training:
+      process: Custom GRCNN-55 with gated recurrent iterations (iter_1/2/3/4, iter_g_*)
+        at each of 4 stages, loaded from Brain-Score S3 checkpoint
+      objective: null
+      loss: null
+      learning_rate: null
+      batch_size: null
+      preprocessing: load_preprocess_images, image_size=224 (standard)
+    data:
+      summary: null
+    io:
+      modality: image
+      interface: RGB tensor 3x224x224 -> intermediate activations at gated recurrent
+        stage sublayers
+      input_format: RGB tensor 3x224x224
+      output_format: intermediate activations at gated recurrent stage sublayers
+      tokenizer: null
+    provenance:
+      weights_provider: Brain-Score S3 storage; original GRCNN-55 training source
+        unconfirmed
+      checkpoint: checkpoint_params_grcnn55.pt, SHA1 20fb844e...
+      source_url: null
+      curation_confidence: medium
+    legal:
+      license: 'Submission code: MIT; underlying weights license unconfirmed'
+    eval:
+      test_datasets:
+      - identifier: brain-score-neural-behavioral-benchmark
+        name: Brain-Score neural/behavioral benchmark stimulus sets (confirmed via
+          ModelCommitment/metadata registration)
+        description: null
+    use:
+      applications:
+      - Recurrent-architecture / gated-CNN research
+      - Brain-Score benchmarking
+      biases:
+      - Inherits ImageNet dataset biases (assumed)
+      limitations:
+      - Custom architecture makes performance/behavior harder to compare directly
+        against standard published results
+      users:
+      - Recurrent-architecture researchers
+    people:
+      creators:
+      - Likely Wang/Liang-derived gated recurrent CNN lineage (bibtex in file is INCORRECT
+        - cites an unrelated flowchart-to-code paper)
+    lineage:
+      base_models:
+      - identifier: grcnn-55
+        name: GRCNN-55
+        relationship: variant_of

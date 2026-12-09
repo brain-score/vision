@@ -1,0 +1,219 @@
+schema_version: '2.0'
+domain: vision
+models:
+  pnasnet_large_halfPrecision:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: probable
+      sources:
+      - curation_workbook
+    model:
+      display_name: pnasnet_large_halfPrecision
+      version: pnasnet5large.tf_in1k timm tag, cast to FP16
+      architecture:
+        family: convolutional_neural_network
+        description: CNN, NAS-derived cell-based architecture (Progressive NAS), FP16
+      parameter_count: 86100000
+      parameter_count_exact: false
+      trainable_layers: All PNASNet layers trained during original TF training; loaded
+        frozen for inference (FP16 cast, not retrained)
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 331
+        width: 331
+      visual_degrees: null
+      visual_degrees_description: null
+      supervision:
+        type: supervised
+        description: Fully supervised
+    training:
+      process: timm pnasnet5large.tf_in1k loaded pretrained then cast to FP16 (.half())
+        for reduced memory/larger batch size; Inception-style preprocessing at 331x331
+      objective: Cross-entropy classification
+      loss: Cross-entropy
+      learning_rate: null
+      batch_size: Inference batch_size=8 explicitly set (FP16 allows larger batch);
+        training batch size unconfirmed
+      preprocessing: load_preprocess_images, image_size=331, preprocess_type='inception'
+    data:
+      summary: ImageNet-1k (original TF PNASNet training)
+      training_datasets:
+      - identifier: imagenet-1k-original-tf-pnasnet-trainin
+        name: ImageNet-1k (original TF PNASNet training)
+        description: null
+        role: training
+    io:
+      modality: image
+      interface: RGB tensor 3x331x331 (FP16) -> intermediate activations at cell_0-10
+        + global_pool
+      input_format: RGB tensor 3x331x331 (FP16)
+      output_format: intermediate activations at cell_0-10 + global_pool
+      tokenizer: null
+    provenance:
+      weights_provider: timm / Ross Wightman (PyTorch port of original TF PNASNet
+        weights)
+      checkpoint: pnasnet5large.tf_in1k (timm hub identifier)
+      source_url: null
+      curation_confidence: high
+    legal:
+      license: 'Submission code: MIT; timm weights: Apache 2.0'
+    eval:
+      test_datasets:
+      - identifier: brain-score-neural-behavioral-benchmark
+        name: Brain-Score neural/behavioral benchmark stimulus sets (confirmed via
+          ModelCommitment/metadata registration)
+        description: null
+      validation_datasets:
+      - identifier: imagenet-1k-standard-validation-split
+        name: ImageNet-1K standard validation split
+        description: null
+    use:
+      applications:
+      - General image classification
+      - efficient-inference (FP16) research
+      biases:
+      - Inherits ImageNet dataset biases
+      limitations:
+      - FP16 may introduce minor numerical precision differences vs FP32 baseline
+      users:
+      - ML practitioners needing efficient NAS-derived backbones
+    people:
+      creators:
+      - Liu, Zoph, Neumann, Shlens, Hua, Li, Fei-Fei, Yuille, Huang, Murphy (PNASNet,
+        correctly cited)
+      organizations:
+      - Google (original PNASNet); timm/Hugging Face (port)
+    lineage:
+      base_models:
+      - identifier: pnasnet-5-large
+        name: PNASNet-5-Large
+        relationship: variant_of
+    legacy:
+      architecture: DCNN
+      total_parameter_count: 86100000
+      runnable: true

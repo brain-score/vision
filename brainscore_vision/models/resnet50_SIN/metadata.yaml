@@ -1,0 +1,217 @@
+schema_version: '2.0'
+domain: vision
+models:
+  resnet50-SIN:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: probable
+      sources:
+      - curation_workbook
+    model:
+      display_name: resnet50-SIN
+      version: Geirhos et al. 2019 model A weights
+      architecture:
+        family: convolutional_neural_network
+        description: CNN (ResNet), texture/shape-bias supervised training
+      parameter_count: 25600000
+      parameter_count_exact: false
+      trainable_layers: All ResNet-50 layers trainable (60 epochs on SIN)
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 224
+        width: 224
+      visual_degrees: null
+      visual_degrees_description: Commonly 8 degrees for Brain-Score ResNet-50 baselines
+        (unconfirmed for this exact entry)
+      supervision:
+        type: supervised
+        description: Fully supervised (1000-way classification, on SIN labels)
+    training:
+      process: Standard ResNet-50 trained exclusively on Stylized-ImageNet (SIN) for
+        60 epochs, SGD momentum 0.9, weight decay 1e-4, LR 0.1 decayed x0.1 at epochs
+        20 and 40, batch size 256 (Geirhos et al. 2019, model A)
+      objective: Cross-entropy classification loss
+      loss: Cross-entropy
+      learning_rate: 0.1, multiplied by 0.1 after 20 and 40 epochs
+      batch_size: '256'
+      preprocessing: Standard torchvision ImageNet preprocessing (resize/crop 224,
+        ImageNet mean/std)
+    data:
+      summary: Stylized-ImageNet (SIN) only
+      training_datasets:
+      - identifier: stylized-imagenet-sin-only
+        name: Stylized-ImageNet (SIN) only
+        description: null
+        role: training
+    io:
+      modality: image
+      interface: RGB tensor 3x224x224 -> 1000-class logits or intermediate activations
+      input_format: RGB tensor 3x224x224
+      output_format: 1000-class logits or intermediate activations
+      tokenizer: null
+    provenance:
+      weights_provider: Robert Geirhos / Bethge Lab
+      checkpoint: resnet50_train_60_epochs-c8e5653e.pth.tar
+      source_url: null
+      curation_confidence: null
+    legal:
+      license: null
+    eval:
+      test_datasets:
+      - identifier: imagenet-val-geirhos-cue-conflict-shap
+        name: ImageNet val + Geirhos cue-conflict shape/texture stimuli
+        description: null
+      validation_datasets:
+      - identifier: imagenet-1k-standard-validation-split
+        name: ImageNet-1K standard validation split
+        description: null
+    use:
+      applications:
+      - Shape-bias / texture-bias robustness research
+      biases:
+      - Strong shape bias (~81%) by design
+      - reduced sensitivity to natural image statistics
+      limitations:
+      - Lower standard ImageNet accuracy than IN-trained ResNet-50 due to stylized-only
+        training
+      users:
+      - Vision neuroscientists and robustness researchers
+    people:
+      creators:
+      - Robert Geirhos et al. (Bethge Lab)
+      organizations:
+      - University of Tuebingen / Bethge Lab
+    lineage:
+      base_models:
+      - identifier: resnet-50
+        name: ResNet-50
+        relationship: variant_of
+    legacy:
+      architecture: DCNN
+      total_parameter_count: 25600000
+      runnable: true

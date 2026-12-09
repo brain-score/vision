@@ -4,7 +4,7 @@
 
 [project]
 name = "brainscore_vision"
-version = "2.3.22"
+version = "2.4.5"
 description = "The Brain-Score library enables model comparisons to behavioral and neural experiments"
 authors = []
 license = { 'file' = 'LICENSE' }
@@ -14,7 +14,7 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy<2",
     "pandas<3",
-    "brainscore-core",
+    "brainscore-core >=2.4",
     "result-caching",
     "importlib-metadata<5", # workaround to https://github.com/brain-score/brainio/issues/28
     "scikit-learn<1.6", # multi_class param removed in 1.6; also for metric_helpers/transformations.py cross-validation
@@ -63,23 +63,14 @@ requires = [
 #### version management config ####
 ################################################################
 
-[tool.bumpversion]
-parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
-serialize = ["{major}.{minor}.{patch}"]
-search = "version = \"{current_version}\""
-replace = "version = \"{new_version}\""
-regex = false
-ignore_missing_version = false
-tag = true
-sign_tags = false
-tag_name = "v{new_version}"
-tag_message = "Bump version: {current_version} → {new_version}"
-allow_dirty = false
-commit = true
-message = "Bump version: {current_version} → {new_version}"
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+tag_format = "v{version}"
+commit_message = "chore(release): {version} [skip ci]"
+build_command = "python -m pip install build && python -m build"
 
-[[tool.bumpversion.files]]
-filename = "pyproject.toml"
+[tool.semantic_release.branches.master]
+match = "master"
 
 ################################################################
 #### mypy type-checking config ####

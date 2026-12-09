@@ -1,0 +1,216 @@
+schema_version: '2.0'
+domain: vision
+models:
+  resnet50-SIN_IN_IN:
+    sources:
+      curation_workbook:
+        kind: unreviewed
+        citation: curation_workbook
+    assertions:
+    - path: /data/summary
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /data/training_datasets
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /eval/test_datasets
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /eval/validation_datasets
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /io/interface
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /io/tokenizer
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /legal/license
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /lineage/base_models
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/architecture
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/display_name
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/input_resolution
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/parameter_count
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/recurrent
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/supervision
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /model/trainable_layers
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/version
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /model/visual_degrees
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /people/creators
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /people/organizations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /provenance/checkpoint
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /provenance/weights_provider
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/batch_size
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/learning_rate
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/loss
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/objective
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /training/preprocessing
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /training/process
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/applications
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /use/biases
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/limitations
+      status: verified
+      sources:
+      - curation_workbook
+    - path: /use/users
+      status: probable
+      sources:
+      - curation_workbook
+    model:
+      display_name: resnet50-SIN_IN_IN
+      version: Geirhos et al. 2019 model C weights (same underlying model as resnet_SIN_IN_FT_IN)
+      architecture:
+        family: convolutional_neural_network
+        description: CNN (ResNet), texture/shape-bias supervised training
+      parameter_count: 25600000
+      parameter_count_exact: false
+      trainable_layers: All ResNet-50 layers trainable across both training stages
+      recurrent: false
+      input_resolution:
+        channels: 3
+        height: 224
+        width: 224
+      visual_degrees: null
+      visual_degrees_description: Commonly 8 degrees for Brain-Score ResNet-50 baselines
+        (unconfirmed for this exact entry)
+      supervision:
+        type: supervised
+        description: Fully supervised (1000-way classification)
+    training:
+      process: Model B (SIN+IN jointly trained) further fine-tuned on ImageNet alone
+        for 60 epochs with LR decay after 30 epochs (Geirhos et al. 2019, model C)
+        - same underlying model as resnet_SIN_IN_FT_IN
+      objective: Cross-entropy classification loss
+      loss: Cross-entropy
+      learning_rate: LR decay after 30 epochs during fine-tune stage (per repo); base
+        LR schedule as in model B
+      batch_size: 256 (same PyTorch ImageNet training script)
+      preprocessing: Standard torchvision ImageNet preprocessing
+    data:
+      summary: Stylized-ImageNet (SIN) + ImageNet (IN), then ImageNet fine-tune
+      training_datasets:
+      - identifier: stylized-imagenet-sin-imagenet-in
+        name: Stylized-ImageNet (SIN) + ImageNet (IN), then ImageNet fine-tune
+        description: null
+        role: training
+    io:
+      modality: image
+      interface: RGB tensor 3x224x224 -> 1000-class logits or intermediate activations
+      input_format: RGB tensor 3x224x224
+      output_format: 1000-class logits or intermediate activations
+      tokenizer: null
+    provenance:
+      weights_provider: Robert Geirhos / Bethge Lab
+      checkpoint: resnet50_finetune_60_epochs_lr_decay_after_30_start_resnet50_train_45_epochs_combined_IN_SF-ca06340c.pth.tar
+      source_url: null
+      curation_confidence: null
+    legal:
+      license: null
+    eval:
+      test_datasets:
+      - identifier: imagenet-val-geirhos-cue-conflict-shap
+        name: ImageNet val + Geirhos cue-conflict shape/texture stimuli
+        description: null
+      validation_datasets:
+      - identifier: imagenet-1k-standard-validation-split
+        name: ImageNet-1K standard validation split
+        description: null
+    use:
+      applications:
+      - Shape-bias / texture-bias robustness research
+      biases:
+      - Texture-biased again after fine-tuning, similar to standard ImageNet-trained
+        ResNet-50
+      limitations:
+      - Fine-tuning on IN reverts most of the shape-bias gained from SIN training
+      users:
+      - Vision neuroscientists and robustness researchers
+    people:
+      creators:
+      - Robert Geirhos et al. (Bethge Lab)
+      organizations:
+      - University of Tuebingen / Bethge Lab
+    lineage:
+      base_models:
+      - identifier: resnet-50
+        name: ResNet-50
+        relationship: fine_tuned_from
+    legacy:
+      architecture: DCNN
+      total_parameter_count: 25600000
+      runnable: true

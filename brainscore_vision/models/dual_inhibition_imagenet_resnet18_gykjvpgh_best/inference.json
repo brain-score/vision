@@ -1,0 +1,87 @@
+{
+  "identifier": "dual_inhibition_imagenet_resnet18_gykjvpgh_best",
+  "arch": {
+    "_target_": "torch.nn.Sequential",
+    "_args_": [
+      {
+        "_target_": "collections.OrderedDict",
+        "_args_": [],
+        "features": {
+          "_target_": "_submission.resnet.DisynapticResNetFeatures",
+          "_args_": [],
+          "in_channels": 3,
+          "feature_config": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "stem": "imagenet",
+          "bottleneck": false,
+          "input_hw": [
+            224,
+            224
+          ],
+          "reparam_func": {
+            "_target_": "_submission.func_wrapper.abs",
+            "_args_": [],
+            "_partial_": true
+          },
+          "inh_neuron_ratio": 0.25,
+          "exc2inh_grad_scale": 0.3535533905932738,
+          "eps": 1e-06
+        },
+        "readout": {
+          "_target_": "torch.nn.Linear",
+          "_args_": [],
+          "in_features": 512,
+          "out_features": 1000
+        }
+      }
+    ]
+  },
+  "transform": {
+    "_target_": "torchvision.transforms.Compose",
+    "_args_": [
+      [
+        {
+          "_target_": "torchvision.transforms.Resize",
+          "_args_": [],
+          "size": 256,
+          "interpolation": {
+            "_target_": "torchvision.transforms.InterpolationMode",
+            "_args_": [
+              "bilinear"
+            ]
+          },
+          "antialias": true
+        },
+        {
+          "_target_": "torchvision.transforms.CenterCrop",
+          "_args_": [],
+          "size": [
+            224,
+            224
+          ]
+        },
+        {
+          "_target_": "torchvision.transforms.ToTensor",
+          "_args_": []
+        }
+      ]
+    ]
+  },
+  "num_classes": 1000,
+  "image_mode": "RGB",
+  "image_size": 224,
+  "resize_input": false,
+  "layers": [
+    "features.maxpool",
+    "features.layer1",
+    "features.layer2",
+    "features.layer3",
+    "features.layer4",
+    "features.avgpool"
+  ],
+  "weights_url": "https://brainscore-storage.s3.us-east-2.amazonaws.com/brainscore-vision/models/user_799/dual_inhibition-imagenet-resnet18_gykjvpgh_best.pth?versionId=IjBDA_a1HhWHjFCYsr1oyfFiYyxRyYVh"
+}

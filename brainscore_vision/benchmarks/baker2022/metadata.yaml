@@ -1,85 +1,1390 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Baker2022fragmented-accuracy_delta:
-        stimulus_set:
-            num_stimuli: 716
-            datatype: image
-            stimuli_subtype: synthetic
-            total_size_mb: 0.2663
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 32
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: baker_accuracy_delta
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/baker_accuracy_delta
-            extra_notes: null
-    Baker2022frankenstein-accuracy_delta:
-        stimulus_set:
-            num_stimuli: 716
-            datatype: image
-            stimuli_subtype: synthetic
-            total_size_mb: 0.2663
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 32
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: baker_accuracy_delta
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/baker_accuracy_delta
-            extra_notes: null
-    Baker2022inverted-accuracy_delta:
-        stimulus_set:
-            num_stimuli: 360
-            datatype: image
-            stimuli_subtype: synthetic
-            total_size_mb: 0.1357
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: 12
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: baker_accuracy_delta
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/baker_accuracy_delta
-            extra_notes: null
+  Baker2022frankenstein-accuracy_delta:
+    common:
+      dataset: Baker2022
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Baker & Elder 2022, iScience
+      citation_description: Baker, N., & Elder, J. H. (2022). Deep learning models
+        fail to capture the configural nature of human shape perception. iScience
+        25(9), 104913.
+      doi: 10.1016/j.isci.2022.104913
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human 9-way animal silhouette classification;
+        condition-level accuracy difference)
+      data_public: 'yes'
+      data_public_description: 'Yes. Paper: de-identified human data on OSF (https://osf.io/2j74f/;
+        DOI 10.17605/OSF.IO/ZHVG7); images shared on request. Brain-Score metadata
+        data_publicly_available: true; Brain-Score copy loaded from S3, tests marked
+        private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No. Raw per-trial correct/incorrect (0/1) values
+        stored; no normalization of the data (model score is later divided by the
+        split-half ceiling and capped at 1)
+      metric_type: Accuracy-delta similarity
+      metric_reference: N/A (custom Brain-Score metric)
+      summary: Online silhouette categorization; model's accuracy drop for broken
+        shape configuration vs humans.
+      summary_description: Online participants saw black animal silhouettes flashed
+        briefly and chose which of nine animals each showed. Some shapes were intact;
+        in others the top half was flipped sideways (fragmented) or mirrored and set
+        back on the body (Frankenstein), which keeps the local parts but breaks their
+        overall arrangement, and a later group also saw upright and upside-down versions.
+        People were less accurate when the arrangement was broken, mainly for upright
+        shapes, while standard deep networks were barely affected. Brain-Score has
+        a model name the same silhouettes and scores how closely its accuracy drop
+        from intact to disrupted shapes matches the human drop.
+      overall_confidence: high
+      stimulus_count: 716
+    image_level:
+      consistency_metric: N/A (condition-level accuracy delta)
+      consistency_metric_description: N/A (no image- or trial-level consistency is
+        scored; the benchmark compares a condition-level accuracy difference)
+      human_human_ceiling: 'N/A (delta split-half: 0.8498)'
+      human_human_ceiling_description: N/A at image level; Brain-Score subject split-half
+        ceiling on the delta is 0.8498 (test value)
+    subjects:
+      number_of_subjects: 32
+      number_of_subjects_description: '32 (Experiment 1: 19 male, 13 female)'
+      trials_per_subject: '120'
+      trials_per_subject_brainscore: '80'
+      species_of_subject: human
+      subject_expertise: Not stated (naive, Prolific)
+      subject_expertise_description: Not stated (naive online participants recruited
+        via Prolific)
+      age_range: Not stated (mean 28.6 / 25.1 y)
+      exclusion_criteria: Not stated
+      exclusion_criteria_description: Not stated in paper. Brain-Score packaging notes
+        3706 of 3840 expected Exp. 1 trials remain 'for data issues (according to
+        Baker)'; the assembly test expects 3702
+      exclusion_criteria_brainscore: trials dropped
+      compensation_or_reward: Not stated (Prolific)
+    experimental_paradigm:
+      paradigm: 9-AFC masked silhouette categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - masked
+      response_format: 9-way category choice
+      number_of_response_options: 9
+      number_of_response_options_description: 9 (bear, bunny/rabbit, cat, elephant,
+        frog, lizard, tiger, turtle, wolf)
+      response_modality: Not stated (online browser task)
+      instructions: Not stated
+      feedback: practice_only
+      feedback_description: Feedback given on the 9 practice trials; feedback during
+        main trials not stated
+      practice_trials: 9 trials (feedback)
+    stimulus_presentation:
+      presentation_duration: 150
+      presentation_duration_description: 150 ms silhouette, preceded by 500 ms central
+        fixation (followed by 500 ms mask)
+      masking: true
+      masking_description: Yes, 500 ms backward pattern mask made from a collage of
+        silhouettes of other animal categories
+      response_window: Unlimited
+      viewing_conditions: Online Prolific, visual angle scaled
+      visual_degrees: 8.8
+      visual_degrees_description: 8.8 deg (maximum of horizontal and vertical extent);
+        Brain-Score uses 8.8 deg
+      visual_degrees_brainscore: 8.8°
+      trial_order: Random, conditions interleaved
+      condition_manipulation: Whole vs Frankenstein, upright
+    measurements:
+      dependent_measures: Category choice/accuracy
+      dependent_measures_description: Category choice and categorization accuracy
+        (correct/incorrect per trial); Brain-Score derives per-subject whole-minus-distorted
+        accuracy differences
+      dependent_measures_brainscore: accuracy delta
+      reaction_time_recorded: Not stated (not packaged)
+      reaction_time_recorded_description: Not stated (no RT reported or packaged)
+      confidence_recorded: Not stated
+      confidence_recorded_description: Not stated (no confidence ratings reported)
+      trials_per_image: Not stated
+      trials_per_subject_per_image: ≤1
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: None within subject
+        number_of_trials_total: 3702 (planned 3840)
+        number_of_stimuli_with_repeats: 0 within participant
+        number_of_trials_per_subject: 120 (Exp. 1)
+      noise:
+        noise_ceiling_method: Not stated (kappa vs others' mode)
+        noise_ceiling_method_description: No formal noise ceiling or split-half reliability
+          of accuracies reported. For trial-by-trial agreement, the attainable upper
+          bound is the above-chance agreement (Cohen's kappa numerator, p_a - p_0)
+          between each observer and the mode response of other observers who saw the
+          same instance in the same condition
+        paper_reported_reliability: Not stated (Fig. 12 only)
+        paper_reported_reliability_description: 'Not stated numerically (human-to-others
+          ACA shown only in Fig. 12; models reach about 20-25% of it). Also: no significant
+          first-half vs second-half accuracy change (e.g. whole 0.69 vs 0.74, p=0.052)'
+      ceiling:
+        ceiling_value: 0.8498
+        ceiling_value_description: 0.8498 (expected test value)
+        ceiling_error: Not stated (no error attribute)
+        ceiling_method: Subject split-half + Spearman-Brown
+        ceiling_method_description: 'Split-half over subjects: 100 random splits (RandomState(0));
+          half 1 = num_subjects//2 subjects drawn from IDs 1..N-1, half 2 = rest;
+          halves'' accuracy deltas compared with compute_ceiling = max(1 - |d1 - d2|/d2,
+          0); Spearman-Brown corrected; median across splits'
+        consistency_metric: Accuracy-delta similarity, subject halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, 2c/(1+c)
+        number_of_splits: 100
+        aggregation: Median of 100 split values
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subjects (random split halves of participants)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Subject split-half of accuracy drop, Spearman-Brown, median
+          of 100 splits; split code biased.
+        ceiling_summary_description: Brain-Score splits the participants into two
+          random halves 100 times. For each split it takes each half's mean drop in
+          accuracy from intact to disrupted shapes and compares the two drops with
+          the same relative-difference rule used to score models. Each agreement is
+          stepped up to full-group size with Spearman-Brown, and the median over splits
+          is the ceiling that divides the model's raw score. Because half 1 is drawn
+          from IDs 1..N-1, one subject ID always lands in half 2.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: N/A (no filtering)
+        unit_inclusion_criteria_description: 'N/A: no subject or trial filtering in
+          Brain-Score; all subjects in the assembly used (inverted ID keeps only inverted-orientation
+          trials)'
+        units_before_after_filtering: 32 → 32 subjects
+      session_structure:
+        session_structure: Single online session, 120 main trials
+        session_structure_description: 'Single online session per participant: 9 random
+          practice trials with feedback, then 120 (Exp. 1) randomly interleaved main
+          trials'
+        drift_handling: Halves tested, no learning
+        drift_handling_brainscore: none
+        subject_variability_handling: 'Group delta over subject halves (paper: GLMM)'
+      description:
+        what_limits_reliability: About 40 trials per condition, 32 people in Exp.
+          1, uncontrolled home screens.
+        what_limits_reliability_description: Each person gives only about 40 trials
+          per condition, and the samples are small (32 people in Exp. 1), so group
+          accuracy drops carry sampling noise. Images were randomly assigned to conditions
+          per person and viewing took place on uncontrolled home screens, adding further
+          variation.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 9)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy-delta match / ceiling
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (random subject halves)
+        train_test_overlap: N/A (no training)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.isci.2022.104913
+        citation: Baker, N., & Elder, J. H. (2022). Deep learning models fail to capture
+          the configural nature of human shape perception. iScience 25(9), 104913.
+      dataset_documentation:
+        kind: other
+        citation: Stimulus generation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/baker2022
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/baker_accuracy_delta
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/baker2022
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Note: One answer wrote ''None'' instead of ''N/A''; same fact.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 48 High, 2 Medium, 10 Low of 60 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/number_of_subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - plugin_metadata
+    - path: /subjects/trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/species_of_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /experimental_paradigm/response_modality
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/instructions
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+    - path: /measurements/reaction_time_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/confidence_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: No (not reported) | No (not described)
+
+        Disagreement was: Two answers say No (not reported); one says Not stated.
+
+        Reasons: Paper text has no mention of confidence ratings for humans (the only
+        ''confidence'' hits at lines 937/971 refer to network outputs), so absence
+        is ''not stated'' rather than an explicit No.; The STAR Methods (Psychophysical
+        methods, p.15) describe only category choices and never say whether confidence
+        was collected, so per the brief''s never-guess rule this is Not stated rather
+        than an inferred No.; STAR Methods Psychophysical methods p.15 lists fixation,
+        stimulus, mask and response screen but never mentions confidence; absence
+        is not an explicit No, so Not stated per the never-guess rule.'
+    - path: /measurements/trials_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers say across-subject count not stated; one adds the packaging
+        note on Exp. 4 (supported by code). Note this packaging note conflicts with
+        the paper''s per-participant random assignment.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated
+
+        Disagreement was: Two answers state no within-subject repeats (0 / N/A); one
+        says Not stated.
+
+        Reasons: Psychophysical methods p.15 explicitly says each participant saw
+        an instance at most once with no repeats across conditions, so 0 within participant
+        is stated, not unknown.; STAR Methods p.15 says each participant saw an animal
+        instance at most once with no repeats across conditions, so there are no within-subject
+        repeated stimuli.; STAR Methods p.15 says each participant saw an animal instance
+        at most once with no repeats across conditions.
+
+        Cross-check note: 0 within participant; across participants images recur (e.g.
+        inverted set: 360 images each seen by all 12 subjects per data_packaging/inverted_distortion_stimulus_set.py:14)'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: Two answers also list Exp. 4 (360), which does not apply to these
+        IDs; not a contradiction.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_error
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Dissent: Not stated (no subject exclusions reported; all subjects in
+        each assembly used)
+
+        Disagreement was: Two answers give a value (no filtering, all subjects used);
+        one labels the field Not stated.
+
+        Reasons: benchmark.py:63@a2b5473 applies only an orientation filter and the
+        code has no subject/trial inclusion rule, so N/A with that note fits.; benchmark.py:63@a2b5473
+        applies only an orientation filter and the ceiling (lines 104-114) uses all
+        subjects; the paper reports no exclusions.; benchmark.py:63-65@a2b5473 applies
+        only an orientation filter to the assembly, with no subject or trial selection.
+
+        Cross-check note: Add: paper reports no subject exclusions.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Dissent: Exp. 1: 32 subjects before and after; 3840 planned trials vs
+        3702 in assembly. Exp. 4: 12 subjects; 4320 trials | Not stated before filtering;
+        32 subjects (Exp. 1) and 12 subjects (Exp. 4) analysed. Exp. 1 trials: 3840
+        nominal vs 3702 in Brain-Score assembly (packaging comm
+
+        Disagreement was: Two answers give 32 subjects before and after; one says
+        the before count is Not stated (32 analysed).
+
+        Reasons: test.py:82,107@a2b5473 gives 32 subjects and 3702 trials with no
+        Brain-Score subject filtering, while the paper (p.14) reports no exclusions,
+        so the paper''s pre-exclusion count is not stated; option 3 says this most
+        precisely.; data/baker2022/test.py:82,107@a2b5473 asserts 3702 trials and
+        32 subjects with no subject filtering in the code, and the paper (p.14) reports
+        32 participants without stating exclusions.; data/baker2022/test.py:82,107@a2b5473
+        give 3702 trials and 32 subjects, the benchmark applies no subject filter,
+        and the paper (p.14) reports 32 participants with no exclusions describe'
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer adds that dividing by a small human drop makes the ratio
+        unstable; not contradicted.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote ''None''; same fact.'
+    - path: /evaluation/data_splits/split_unit
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer gives ''Subjects'' as the split unit; all three agree
+        halves are over subjects.'
+  Baker2022fragmented-accuracy_delta:
+    common:
+      dataset: Baker2022
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Baker & Elder 2022, iScience
+      citation_description: Baker, N., & Elder, J. H. (2022). Deep learning models
+        fail to capture the configural nature of human shape perception. iScience
+        25(9), 104913.
+      doi: 10.1016/j.isci.2022.104913
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human 9-way animal silhouette classification;
+        condition-level accuracy difference)
+      data_public: 'yes'
+      data_public_description: 'Yes. Paper: de-identified human data on OSF (https://osf.io/2j74f/;
+        DOI 10.17605/OSF.IO/ZHVG7); images shared on request. Brain-Score metadata
+        data_publicly_available: true; Brain-Score copy loaded from S3, tests marked
+        private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No. Raw per-trial correct/incorrect (0/1) values
+        stored; no normalization of the data (model score is later divided by the
+        split-half ceiling and capped at 1)
+      metric_type: Accuracy-delta similarity
+      metric_reference: N/A (custom Brain-Score metric)
+      summary: Online silhouette categorization; model's accuracy drop for broken
+        shape configuration vs humans.
+      summary_description: Online participants saw black animal silhouettes flashed
+        briefly and chose which of nine animals each showed. Some shapes were intact;
+        in others the top half was flipped sideways (fragmented) or mirrored and set
+        back on the body (Frankenstein), which keeps the local parts but breaks their
+        overall arrangement, and a later group also saw upright and upside-down versions.
+        People were less accurate when the arrangement was broken, mainly for upright
+        shapes, while standard deep networks were barely affected. Brain-Score has
+        a model name the same silhouettes and scores how closely its accuracy drop
+        from intact to disrupted shapes matches the human drop.
+      overall_confidence: high
+      stimulus_count: 716
+    image_level:
+      consistency_metric: N/A (condition-level accuracy delta)
+      consistency_metric_description: N/A (no image- or trial-level consistency is
+        scored; the benchmark compares a condition-level accuracy difference)
+      human_human_ceiling: 'N/A (delta split-half: 0.9385)'
+      human_human_ceiling_description: N/A at image level; Brain-Score subject split-half
+        ceiling on the delta is 0.9385 (test value)
+    subjects:
+      number_of_subjects: 32
+      number_of_subjects_description: '32 (Experiment 1: 19 male, 13 female)'
+      trials_per_subject: '120'
+      trials_per_subject_brainscore: '80'
+      species_of_subject: human
+      subject_expertise: Not stated (naive, Prolific)
+      subject_expertise_description: Not stated (naive online participants recruited
+        via Prolific)
+      age_range: Not stated (mean 28.6 / 25.1 y)
+      exclusion_criteria: Not stated
+      exclusion_criteria_description: Not stated in paper. Brain-Score packaging notes
+        3706 of 3840 expected Exp. 1 trials remain 'for data issues (according to
+        Baker)'; the assembly test expects 3702
+      exclusion_criteria_brainscore: trials dropped
+      compensation_or_reward: Not stated (Prolific)
+    experimental_paradigm:
+      paradigm: 9-AFC masked silhouette categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - masked
+      response_format: 9-way category choice
+      number_of_response_options: 9
+      number_of_response_options_description: 9 (bear, bunny/rabbit, cat, elephant,
+        frog, lizard, tiger, turtle, wolf)
+      response_modality: Not stated (online browser task)
+      instructions: Not stated
+      feedback: practice_only
+      feedback_description: Feedback given on the 9 practice trials; feedback during
+        main trials not stated
+      practice_trials: 9 trials (feedback)
+    stimulus_presentation:
+      presentation_duration: 150
+      presentation_duration_description: 150 ms silhouette, preceded by 500 ms central
+        fixation (followed by 500 ms mask)
+      masking: true
+      masking_description: Yes, 500 ms backward pattern mask made from a collage of
+        silhouettes of other animal categories
+      response_window: Unlimited
+      viewing_conditions: Online Prolific, visual angle scaled
+      visual_degrees: 8.8
+      visual_degrees_description: 8.8 deg (maximum of horizontal and vertical extent);
+        Brain-Score uses 8.8 deg
+      visual_degrees_brainscore: 8.8°
+      trial_order: Random, conditions interleaved
+      condition_manipulation: Whole vs fragmented, upright
+    measurements:
+      dependent_measures: Category choice/accuracy
+      dependent_measures_description: Category choice and categorization accuracy
+        (correct/incorrect per trial); Brain-Score derives per-subject whole-minus-distorted
+        accuracy differences
+      dependent_measures_brainscore: accuracy delta
+      reaction_time_recorded: Not stated (not packaged)
+      reaction_time_recorded_description: Not stated (no RT reported or packaged)
+      confidence_recorded: Not stated
+      confidence_recorded_description: Not stated (no confidence ratings reported)
+      trials_per_image: Not stated
+      trials_per_subject_per_image: ≤1
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: None within subject
+        number_of_trials_total: 3702 (planned 3840)
+        number_of_stimuli_with_repeats: 0 within participant
+        number_of_trials_per_subject: 120 (Exp. 1)
+      noise:
+        noise_ceiling_method: Not stated (kappa vs others' mode)
+        noise_ceiling_method_description: No formal noise ceiling or split-half reliability
+          of accuracies reported. For trial-by-trial agreement, the attainable upper
+          bound is the above-chance agreement (Cohen's kappa numerator, p_a - p_0)
+          between each observer and the mode response of other observers who saw the
+          same instance in the same condition
+        paper_reported_reliability: Not stated (Fig. 12 only)
+        paper_reported_reliability_description: 'Not stated numerically (human-to-others
+          ACA shown only in Fig. 12; models reach about 20-25% of it). Also: no significant
+          first-half vs second-half accuracy change (e.g. whole 0.69 vs 0.74, p=0.052)'
+      ceiling:
+        ceiling_value: 0.9385
+        ceiling_value_description: 0.9385 (expected test value)
+        ceiling_error: Not stated (no error attribute)
+        ceiling_method: Subject split-half + Spearman-Brown
+        ceiling_method_description: 'Split-half over subjects: 100 random splits (RandomState(0));
+          half 1 = num_subjects//2 subjects drawn from IDs 1..N-1, half 2 = rest;
+          halves'' accuracy deltas compared with compute_ceiling = max(1 - |d1 - d2|/d2,
+          0); Spearman-Brown corrected; median across splits'
+        consistency_metric: Accuracy-delta similarity, subject halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, 2c/(1+c)
+        number_of_splits: 100
+        aggregation: Median of 100 split values
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subjects (random split halves of participants)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Subject split-half of accuracy drop, Spearman-Brown, median
+          of 100 splits; split code biased.
+        ceiling_summary_description: Brain-Score splits the participants into two
+          random halves 100 times. For each split it takes each half's mean drop in
+          accuracy from intact to disrupted shapes and compares the two drops with
+          the same relative-difference rule used to score models. Each agreement is
+          stepped up to full-group size with Spearman-Brown, and the median over splits
+          is the ceiling that divides the model's raw score. Because half 1 is drawn
+          from IDs 1..N-1, one subject ID always lands in half 2.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: N/A (no filtering)
+        unit_inclusion_criteria_description: 'N/A: no subject or trial filtering in
+          Brain-Score; all subjects in the assembly used (inverted ID keeps only inverted-orientation
+          trials)'
+        units_before_after_filtering: 32 → 32 subjects
+      session_structure:
+        session_structure: Single online session, 120 main trials
+        session_structure_description: 'Single online session per participant: 9 random
+          practice trials with feedback, then 120 (Exp. 1) randomly interleaved main
+          trials'
+        drift_handling: Halves tested, no learning
+        drift_handling_brainscore: none
+        subject_variability_handling: 'Group delta over subject halves (paper: GLMM)'
+      description:
+        what_limits_reliability: About 40 trials per condition, 32 people in Exp.
+          1, uncontrolled home screens.
+        what_limits_reliability_description: Each person gives only about 40 trials
+          per condition, and the samples are small (32 people in Exp. 1), so group
+          accuracy drops carry sampling noise. Images were randomly assigned to conditions
+          per person and viewing took place on uncontrolled home screens, adding further
+          variation.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 9)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy-delta match / ceiling
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (random subject halves)
+        train_test_overlap: N/A (no training)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.isci.2022.104913
+        citation: Baker, N., & Elder, J. H. (2022). Deep learning models fail to capture
+          the configural nature of human shape perception. iScience 25(9), 104913.
+      dataset_documentation:
+        kind: other
+        citation: Stimulus generation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/baker2022
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/baker_accuracy_delta
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/baker2022
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Note: One answer wrote ''None'' instead of ''N/A''; same fact.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 48 High, 2 Medium, 10 Low of 60 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/number_of_subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - plugin_metadata
+    - path: /subjects/trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/species_of_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /experimental_paradigm/response_modality
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/instructions
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+    - path: /measurements/reaction_time_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/confidence_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: No (not reported) | No (not described)
+
+        Disagreement was: Two answers say No (not reported); one says Not stated.
+
+        Reasons: Paper text has no mention of confidence ratings for humans (the only
+        ''confidence'' hits at lines 937/971 refer to network outputs), so absence
+        is ''not stated'' rather than an explicit No.; The STAR Methods (Psychophysical
+        methods, p.15) describe only category choices and never say whether confidence
+        was collected, so per the brief''s never-guess rule this is Not stated rather
+        than an inferred No.; STAR Methods Psychophysical methods p.15 lists fixation,
+        stimulus, mask and response screen but never mentions confidence; absence
+        is not an explicit No, so Not stated per the never-guess rule.'
+    - path: /measurements/trials_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers say across-subject count not stated; one adds the packaging
+        note on Exp. 4 (supported by code). Note this packaging note conflicts with
+        the paper''s per-participant random assignment.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated
+
+        Disagreement was: Two answers state no within-subject repeats (0 / N/A); one
+        says Not stated.
+
+        Reasons: Psychophysical methods p.15 explicitly says each participant saw
+        an instance at most once with no repeats across conditions, so 0 within participant
+        is stated, not unknown.; STAR Methods p.15 says each participant saw an animal
+        instance at most once with no repeats across conditions, so there are no within-subject
+        repeated stimuli.; STAR Methods p.15 says each participant saw an animal instance
+        at most once with no repeats across conditions.
+
+        Cross-check note: 0 within participant; across participants images recur (e.g.
+        inverted set: 360 images each seen by all 12 subjects per data_packaging/inverted_distortion_stimulus_set.py:14)'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: Two answers also list Exp. 4 (360), which does not apply to these
+        IDs; not a contradiction.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_error
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Dissent: Not stated (no subject exclusions reported; all subjects in
+        each assembly used)
+
+        Disagreement was: Two answers give a value (no filtering, all subjects used);
+        one labels the field Not stated.
+
+        Reasons: benchmark.py:63@a2b5473 applies only an orientation filter and the
+        code has no subject/trial inclusion rule, so N/A with that note fits.; benchmark.py:63@a2b5473
+        applies only an orientation filter and the ceiling (lines 104-114) uses all
+        subjects; the paper reports no exclusions.; benchmark.py:63-65@a2b5473 applies
+        only an orientation filter to the assembly, with no subject or trial selection.
+
+        Cross-check note: Add: paper reports no subject exclusions.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Dissent: Exp. 1: 32 subjects before and after; 3840 planned trials vs
+        3702 in assembly. Exp. 4: 12 subjects; 4320 trials | Not stated before filtering;
+        32 subjects (Exp. 1) and 12 subjects (Exp. 4) analysed. Exp. 1 trials: 3840
+        nominal vs 3702 in Brain-Score assembly (packaging comm
+
+        Disagreement was: Two answers give 32 subjects before and after; one says
+        the before count is Not stated (32 analysed).
+
+        Reasons: test.py:82,107@a2b5473 gives 32 subjects and 3702 trials with no
+        Brain-Score subject filtering, while the paper (p.14) reports no exclusions,
+        so the paper''s pre-exclusion count is not stated; option 3 says this most
+        precisely.; data/baker2022/test.py:82,107@a2b5473 asserts 3702 trials and
+        32 subjects with no subject filtering in the code, and the paper (p.14) reports
+        32 participants without stating exclusions.; data/baker2022/test.py:82,107@a2b5473
+        give 3702 trials and 32 subjects, the benchmark applies no subject filter,
+        and the paper (p.14) reports 32 participants with no exclusions describe'
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer adds that dividing by a small human drop makes the ratio
+        unstable; not contradicted.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote ''None''; same fact.'
+    - path: /evaluation/data_splits/split_unit
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer gives ''Subjects'' as the split unit; all three agree
+        halves are over subjects.'
+  Baker2022inverted-accuracy_delta:
+    common:
+      dataset: Baker2022
+      benchmark_version: 1
+      date_added: '2024-07-06'
+      citation: Baker & Elder 2022, iScience
+      citation_description: Baker, N., & Elder, J. H. (2022). Deep learning models
+        fail to capture the configural nature of human shape perception. iScience
+        25(9), 104913.
+      doi: 10.1016/j.isci.2022.104913
+      benchmark_type: behavioral
+      benchmark_type_description: Behavioral (human 9-way animal silhouette classification;
+        condition-level accuracy difference)
+      data_public: 'yes'
+      data_public_description: 'Yes. Paper: de-identified human data on OSF (https://osf.io/2j74f/;
+        DOI 10.17605/OSF.IO/ZHVG7); images shared on request. Brain-Score metadata
+        data_publicly_available: true; Brain-Score copy loaded from S3, tests marked
+        private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No. Raw per-trial correct/incorrect (0/1) values
+        stored; no normalization of the data (model score is later divided by the
+        split-half ceiling and capped at 1)
+      metric_type: Accuracy-delta similarity
+      metric_reference: N/A (custom Brain-Score metric)
+      summary: Online silhouette categorization; model's accuracy drop for broken
+        shape configuration vs humans.
+      summary_description: Online participants saw black animal silhouettes flashed
+        briefly and chose which of nine animals each showed. Some shapes were intact;
+        in others the top half was flipped sideways (fragmented) or mirrored and set
+        back on the body (Frankenstein), which keeps the local parts but breaks their
+        overall arrangement, and a later group also saw upright and upside-down versions.
+        People were less accurate when the arrangement was broken, mainly for upright
+        shapes, while standard deep networks were barely affected. Brain-Score has
+        a model name the same silhouettes and scores how closely its accuracy drop
+        from intact to disrupted shapes matches the human drop.
+      overall_confidence: high
+      stimulus_count: 360
+    image_level:
+      consistency_metric: N/A (condition-level accuracy delta)
+      consistency_metric_description: N/A (no image- or trial-level consistency is
+        scored; the benchmark compares a condition-level accuracy difference)
+      human_human_ceiling: 'N/A (delta split-half: 0.6538)'
+      human_human_ceiling_description: N/A at image level; Brain-Score subject split-half
+        ceiling on the delta is 0.6538 (test value)
+    subjects:
+      number_of_subjects: 12
+      number_of_subjects_description: '12 (Experiment 4: 6 male, 6 female)'
+      trials_per_subject: '360'
+      trials_per_subject_brainscore: '180'
+      species_of_subject: human
+      subject_expertise: Not stated (naive, Prolific)
+      subject_expertise_description: Not stated (naive online participants recruited
+        via Prolific)
+      age_range: Not stated (mean 25.1 y)
+      exclusion_criteria: Not stated
+      exclusion_criteria_description: Not stated in paper. Brain-Score packaging notes
+        3706 of 3840 expected Exp. 1 trials remain 'for data issues (according to
+        Baker)'; the assembly test expects 3702
+      exclusion_criteria_brainscore: trials dropped
+      compensation_or_reward: Not stated (Prolific)
+    experimental_paradigm:
+      paradigm: 9-AFC masked silhouette categorization
+      paradigm_tags:
+      - nafc
+      - categorization
+      - masked
+      response_format: 9-way category choice
+      number_of_response_options: 9
+      number_of_response_options_description: 9 (bear, bunny/rabbit, cat, elephant,
+        frog, lizard, tiger, turtle, wolf)
+      response_modality: Not stated (online browser task)
+      instructions: Not stated
+      feedback: practice_only
+      feedback_description: Feedback given on the 9 practice trials; feedback during
+        main trials not stated
+      practice_trials: 9 trials (feedback)
+    stimulus_presentation:
+      presentation_duration: 150
+      presentation_duration_description: 150 ms silhouette, preceded by 500 ms central
+        fixation (followed by 500 ms mask)
+      masking: true
+      masking_description: Yes, 500 ms backward pattern mask made from a collage of
+        silhouettes of other animal categories
+      response_window: Unlimited
+      viewing_conditions: Online Prolific, visual angle scaled
+      visual_degrees: 8.8
+      visual_degrees_description: 8.8 deg; Brain-Score uses 8.8 deg
+      visual_degrees_brainscore: 8.8°
+      trial_order: Random, conditions interleaved
+      condition_manipulation: Whole vs Frankenstein, inverted only
+    measurements:
+      dependent_measures: Category choice/accuracy
+      dependent_measures_description: Category choice and categorization accuracy
+        (correct/incorrect per trial); Brain-Score derives per-subject whole-minus-distorted
+        accuracy differences
+      dependent_measures_brainscore: accuracy delta
+      reaction_time_recorded: Not stated (not packaged)
+      reaction_time_recorded_description: Not stated (no RT reported or packaged)
+      confidence_recorded: Not stated
+      confidence_recorded_description: Not stated (no confidence ratings reported)
+      trials_per_image: Not stated
+      trials_per_subject_per_image: ≤1
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: None within subject
+        number_of_trials_total: '4320'
+        number_of_trials_total_brainscore: 2160 inverted scored
+        number_of_stimuli_with_repeats: 0 within participant
+        number_of_trials_per_subject: '360'
+        number_of_trials_per_subject_brainscore: 180 inverted
+      noise:
+        noise_ceiling_method: Not stated (kappa vs others' mode)
+        noise_ceiling_method_description: No formal noise ceiling or split-half reliability
+          of accuracies reported. For trial-by-trial agreement, the attainable upper
+          bound is the above-chance agreement (Cohen's kappa numerator, p_a - p_0)
+          between each observer and the mode response of other observers who saw the
+          same instance in the same condition
+        paper_reported_reliability: Not stated (Fig. 12 only)
+        paper_reported_reliability_description: 'Not stated numerically (human-to-others
+          ACA shown only in Fig. 12; models reach about 20-25% of it). Also: no significant
+          first-half vs second-half accuracy change (e.g. whole 0.69 vs 0.74, p=0.052)'
+      ceiling:
+        ceiling_value: 0.6538
+        ceiling_value_description: 0.6538 (expected test value, computed on inverted-orientation
+          trials only)
+        ceiling_error: Not stated (no error attribute)
+        ceiling_method: Subject split-half + Spearman-Brown
+        ceiling_method_description: 'Split-half over subjects: 100 random splits (RandomState(0));
+          half 1 = num_subjects//2 subjects drawn from IDs 1..N-1, half 2 = rest;
+          halves'' accuracy deltas compared with compute_ceiling = max(1 - |d1 - d2|/d2,
+          0); Spearman-Brown corrected; median across splits'
+        consistency_metric: Accuracy-delta similarity, subject halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, 2c/(1+c)
+        number_of_splits: 100
+        aggregation: Median of 100 split values
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subjects (random split halves of participants)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Subject split-half of accuracy drop, Spearman-Brown, median
+          of 100 splits; split code biased.
+        ceiling_summary_description: Brain-Score splits the participants into two
+          random halves 100 times. For each split it takes each half's mean drop in
+          accuracy from intact to disrupted shapes and compares the two drops with
+          the same relative-difference rule used to score models. Each agreement is
+          stepped up to full-group size with Spearman-Brown, and the median over splits
+          is the ceiling that divides the model's raw score. Because half 1 is drawn
+          from IDs 1..N-1, one subject ID always lands in half 2.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: N/A (no filtering)
+        unit_inclusion_criteria_description: 'N/A: no subject or trial filtering in
+          Brain-Score; all subjects in the assembly used (inverted ID keeps only inverted-orientation
+          trials)'
+        units_before_after_filtering: 4320 → 2160 trials (12 subjects)
+      session_structure:
+        session_structure: Single online session, 360 trials
+        session_structure_description: 'Single online session per participant: 9 random
+          practice trials with feedback, then 360 randomly interleaved trials across
+          four conditions (Exp. 4, run at Loyola University Chicago)'
+        drift_handling: Halves tested, no learning
+        drift_handling_brainscore: none
+        subject_variability_handling: 'Group delta over subject halves (paper: GLMM)'
+      description:
+        what_limits_reliability: Only 12 people and a small inverted drop; lowest
+          ceiling (0.6538).
+        what_limits_reliability_description: Only 12 people took part, each giving
+          90 trials per condition, and the upside-down whole-minus-Frankenstein drop
+          is small, so half-split comparisons of that drop are noisy; this fits the
+          lowest ceiling of the three IDs (0.6538). Uncontrolled online viewing adds
+          further variation.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (ImageNet probs pooled to 9)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Accuracy-delta match / ceiling
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A (random subject halves)
+        train_test_overlap: N/A (no training)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.isci.2022.104913
+        citation: Baker, N., & Elder, J. H. (2022). Deep learning models fail to capture
+          the configural nature of human shape perception. iScience 25(9), 104913.
+      dataset_documentation:
+        kind: other
+        citation: Stimulus generation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/baker2022
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/baker2022
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/baker_accuracy_delta
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/baker2022
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: probable
+      sources:
+      - plugin_metadata
+      note: 'Note: One answer wrote ''None'' instead of ''N/A''; same fact.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 48 High, 2 Medium, 10 Low of 60 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level
+      status: probable
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /subjects/number_of_subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - plugin_metadata
+    - path: /subjects/trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /subjects/species_of_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /experimental_paradigm/response_modality
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/instructions
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - metric_code
+    - path: /measurements/reaction_time_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/confidence_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: No (not reported) | No (not described)
+
+        Disagreement was: Two answers say No (not reported); one says Not stated.
+
+        Reasons: Paper text has no mention of confidence ratings for humans (the only
+        ''confidence'' hits at lines 937/971 refer to network outputs), so absence
+        is ''not stated'' rather than an explicit No.; The STAR Methods (Psychophysical
+        methods, p.15) describe only category choices and never say whether confidence
+        was collected, so per the brief''s never-guess rule this is Not stated rather
+        than an inferred No.; STAR Methods Psychophysical methods p.15 lists fixation,
+        stimulus, mask and response screen but never mentions confidence; absence
+        is not an explicit No, so Not stated per the never-guess rule.'
+    - path: /measurements/trials_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated (10 instances per category randomly assigned per
+        participant)
+
+        Disagreement was: Two answers say Not stated; one gives 12 per image (4320
+        trials / 360 images, packaging note that every subject saw the same 360 images).
+
+        Reasons: STAR Methods p.14-15 says instances were randomly selected and assigned
+        to conditions per participant, which contradicts the packaging comment that
+        all saw the same 360 images; per-image counts are not reported.; The paper
+        (p.14-15) gives random per-participant assignment and no per-image count,
+        which conflicts with the packaging note; per the brief, give the paper value
+        first and the Brain-Score value after it.; inverted_distortion_stimulus_set.py:14
+        says every subject saw the same 360 images, and data/baker2022/test.py:83,128
+        (4320 trials, 360 unique ids, 12 subjects) plus paper p.15 (no rep
+
+        Cross-check note: Not stated in paper; Brain-Score inverted assembly has 4320
+        trials over 360 unique stimulus ids (12 per image) per data/baker2022/test.py:83,23@a2b5473'
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers say across-subject count not stated; one adds the packaging
+        note on Exp. 4 (supported by code). Note this packaging note conflicts with
+        the paper''s per-participant random assignment.'
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: probable
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated
+
+        Disagreement was: Two answers state no within-subject repeats (0 / N/A); one
+        says Not stated.
+
+        Reasons: Psychophysical methods p.15 explicitly says each participant saw
+        an instance at most once with no repeats across conditions, so 0 within participant
+        is stated, not unknown.; STAR Methods p.15 says each participant saw an animal
+        instance at most once with no repeats across conditions, so there are no within-subject
+        repeated stimuli.; STAR Methods p.15 says each participant saw an animal instance
+        at most once with no repeats across conditions.
+
+        Cross-check note: 0 within participant; across participants images recur (e.g.
+        inverted set: 360 images each seen by all 12 subjects per data_packaging/inverted_distortion_stimulus_set.py:14)'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer lists both Exp. 1 (120) and Exp. 4 (360); 360 agrees.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_error
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Dissent: Not stated (no subject exclusions reported; all subjects in
+        each assembly used)
+
+        Disagreement was: Two answers give a value (no filtering, all subjects used);
+        one labels the field Not stated.
+
+        Reasons: benchmark.py:63@a2b5473 applies only an orientation filter and the
+        code has no subject/trial inclusion rule, so N/A with that note fits.; benchmark.py:63@a2b5473
+        applies only an orientation filter and the ceiling (lines 104-114) uses all
+        subjects; the paper reports no exclusions.; benchmark.py:63-65@a2b5473 applies
+        only an orientation filter to the assembly, with no subject or trial selection.
+
+        Cross-check note: Add: paper reports no subject exclusions.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      note: 'Dissent: Not stated before filtering; 32 subjects (Exp. 1) and 12 subjects
+        (Exp. 4) analysed. Exp. 1 trials: 3840 nominal vs 3702 in Brain-Score assembly
+        (packaging comm | 12 subjects before and after; 4320 trials, 2160 inverted
+        trials scored
+
+        Disagreement was: Two answers give 12 before and after; one says the before
+        count is Not stated and gives Exp. 1 trial counts.
+
+        Reasons: test.py:83,107-108 and benchmark.py:63@a2b5473 show 12 subjects,
+        4320 trials and an orientation-only filter; the 2160 inverted-trial count
+        is derived from the design.; data/baker2022/test.py:83,108@a2b5473 gives 4320
+        trials and 12 subjects, and benchmark.py:63 keeps only inverted-orientation
+        trials, with no subject filter.; data/baker2022/test.py:83,108@a2b5473 give
+        4320 trials and 12 subjects; benchmark.py:63 keeps only inverted-orientation
+        trials (2160 = 12 x 180).
+
+        Cross-check note: Add: paper exclusions not stated.'
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - metric_code
+      note: 'Note: One answer wrote ''None''; same fact.'
+    - path: /evaluation/data_splits/split_unit
+      status: probable
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer gives ''Subjects'' as the split unit; all three agree
+        halves are over subjects.'

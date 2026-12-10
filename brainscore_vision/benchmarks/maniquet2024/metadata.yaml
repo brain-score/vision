@@ -1,57 +1,783 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Maniquet2024-confusion_similarity:
-        stimulus_set:
-            num_stimuli: 13600
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 4.9919
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/maniquet2024
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: behavioral
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/maniquet2024
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: confusion_similarity
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/maniquet2024_metrics
-            extra_notes: null
-    Maniquet2024-tasks_consistency:
-        stimulus_set:
-            num_stimuli: 13600
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 4.9919
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/maniquet2024
-            extra_notes: null
-        data:
-            benchmark_type: behavioral
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: behavioral
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/maniquet2024
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: tasks_consistency
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/maniquet2024_metrics
-            extra_notes: null
+  Maniquet2024-confusion_similarity:
+    common:
+      dataset: Maniquet2024
+      benchmark_version: 1
+      date_added: 2024-07-06 (re-added 2024-07-10)
+      citation: Maniquet et al. 2024, bioRxiv
+      citation_description: Maniquet, T., Op de Beeck, H., & Costantino, A. I. (2024).
+        Recurrent issues with deep neural network models of visual recognition. bioRxiv
+        preprint 2024.04.02.587669 (version posted April 10, 2024; not peer reviewed).
+      doi: 10.1101/2024.04.02.587669
+      benchmark_type: behavioral
+      data_public: 'yes'
+      data_public_description: 'Yes per Brain-Score metadata (data_publicly_available:
+        true); assembly and stimuli are served from the Brain-Score S3 bucket (brainio-brainscore).
+        The data plugin test is marked private_access. Paper gives no data-availability
+        statement.'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: 'No: the human assembly holds raw per-trial accuracy,
+        prediction, response and RT (metadata pre_processing: null). The model score
+        is ceiling-normalized (raw score / precomputed ceiling). Paper: stimuli were
+        equalized for contrast and mean luminance.'
+      metric_type: Confusion similarity, Pearson r
+      metric_reference: Maniquet et al. 2024 (reimplemented)
+      summary: About 218 online adults categorized degraded flashed objects; model
+        confusions or accuracy correlated
+      summary_description: About 218 adults (after exclusions) took part online and
+        sorted pictures of single objects into one of eight categories (person, cat,
+        bird, tree, fire hydrant, building, bus, banana). Each picture flashed for
+        50 ms, either intact or made harder by occlusion, background clutter or phase
+        scrambling, and in half of the experiments a mask followed it. Participants
+        pressed a key for the category, and their choices, accuracy and response times
+        were recorded. In Brain-Score, a linear readout is trained on a model's features
+        and the model then labels a matching set of manipulated test images. It is
+        scored on how well its category mix-ups (confusion_similarity) or its accuracy
+        across the 17 image conditions (tasks_consistency) correlate with the pooled
+        human data.
+      overall_confidence: high
+      stimulus_count: 13600
+    image_level:
+      consistency_metric: N/A (category-level confusion r)
+      consistency_metric_description: 'N/A (not image level): confusion_similarity
+        correlates category-level data, i.e. Pearson r between the 56 off-diagonal
+        cells of the pooled human 8x8 confusion matrix (all conditions and mask states)
+        and the model''s 8x8 confusion matrix on the test set.'
+      human_human_ceiling: 'N/A (split-half: 0.53526)'
+      human_human_ceiling_description: Not image level; Brain-Score uses a precomputed
+        group-level split-half confusion-matrix ceiling of 0.53526. Paper shows the
+        noise ceiling only as a shaded band in Fig 8A, with no number.
+    subjects:
+      number_of_subjects: 231
+      number_of_subjects_description: '231 recruited; 13 excluded; 218 analysed (Brain-Score
+        metadata num_subjects: null)'
+      trials_per_subject: 400–640
+      species_of_subject: human
+      subject_expertise: Not stated
+      subject_expertise_description: Not stated (no expertise requirement described)
+      age_range: Not stated (mean 18.7 y)
+      exclusion_criteria: Accuracy < 0.7 (13 of 231)
+      exclusion_criteria_description: Average accuracy below 0.7 (13 of 231 excluded)
+      compensation_or_reward: Not stated
+    experimental_paradigm:
+      paradigm: 8-way categorization, masked or unmasked
+      paradigm_tags:
+      - nafc
+      - categorization
+      - masked
+      response_format: 8-way category choice (keys)
+      number_of_response_options: 8
+      response_modality: Keypress
+      instructions: Respond accurately
+      feedback: Not stated
+      practice_trials: Not stated
+    stimulus_presentation:
+      presentation_duration: 50
+      masking: true
+      masking_description: 'Yes in half (3 of 6) of the sub-experiments: backward
+        mask of a phase-scrambled MS COCO scene (700x700 px); blank screen otherwise.
+        Mask duration and SOA not stated. Brain-Score metrics pool masked and unmasked
+        trials.'
+      response_window: Not stated
+      viewing_conditions: Online, uncontrolled
+      visual_degrees: Not stated
+      visual_degrees_description: Not stated for the actual online display (paper
+        assumed 10 deg only to set the 1.5 cycles/deg phase-scrambling cutoff); Brain-Score
+        uses 8 deg
+      visual_degrees_brainscore: 8°
+      trial_order: Not stated
+      condition_manipulation: 17 conditions ± mask
+      condition_manipulation_brainscore: pooled
+    measurements:
+      dependent_measures: Category choice + RT
+      dependent_measures_description: Chosen category, accuracy and reaction time
+        (ms); Brain-Score metrics use only image label vs predicted category (accuracy)
+      dependent_measures_brainscore: accuracy
+      reaction_time_recorded: true
+      confidence_recorded: false
+      confidence_recorded_description: No (not described in paper; no confidence column
+        in the assembly)
+      trials_per_image: Not stated (once per participant)
+      trials_per_subject_per_image: 1 per condition
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 per subject; across not stated
+        number_of_trials_total: Not stated
+        number_of_stimuli_with_repeats: Not stated (1360 image-conditions)
+        number_of_trials_per_subject: 400–640
+      noise:
+        noise_ceiling_method: Split-half human reliability, 100 iterations
+        noise_ceiling_method_description: Average split-half reliability of the human
+          data over 100 iterations, for the 17-task accuracy profile (Fig 7A) and
+          the group-level confusion matrix (Fig 8A); shown as a shaded band
+        paper_reported_reliability: Not stated (Figs. 7A, 8A bands)
+        paper_reported_reliability_description: Not stated numerically (shown only
+          as shaded noise-ceiling bands in Fig 7A and Fig 8A)
+      ceiling:
+        ceiling_value: 0.53526
+        ceiling_value_description: 0.53526 (precomputed constant)
+        ceiling_error: Not stated (no error attached)
+        ceiling_method: Subject split-half confusions, precomputed
+        ceiling_method_description: Per-subject 8x8 confusion matrices; 100 random
+          half-splits of subjects; average matrices within each half; Pearson r of
+          off-diagonal cells; mean over splits. Value is hard-coded (0.53526); _ceiling
+          calls random.sample without importing random, so it would fail if run.
+        consistency_metric: Pearson r of half-group confusion cells
+        correction: none
+        correction_description: None (no Spearman-Brown correction)
+        number_of_splits: 100
+        aggregation: Mean over split-half iterations
+        unit_of_reliability: subject
+        unit_of_reliability_description: Subjects (split into halves)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: 'Stored split-half human consistency: about 0.54 for confusions,
+          about 1.0 for accuracy profile.'
+        ceiling_summary_description: The human data are repeatedly split into two
+          random halves, the same summary (confusion pattern or per-condition accuracy)
+          is computed for each half, and the halves are correlated; the average is
+          the ceiling. Brain-Score stores this as a fixed number and divides each
+          model's raw correlation by it. Human halves agree moderately on confusion
+          patterns (about 0.54) and almost perfectly on the per-condition accuracy
+          profile (about 1.0).
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'Accuracy ≥ 0.7 (paper; BS: no further filter)'
+        unit_inclusion_criteria_description: Participants with mean accuracy >= 0.7
+          retained (paper). Brain-Score metric code applies no further filtering;
+          whether the packaged assembly excludes the 13 low performers is not documented.
+        units_before_after_filtering: 231 → 218 subjects
+      session_structure:
+        session_structure: Single online session, ~30 min
+        session_structure_description: Single online session of ~30 min; each participant
+          completed one of six sub-experiments (3 manipulation groups x masked/unmasked;
+          400-640 trials), never more than one; all run over the same period; masked
+          experiments added an extra unmasked control
+        drift_handling: Not stated (accuracy stable across experiments)
+        subject_variability_handling: Trials pooled across subjects
+      description:
+        what_limits_reliability: Few errors in confusion cells keep the confusion
+          ceiling modest, about 0.54.
+        what_limits_reliability_description: Each person did only one sub-experiment
+          and saw each image once per condition, so each condition rests on a subset
+          of participants and individual estimates are noisy. Because accuracy is
+          high, the off-diagonal confusion cells hold few errors, which keeps the
+          confusion ceiling modest (about 0.54), while condition-level accuracy averages
+          many trials and is very stable (about 1.0). Uncontrolled online displays
+          add variability.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: 'Logistic readout (paper: fine-tuned heads)'
+        mapping_hyperparameters: Logistic regression, C=1e-3
+        comparison_metric: Confusion-matrix Pearson r / 0.53526 ceiling
+      data_splits:
+        cross_validation: 'None: fixed train/test sets'
+        split_unit: Stimulus set, 13,600 test
+        stratification: 'Not stated (paper: 4,000 per category)'
+        train_test_overlap: none
+        train_test_overlap_description: 'No overlap expected: train and test come
+          from separate folders (dnn_stimuli/train, dnn_stimuli/test), and the test
+          set (800 grayscale objects x 17 conditions = 13,600 images) is distinct
+          from the 80 human images, so comparison is at category/condition level;
+          not verified in code'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1101/2024.04.02.587669
+        citation: Maniquet, T., Op de Beeck, H., & Costantino, A. I. (2024). Recurrent
+          issues with deep neural network models of visual recognition. bioRxiv preprint
+          2024.04.02.587669 (version posted April 10, 2024; not peer reviewed).
+      dataset_documentation:
+        kind: other
+        citation: Experimental task; assembly not downloadable here; Model Evaluation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/maniquet2024
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data
+        citation: 'Data packaging: maniquet2024'
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/maniquet2024_metrics
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/maniquet2024
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 53 High, 0 Medium, 14 Low of 67 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level/consistency_metric
+      status: probable
+      sources:
+      - metric_code
+      note: 'Dissent: Category-level: Pearson r between the 56 off-diagonal cells
+        of the pooled human 8x8 confusion matrix (all conditions and mask states)
+        and the model''s 8x8 confus | N/A (not image level). Confusion_similarity:
+        Pearson r between off-diagonal entries of the 8x8 human and model category
+        confusion matrices. Tasks_consistency: P
+
+        Disagreement was: Two answers mark the field N/A (not image level); one fills
+        it with the category-level confusion measure instead of N/A.
+
+        Reasons: metric.py:153-171@b7676f6 builds 8x8 category confusion matrices
+        pooled over all images and subjects before pearsonr, so no image- or trial-level
+        measure is scored; per the curation brief line 30 the field is image/trial-level,
+        hence N/A.; metric.py:154-172@b7676f6 builds 8x8 category confusion matrices
+        pooled over all images before correlating, so no image- or trial-level measure
+        is scored and the brief''s N/A rule applies; option 3 keeps the N/A plus the
+        per-metric description.; metric.py:156-171@b7676f6 builds category-level 8x8
+        confusion matrices pooled over all images before pearsonr, so no image
+
+        Cross-check note: For this ID, the value can be limited to: N/A (not image
+        level; category-level Pearson r between off-diagonal cells of 8x8 human and
+        model confusion matrices).'
+    - path: /image_level/human_human_ceiling
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /subjects/subject_expertise
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/age_range
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/compensation_or_reward
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /experimental_paradigm/feedback
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/practice_trials
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - metric_code
+    - path: /stimulus_presentation/response_window
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/visual_degrees
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/trial_order
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/condition_manipulation
+      status: verified
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Note: One answer gave only the Brain-Score pooling, omitting the paper''s
+        condition list; compatible.'
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/trials_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - metric_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_error
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - metric_code
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /evaluation/data_splits/stratification
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+  Maniquet2024-tasks_consistency:
+    common:
+      dataset: Maniquet2024
+      benchmark_version: 1
+      date_added: 2024-07-06 (re-added 2024-07-10)
+      citation: Maniquet et al. 2024, bioRxiv
+      citation_description: Maniquet, T., Op de Beeck, H., & Costantino, A. I. (2024).
+        Recurrent issues with deep neural network models of visual recognition. bioRxiv
+        preprint 2024.04.02.587669 (version posted April 10, 2024; not peer reviewed).
+      doi: 10.1101/2024.04.02.587669
+      benchmark_type: behavioral
+      data_public: 'yes'
+      data_public_description: 'Yes per Brain-Score metadata (data_publicly_available:
+        true); assembly and stimuli are served from the Brain-Score S3 bucket (brainio-brainscore).
+        The data plugin test is marked private_access. Paper gives no data-availability
+        statement.'
+      data_access:
+        recorded_data: not_stated
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: 'No: the human assembly holds raw per-trial accuracy,
+        prediction, response and RT (metadata pre_processing: null). The model score
+        is ceiling-normalized (raw score / precomputed ceiling). Paper: stimuli were
+        equalized for contrast and mean luminance.'
+      metric_type: Task-profile consistency, Pearson r
+      metric_reference: Maniquet et al. 2024 (reimplemented)
+      summary: About 218 online adults categorized degraded flashed objects; model
+        confusions or accuracy correlated
+      summary_description: About 218 adults (after exclusions) took part online and
+        sorted pictures of single objects into one of eight categories (person, cat,
+        bird, tree, fire hydrant, building, bus, banana). Each picture flashed for
+        50 ms, either intact or made harder by occlusion, background clutter or phase
+        scrambling, and in half of the experiments a mask followed it. Participants
+        pressed a key for the category, and their choices, accuracy and response times
+        were recorded. In Brain-Score, a linear readout is trained on a model's features
+        and the model then labels a matching set of manipulated test images. It is
+        scored on how well its category mix-ups (confusion_similarity) or its accuracy
+        across the 17 image conditions (tasks_consistency) correlate with the pooled
+        human data.
+      overall_confidence: high
+      stimulus_count: 13600
+    image_level:
+      consistency_metric: N/A (condition-level accuracy r)
+      consistency_metric_description: 'N/A (not image level): tasks_consistency correlates
+        condition-level data, i.e. Pearson r between human and model mean accuracy
+        across the 17 tasks, with human tasks mapped to DNN manipulation/details labels.'
+      human_human_ceiling: 'N/A (split-half: 0.99810)'
+      human_human_ceiling_description: Not image level; Brain-Score uses a precomputed
+        17-task accuracy-profile split-half ceiling of 0.99810. Paper shows the noise
+        ceiling only as a shaded band in Fig 7A, with no number.
+    subjects:
+      number_of_subjects: 231
+      number_of_subjects_description: '231 recruited; 13 excluded; 218 analysed (Brain-Score
+        metadata num_subjects: null)'
+      trials_per_subject: 400–640
+      species_of_subject: human
+      subject_expertise: Not stated
+      subject_expertise_description: Not stated (no expertise requirement described)
+      age_range: Not stated (mean 18.7 y)
+      exclusion_criteria: Accuracy < 0.7 (13 of 231)
+      exclusion_criteria_description: Average accuracy below 0.7 (13 of 231 excluded)
+      compensation_or_reward: Not stated
+    experimental_paradigm:
+      paradigm: 8-way categorization, masked or unmasked
+      paradigm_tags:
+      - nafc
+      - categorization
+      - masked
+      response_format: 8-way category choice (keys)
+      number_of_response_options: 8
+      response_modality: Keypress
+      instructions: Respond accurately
+      feedback: Not stated
+      practice_trials: Not stated
+    stimulus_presentation:
+      presentation_duration: 50
+      masking: true
+      masking_description: 'Yes in half (3 of 6) of the sub-experiments: backward
+        mask of a phase-scrambled MS COCO scene (700x700 px); blank screen otherwise.
+        Mask duration and SOA not stated. Brain-Score metrics pool masked and unmasked
+        trials.'
+      response_window: Not stated
+      viewing_conditions: Online, uncontrolled
+      visual_degrees: Not stated
+      visual_degrees_description: Not stated for the actual online display (paper
+        assumed 10 deg only to set the 1.5 cycles/deg phase-scrambling cutoff); Brain-Score
+        uses 8 deg
+      visual_degrees_brainscore: 8°
+      trial_order: Not stated
+      condition_manipulation: 17 conditions ± mask
+      condition_manipulation_brainscore: per task
+    measurements:
+      dependent_measures: Category choice + RT
+      dependent_measures_description: Chosen category, accuracy and reaction time
+        (ms); Brain-Score metrics use only image label vs predicted category (accuracy)
+      dependent_measures_brainscore: accuracy
+      reaction_time_recorded: true
+      confidence_recorded: false
+      confidence_recorded_description: No (not described in paper; no confidence column
+        in the assembly)
+      trials_per_image: Not stated (once per participant)
+      trials_per_subject_per_image: 1 per condition
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 1 per subject; across not stated
+        number_of_trials_total: Not stated
+        number_of_stimuli_with_repeats: Not stated (1360 image-conditions)
+        number_of_trials_per_subject: 400–640
+      noise:
+        noise_ceiling_method: Split-half human reliability, 100 iterations
+        noise_ceiling_method_description: Average split-half reliability of the human
+          data over 100 iterations, for the 17-task accuracy profile (Fig 7A) and
+          the group-level confusion matrix (Fig 8A); shown as a shaded band
+        paper_reported_reliability: Not stated (Figs. 7A, 8A bands)
+        paper_reported_reliability_description: Not stated numerically (shown only
+          as shaded noise-ceiling bands in Fig 7A and Fig 8A)
+      ceiling:
+        ceiling_value: 0.9981
+        ceiling_value_description: 0.99810 (precomputed constant)
+        ceiling_error: Not stated (no error attached)
+        ceiling_method: Trial split-half, 50 iterations, precomputed
+        ceiling_method_description: '50 iterations: draw round(N/2) random trial (row)
+          indices with np.random.randint (with replacement) as one half; the other
+          half is assembly[~half] (bitwise NOT of integer indices, not a true complement);
+          per-task mean accuracy in each half; Pearson r across tasks; mean. Value
+          hard-coded (0.99810). Paper used 100 iterations; Brain-Score code uses 50.'
+        consistency_metric: Pearson r of 17-task accuracy, halves
+        correction: none
+        correction_description: None (no Spearman-Brown correction)
+        number_of_splits: 50
+        number_of_splits_description: '50 (paper: 100 iterations; Brain-Score uses
+          50)'
+        aggregation: Mean over split-half iterations
+        unit_of_reliability: trial
+        unit_of_reliability_description: Trials (assembly presentation rows), not
+          subjects
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: 'Stored split-half human consistency: about 0.54 for confusions,
+          about 1.0 for accuracy profile.'
+        ceiling_summary_description: The human data are repeatedly split into two
+          random halves, the same summary (confusion pattern or per-condition accuracy)
+          is computed for each half, and the halves are correlated; the average is
+          the ceiling. Brain-Score stores this as a fixed number and divides each
+          model's raw correlation by it. Human halves agree moderately on confusion
+          patterns (about 0.54) and almost perfectly on the per-condition accuracy
+          profile (about 1.0).
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'Accuracy ≥ 0.7 (paper; BS: no further filter)'
+        unit_inclusion_criteria_description: Participants with mean accuracy >= 0.7
+          retained (paper). Brain-Score metric code applies no further filtering;
+          whether the packaged assembly excludes the 13 low performers is not documented.
+        units_before_after_filtering: 231 → 218 subjects
+      session_structure:
+        session_structure: Single online session, ~30 min
+        session_structure_description: Single online session of ~30 min; each participant
+          completed one of six sub-experiments (3 manipulation groups x masked/unmasked;
+          400-640 trials), never more than one; all run over the same period; masked
+          experiments added an extra unmasked control
+        drift_handling: Not stated (accuracy stable across experiments)
+        subject_variability_handling: Trials pooled across subjects
+      description:
+        what_limits_reliability: Few errors in confusion cells keep the confusion
+          ceiling modest, about 0.54.
+        what_limits_reliability_description: Each person did only one sub-experiment
+          and saw each image once per condition, so each condition rests on a subset
+          of participants and individual estimates are noisy. Because accuracy is
+          high, the off-diagonal confusion cells hold few errors, which keeps the
+          confusion ceiling modest (about 0.54), while condition-level accuracy averages
+          many trials and is very stable (about 1.0). Uncontrolled online displays
+          add variability.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: 'Logistic readout (paper: fine-tuned heads)'
+        mapping_hyperparameters: Logistic regression, C=1e-3
+        comparison_metric: Task-accuracy Pearson r / 0.99810 ceiling
+      data_splits:
+        cross_validation: 'None: fixed train/test sets'
+        split_unit: Stimulus set, 13,600 test
+        stratification: 'Not stated (paper: 4,000 per category)'
+        train_test_overlap: none
+        train_test_overlap_description: 'No overlap expected: train and test come
+          from separate folders (dnn_stimuli/train, dnn_stimuli/test), and the test
+          set (800 grayscale objects x 17 conditions = 13,600 images) is distinct
+          from the 80 human images, so comparison is at category/condition level;
+          not verified in code'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1101/2024.04.02.587669
+        citation: Maniquet, T., Op de Beeck, H., & Costantino, A. I. (2024). Recurrent
+          issues with deep neural network models of visual recognition. bioRxiv preprint
+          2024.04.02.587669 (version posted April 10, 2024; not peer reviewed).
+      dataset_documentation:
+        kind: other
+        citation: Experimental task; assembly not downloadable here; Model Evaluation
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/maniquet2024
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data
+        citation: 'Data packaging: maniquet2024'
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/maniquet2024_metrics
+        citation: Metric code
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/maniquet2024
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 53 High, 0 Medium, 14 Low of 67 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level/consistency_metric
+      status: probable
+      sources:
+      - metric_code
+      note: 'Dissent: Condition-level: Pearson r between human and model accuracy
+        across the human task labels (17 tasks per paper), with human tasks mapped
+        to DNN manipulation/detai | N/A (not image level). Confusion_similarity: Pearson
+        r between off-diagonal entries of the 8x8 human and model category confusion
+        matrices. Tasks_consistency: P
+
+        Disagreement was: Two answers mark the field N/A (not image level); one fills
+        it with the condition-level accuracy-profile measure instead of N/A.
+
+        Reasons: metric.py:386-414@b7676f6 averages accuracy within each of the human
+        task labels (mapped to DNN manipulation/details) before pearsonr, so the measure
+        is condition-level, not image-level; N/A per the curation brief line 30.;
+        metric.py:386-414@b7676f6 averages accuracy within each task label and correlates
+        the per-task vectors, which is condition-level rather than image- or trial-level,
+        so N/A per the brief applies.; metric.py:386-414@b7676f6 averages accuracy
+        per task over all images before correlating 17-task vectors, so the measure
+        is condition-level, not image-level; per the curation brief line 30 the fie
+
+        Cross-check note: For this ID, the value can be limited to: N/A (not image
+        level; Pearson r between human and model per-task accuracy vectors, 17 tasks
+        per paper p. 12).'
+    - path: /image_level/human_human_ceiling
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /subjects/subject_expertise
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/age_range
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/compensation_or_reward
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /experimental_paradigm/feedback
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/practice_trials
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - metric_code
+    - path: /stimulus_presentation/response_window
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/visual_degrees
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/trial_order
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/condition_manipulation
+      status: verified
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Note: One answer gave only the Brain-Score per-task scoring; compatible.'
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/trials_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - metric_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_error
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - metric_code
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /evaluation/data_splits/stratification
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation

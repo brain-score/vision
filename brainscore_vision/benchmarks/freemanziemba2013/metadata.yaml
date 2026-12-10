@@ -1,113 +1,1395 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    FreemanZiemba2013.V1-pls:
-        stimulus_set:
-            num_stimuli: 315
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.2123
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V1
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/pls
-            extra_notes: null
-    FreemanZiemba2013.V2-pls:
-        stimulus_set:
-            num_stimuli: 315
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.2123
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V2
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/pls
-            extra_notes: null
-    FreemanZiemba2013public.V1-pls:
-        stimulus_set:
-            num_stimuli: 135
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0911
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V1
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/pls
-            extra_notes: null
-    FreemanZiemba2013public.V2-pls:
-        stimulus_set:
-            num_stimuli: 135
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0911
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V2
-            hemisphere: null
-            duration_ms: null
-            num_recording_sites: null
-            species: human
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/pls
-            extra_notes: null
+  FreemanZiemba2013.V1-pls:
+    common:
+      dataset: FreemanZiemba2013
+      benchmark_version: 3
+      benchmark_version_description: 3 (private V1/V2 benchmarks; raised from 2 to
+        3 in commit 0af14b4, 2026-01-13). Public variants are version 1.
+      date_added: 2018-11-07 (migrated 2024-01-04)
+      citation: Freeman et al. 2013, Nat Neurosci
+      citation_description: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon
+        JA (2013). A functional and perceptual signature of the second visual area
+        in primates. Nature Neuroscience 16(7):974-981.
+      doi: 10.1038/nn.3402
+      benchmark_type: neural
+      benchmark_type_description: Neural (single-unit electrophysiology in V1/V2;
+        built on NeuralBenchmark)
+      data_public: 'no'
+      data_public_description: 'No. Private split: 315 of the 450 images (70%), held
+        on Brain-Score servers (data_publicly_available: false). The 135-image public
+        split is public.'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No. Brain-Score only averages 1-ms spike-count
+        bins over 50-200 ms and averages over the 20 repetitions; no z-scoring, and
+        PLS uses scale=False. Only the final score is ceiling-normalized (r^2 / ceiling).
+      metric_type: PLS 25 components, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V1/V2 neurons in 13 anesthetized macaques viewing textures and noise;
+        PLS prediction.
+      summary_description: 'Researchers recorded spikes from single neurons in visual
+        areas V1 and V2 of 13 anesthetized macaque monkeys. Each neuron viewed 450
+        grayscale images in a 4-degree patch over its receptive field: synthetic textures
+        matching the statistics of 15 texture photographs, plus noise images with
+        the same power spectrum but scrambled phase. Each image was flashed for 100
+        ms, 20 times. Brain-Score averages each neuron''s firing 50-200 ms after onset
+        and across repeats, and scores a model on how well a PLS linear readout of
+        its features predicts responses to held-out images, relative to the neurons''
+        split-half reliability.'
+      overall_confidence: high
+      stimulus_count: 315
+    subjects:
+      species: macaque
+      species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
+        (M. fascicularis)'
+      number_of_subjects: 13
+      number_of_subjects_description: '13 monkeys (neurons pooled across animals;
+        per-area animal counts not given; Brain-Score metadata num_subjects: null)'
+      sex: Not stated
+      age: Not stated (adult)
+      awake_or_anesthetized: anesthetized
+      awake_or_anesthetized_description: Anesthetized (sufentanil citrate 6-30 ug/kg/h)
+        and paralyzed (vecuronium bromide 0.1 mg/kg/h)
+      task_during_recording: None (anesthetized)
+      task_during_recording_tags:
+      - anesthetized
+      - passive-viewing
+    recording:
+      modality: Acute single-unit electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v1
+      hemisphere: Not stated
+      number_of_neurons_or_sites: 102
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: 102 single units (V1); paper and Brain-Score
+        data tests agree
+    response_processing:
+      time_window: 100 ms post-response
+      time_window_brainscore: 50–200 ms
+      binning_sorting_normalization: '50–200 ms mean, 1 ms bins (paper: 10 ms)'
+      binning_sorting_normalization_description: 'Paper: single units isolated by
+        spike waveform rising above noise; spikes counted in non-overlapping 10-ms
+        bins for time courses; per-neuron max normalization used only for the Fig.
+        2b population plot. Brain-Score: packaged data in 300 1-ms bins (0-300 ms),
+        averaged over 50-200 ms; no threshold normalization.'
+    stimulus_presentation:
+      visual_degrees: 4
+      visual_degrees_description: 4 deg raised-cosine aperture centered on each neuron's
+        receptive field; Brain-Score VISUAL_DEGREES = 4 (images 320x320 px)
+      visual_degrees_brainscore: 4°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, separated by 100 ms of
+        mean-luminance gray
+      repetitions_per_image: '20'
+      fixation_requirement: N/A (anesthetized)
+      fixation_requirement_description: N/A (anesthetized, paralyzed animals; stimuli
+        centered on each receptive field, non-preferred eye occluded)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '20'
+        number_of_trials_total: 9,000 per neuron
+        number_of_trials_total_brainscore: 6,300
+        number_of_stimuli_with_repeats: 450 ×20
+        number_of_stimuli_with_repeats_brainscore: 315 private
+        number_of_trials_per_subject: 9,000 per neuron
+      noise:
+        noise_ceiling_method: Not stated (none computed)
+        noise_ceiling_method_description: Not stated (authors did not compute a noise
+          ceiling; they used randomization tests for modulation significance)
+        paper_reported_reliability: Not stated
+        paper_reported_reliability_description: Not stated (no split-half or test-retest
+          reliability reported; significant modulation in 15% of V1 and 63% of V2
+          neurons, P<0.05 randomization test)
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: 0.873345
+        ceiling_value_description: 0.873345 (expected test value, abs tol 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median neuron
+        ceiling_method_description: 'internal_consistency: the 20 repetitions are
+          split into halves (ShuffleSplit over unique repetition values, train_size
+          0.5, 10 splits, random_state 1); each half averaged; per-neuron Pearson
+          r across images; Spearman-Brown corrected (n=2); median over neurons; mean
+          over splits. Applied to the non-averaged assembly.'
+        consistency_metric: Pearson r per neuron, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2 (2r/(1+r))
+        number_of_splits: 10
+        aggregation: Neuron median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per neuron (neuroid), then aggregated to
+          one region-level value
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (single 50-200 ms window)
+        ceiling_summary: Per-neuron split-half reliability of 20 repeats, scaled up;
+          median over ten halvings.
+        ceiling_summary_description: The ceiling measures how repeatable each neuron's
+          image-by-image responses are. The 20 repeats are split randomly in half,
+          the two half-averages are correlated across images, and the result is scaled
+          up to estimate full 20-repeat reliability. The median neuron's value, averaged
+          over ten random halvings, is the bound that a model's squared prediction
+          correlation is divided by.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No further filtering (paper: responsive)'
+        unit_inclusion_criteria_description: 'Paper: every isolated single unit with
+          a measurable visually evoked response to gratings or textures for which
+          characterization was completed (aimed at unbiased sampling). Brain-Score
+          applies no further filtering; all units of the region kept.'
+        units_before_after_filtering: 102 → 102 units
+      session_structure:
+        session_structure: Acute, one unit at a time, ~30 min
+        session_structure_description: Acute recordings, one unit at a time, across
+          13 anesthetized monkeys; after grating characterization each unit received
+          the identical pseudorandom ~30-min sequence of 450 images x 20 repeats (100
+          ms on / 100 ms off)
+        drift_handling: Not stated
+        subject_variability_handling: 'None: neurons pooled across 13 animals'
+      description:
+        what_limits_reliability: Only 20 brief repeats per neuron; weak image-to-image
+          variation in some neurons.
+        what_limits_reliability_description: Each neuron saw each image only 20 times
+          in brief 100-ms flashes, so spike-count noise remains in the averages. Some
+          neurons respond weakly or similarly across texture and noise images, which
+          shrinks image-to-image variation relative to trial noise. Neurons were recorded
+          one at a time across 13 animals, not simultaneously.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median neuron Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 stratified splits, 90/10
+        split_unit: Image
+        stratification: By texture_type (texture vs noise)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap between train and test within
+          a split; images from the same texture family (and its texture/noise versions)
+          can appear in both. Public (135) and private (315) image sets are disjoint
+          (30/70 split stratified by texture_type, seed 12) but share the same neurons.
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1038/nn.3402
+        citation: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon JA (2013).
+          A functional and perceptual signature of the second visual area in primates.
+          Nature Neuroscience 16(7):974-981.
+      dataset_documentation:
+        kind: other
+        citation: Full paper text (main + Online Methods); Full paper text; benchmark
+          code
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/benchmark_version
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+      note: 'Note: Third answer gives only 3, omitting the public version; not a contradiction.'
+    - path: /common/date_added
+      status: verified
+      sources:
+      - repository_history
+      note: 'Note: One answer adds the 2019-12-09 old-path file date; compatible.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 50 High, 0 Medium, 7 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /subjects/sex
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/fixation_requirement
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer leads with ''Not stated per monkey''; same facts.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers also list V2 (103); compatible.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+  FreemanZiemba2013.V2-pls:
+    common:
+      dataset: FreemanZiemba2013
+      benchmark_version: 3
+      benchmark_version_description: 3 (private V1/V2 benchmarks; raised from 2 to
+        3 in commit 0af14b4, 2026-01-13). Public variants are version 1.
+      date_added: 2018-11-07 (migrated 2024-01-04)
+      citation: Freeman et al. 2013, Nat Neurosci
+      citation_description: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon
+        JA (2013). A functional and perceptual signature of the second visual area
+        in primates. Nature Neuroscience 16(7):974-981.
+      doi: 10.1038/nn.3402
+      benchmark_type: neural
+      benchmark_type_description: Neural (single-unit electrophysiology in V1/V2;
+        built on NeuralBenchmark)
+      data_public: 'no'
+      data_public_description: 'No. Private split: 315 of the 450 images (70%), held
+        on Brain-Score servers (data_publicly_available: false). The 135-image public
+        split is public.'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: No. Brain-Score only averages 1-ms spike-count
+        bins over 50-200 ms and averages over the 20 repetitions; no z-scoring, and
+        PLS uses scale=False. Only the final score is ceiling-normalized (r^2 / ceiling).
+      metric_type: PLS 25 components, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V1/V2 neurons in 13 anesthetized macaques viewing textures and noise;
+        PLS prediction.
+      summary_description: 'Researchers recorded spikes from single neurons in visual
+        areas V1 and V2 of 13 anesthetized macaque monkeys. Each neuron viewed 450
+        grayscale images in a 4-degree patch over its receptive field: synthetic textures
+        matching the statistics of 15 texture photographs, plus noise images with
+        the same power spectrum but scrambled phase. Each image was flashed for 100
+        ms, 20 times. Brain-Score averages each neuron''s firing 50-200 ms after onset
+        and across repeats, and scores a model on how well a PLS linear readout of
+        its features predicts responses to held-out images, relative to the neurons''
+        split-half reliability.'
+      overall_confidence: high
+      stimulus_count: 315
+    subjects:
+      species: macaque
+      species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
+        (M. fascicularis)'
+      number_of_subjects: 13
+      number_of_subjects_description: '13 monkeys (neurons pooled across animals;
+        per-area animal counts not given; Brain-Score metadata num_subjects: null)'
+      sex: Not stated
+      age: Not stated (adult)
+      awake_or_anesthetized: anesthetized
+      awake_or_anesthetized_description: Anesthetized (sufentanil citrate 6-30 ug/kg/h)
+        and paralyzed (vecuronium bromide 0.1 mg/kg/h)
+      task_during_recording: None (anesthetized)
+      task_during_recording_tags:
+      - anesthetized
+      - passive-viewing
+    recording:
+      modality: Acute single-unit electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v2
+      hemisphere: Not stated
+      number_of_neurons_or_sites: 103
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: 103 single units (V2); paper and Brain-Score
+        data tests agree
+    response_processing:
+      time_window: 100 ms post-response
+      time_window_brainscore: 50–200 ms
+      binning_sorting_normalization: '50–200 ms mean, 1 ms bins (paper: 10 ms)'
+      binning_sorting_normalization_description: 'Paper: single units isolated by
+        spike waveform rising above noise; spikes counted in non-overlapping 10-ms
+        bins for time courses; per-neuron max normalization used only for the Fig.
+        2b population plot. Brain-Score: packaged data in 300 1-ms bins (0-300 ms),
+        averaged over 50-200 ms; no threshold normalization.'
+    stimulus_presentation:
+      visual_degrees: 4
+      visual_degrees_description: 4 deg raised-cosine aperture centered on each neuron's
+        receptive field; Brain-Score VISUAL_DEGREES = 4 (images 320x320 px)
+      visual_degrees_brainscore: 4°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, separated by 100 ms of
+        mean-luminance gray
+      repetitions_per_image: '20'
+      fixation_requirement: N/A (anesthetized)
+      fixation_requirement_description: N/A (anesthetized, paralyzed animals; stimuli
+        centered on each receptive field, non-preferred eye occluded)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '20'
+        number_of_trials_total: 9,000 per neuron
+        number_of_trials_total_brainscore: 6,300
+        number_of_stimuli_with_repeats: 450 ×20
+        number_of_stimuli_with_repeats_brainscore: 315 private
+        number_of_trials_per_subject: 9,000 per neuron
+      noise:
+        noise_ceiling_method: Not stated (none computed)
+        noise_ceiling_method_description: Not stated (authors did not compute a noise
+          ceiling; they used randomization tests for modulation significance)
+        paper_reported_reliability: Not stated
+        paper_reported_reliability_description: Not stated (no split-half or test-retest
+          reliability reported; significant modulation in 15% of V1 and 63% of V2
+          neurons, P<0.05 randomization test)
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: 0.824836
+        ceiling_value_description: 0.824836 (expected test value, abs tol 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median neuron
+        ceiling_method_description: 'internal_consistency: the 20 repetitions are
+          split into halves (ShuffleSplit over unique repetition values, train_size
+          0.5, 10 splits, random_state 1); each half averaged; per-neuron Pearson
+          r across images; Spearman-Brown corrected (n=2); median over neurons; mean
+          over splits. Applied to the non-averaged assembly.'
+        consistency_metric: Pearson r per neuron, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2 (2r/(1+r))
+        number_of_splits: 10
+        aggregation: Neuron median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per neuron (neuroid), then aggregated to
+          one region-level value
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (single 50-200 ms window)
+        ceiling_summary: Per-neuron split-half reliability of 20 repeats, scaled up;
+          median over ten halvings.
+        ceiling_summary_description: The ceiling measures how repeatable each neuron's
+          image-by-image responses are. The 20 repeats are split randomly in half,
+          the two half-averages are correlated across images, and the result is scaled
+          up to estimate full 20-repeat reliability. The median neuron's value, averaged
+          over ten random halvings, is the bound that a model's squared prediction
+          correlation is divided by.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No further filtering (paper: responsive)'
+        unit_inclusion_criteria_description: 'Paper: every isolated single unit with
+          a measurable visually evoked response to gratings or textures for which
+          characterization was completed (aimed at unbiased sampling). Brain-Score
+          applies no further filtering; all units of the region kept.'
+        units_before_after_filtering: 103 → 103 units
+      session_structure:
+        session_structure: Acute, one unit at a time, ~30 min
+        session_structure_description: Acute recordings, one unit at a time, across
+          13 anesthetized monkeys; after grating characterization each unit received
+          the identical pseudorandom ~30-min sequence of 450 images x 20 repeats (100
+          ms on / 100 ms off)
+        drift_handling: Not stated
+        subject_variability_handling: 'None: neurons pooled across 13 animals'
+      description:
+        what_limits_reliability: Only 20 brief repeats per neuron; weak image-to-image
+          variation in some neurons.
+        what_limits_reliability_description: Each neuron saw each image only 20 times
+          in brief 100-ms flashes, so spike-count noise remains in the averages. Some
+          neurons respond weakly or similarly across texture and noise images, which
+          shrinks image-to-image variation relative to trial noise. Neurons were recorded
+          one at a time across 13 animals, not simultaneously.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median neuron Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 stratified splits, 90/10
+        split_unit: Image
+        stratification: By texture_type (texture vs noise)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap between train and test within
+          a split; images from the same texture family (and its texture/noise versions)
+          can appear in both. Public (135) and private (315) image sets are disjoint
+          (30/70 split stratified by texture_type, seed 12) but share the same neurons.
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1038/nn.3402
+        citation: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon JA (2013).
+          A functional and perceptual signature of the second visual area in primates.
+          Nature Neuroscience 16(7):974-981.
+      dataset_documentation:
+        kind: other
+        citation: Full paper text (main + Online Methods); Full paper text; benchmark
+          code
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/benchmark_version
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+      note: 'Note: Third answer gives only 3, omitting the public version; not a contradiction.'
+    - path: /common/date_added
+      status: verified
+      sources:
+      - repository_history
+      note: 'Note: One answer adds the 2019-12-09 old-path file date; compatible.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 50 High, 0 Medium, 7 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /subjects/sex
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/fixation_requirement
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer leads with ''Not stated per monkey''; same facts.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers also list V1 (102); compatible.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+  FreemanZiemba2013public.V1-pls:
+    common:
+      dataset: FreemanZiemba2013
+      benchmark_version: 1
+      benchmark_version_description: 1 (internal identifier 'FreemanZiemba2013.V1.public-pls';
+        parent=None)
+      date_added: 2019-12-09 (migrated 2024-01-04)
+      citation: Freeman et al. 2013, Nat Neurosci
+      citation_description: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon
+        JA (2013). A functional and perceptual signature of the second visual area
+        in primates. Nature Neuroscience 16(7):974-981.
+      doi: 10.1038/nn.3402
+      benchmark_type: neural
+      benchmark_type_description: Neural (single-unit electrophysiology in V1/V2;
+        built on NeuralBenchmark)
+      data_public: 'yes'
+      data_public_description: 'Yes. Public split: 135 of 450 images (30%), all 205
+        neurons; downloadable without private access (data_publicly_available: true).'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: public
+      data_normalized: 'no'
+      data_normalized_description: No. Brain-Score only averages 1-ms spike-count
+        bins over 50-200 ms and averages over the 20 repetitions; no z-scoring, and
+        PLS uses scale=False. Only the final score is ceiling-normalized (r^2 / ceiling).
+      metric_type: PLS 25 components, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V1/V2 neurons in 13 anesthetized macaques viewing textures and noise;
+        PLS prediction.
+      summary_description: 'Researchers recorded spikes from single neurons in visual
+        areas V1 and V2 of 13 anesthetized macaque monkeys. Each neuron viewed 450
+        grayscale images in a 4-degree patch over its receptive field: synthetic textures
+        matching the statistics of 15 texture photographs, plus noise images with
+        the same power spectrum but scrambled phase. Each image was flashed for 100
+        ms, 20 times. Brain-Score averages each neuron''s firing 50-200 ms after onset
+        and across repeats, and scores a model on how well a PLS linear readout of
+        its features predicts responses to held-out images, relative to the neurons''
+        split-half reliability.'
+      overall_confidence: high
+      stimulus_count: 135
+    subjects:
+      species: macaque
+      species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
+        (M. fascicularis)'
+      number_of_subjects: 13
+      number_of_subjects_description: '13 monkeys (neurons pooled across animals;
+        per-area animal counts not given; Brain-Score metadata num_subjects: null)'
+      sex: Not stated
+      age: Not stated (adult)
+      awake_or_anesthetized: anesthetized
+      awake_or_anesthetized_description: Anesthetized (sufentanil citrate 6-30 ug/kg/h)
+        and paralyzed (vecuronium bromide 0.1 mg/kg/h)
+      task_during_recording: None (anesthetized)
+      task_during_recording_tags:
+      - anesthetized
+      - passive-viewing
+    recording:
+      modality: Acute single-unit electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v1
+      hemisphere: Not stated
+      number_of_neurons_or_sites: 102
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: 102 single units (V1); paper and Brain-Score
+        data tests agree
+    response_processing:
+      time_window: 100 ms post-response
+      time_window_brainscore: 50–200 ms
+      binning_sorting_normalization: '50–200 ms mean, 1 ms bins (paper: 10 ms)'
+      binning_sorting_normalization_description: 'Paper: single units isolated by
+        spike waveform rising above noise; spikes counted in non-overlapping 10-ms
+        bins for time courses; per-neuron max normalization used only for the Fig.
+        2b population plot. Brain-Score: packaged data in 300 1-ms bins (0-300 ms),
+        averaged over 50-200 ms; no threshold normalization.'
+    stimulus_presentation:
+      visual_degrees: 4
+      visual_degrees_description: 4 deg raised-cosine aperture centered on each neuron's
+        receptive field; Brain-Score VISUAL_DEGREES = 4 (images 320x320 px)
+      visual_degrees_brainscore: 4°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, separated by 100 ms of
+        mean-luminance gray
+      repetitions_per_image: '20'
+      fixation_requirement: N/A (anesthetized)
+      fixation_requirement_description: N/A (anesthetized, paralyzed animals; stimuli
+        centered on each receptive field, non-preferred eye occluded)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '20'
+        number_of_trials_total: 9,000 per neuron
+        number_of_trials_total_brainscore: 2,700
+        number_of_stimuli_with_repeats: '450'
+        number_of_stimuli_with_repeats_brainscore: 135 public, ×20
+        number_of_trials_per_subject: 9,000 per neuron
+      noise:
+        noise_ceiling_method: Not stated (none computed)
+        noise_ceiling_method_description: Not stated (authors did not compute a noise
+          ceiling; they used randomization tests for modulation significance)
+        paper_reported_reliability: Not stated
+        paper_reported_reliability_description: Not stated (no split-half or test-retest
+          reliability reported; significant modulation in 15% of V1 and 63% of V2
+          neurons, P<0.05 randomization test)
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median neuron
+        ceiling_method_description: 'internal_consistency: the 20 repetitions are
+          split into halves (ShuffleSplit over unique repetition values, train_size
+          0.5, 10 splits, random_state 1); each half averaged; per-neuron Pearson
+          r across images; Spearman-Brown corrected (n=2); median over neurons; mean
+          over splits. Applied to the non-averaged assembly.'
+        consistency_metric: Pearson r per neuron, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2 (2r/(1+r))
+        number_of_splits: 10
+        aggregation: Neuron median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per neuron (neuroid), then aggregated to
+          one region-level value
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (single 50-200 ms window)
+        ceiling_summary: Per-neuron split-half reliability of 20 repeats, scaled up;
+          median over ten halvings.
+        ceiling_summary_description: The ceiling measures how repeatable each neuron's
+          image-by-image responses are. The 20 repeats are split randomly in half,
+          the two half-averages are correlated across images, and the result is scaled
+          up to estimate full 20-repeat reliability. The median neuron's value, averaged
+          over ten random halvings, is the bound that a model's squared prediction
+          correlation is divided by.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No further filtering (paper: responsive)'
+        unit_inclusion_criteria_description: 'Paper: every isolated single unit with
+          a measurable visually evoked response to gratings or textures for which
+          characterization was completed (aimed at unbiased sampling). Brain-Score
+          applies no further filtering; all units of the region kept.'
+        units_before_after_filtering: 102 → 102 units
+      session_structure:
+        session_structure: Acute, one unit at a time, ~30 min
+        session_structure_description: Acute recordings, one unit at a time, across
+          13 anesthetized monkeys; after grating characterization each unit received
+          the identical pseudorandom ~30-min sequence of 450 images x 20 repeats (100
+          ms on / 100 ms off)
+        drift_handling: Not stated
+        subject_variability_handling: 'None: neurons pooled across 13 animals'
+      description:
+        what_limits_reliability: Only 20 brief repeats per neuron; weak image-to-image
+          variation in some neurons.
+        what_limits_reliability_description: Each neuron saw each image only 20 times
+          in brief 100-ms flashes, so spike-count noise remains in the averages. Some
+          neurons respond weakly or similarly across texture and noise images, which
+          shrinks image-to-image variation relative to trial noise. Neurons were recorded
+          one at a time across 13 animals, not simultaneously.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median neuron Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 stratified splits, 90/10
+        split_unit: Image
+        stratification: By texture_type (texture vs noise)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap between train and test within
+          a split; images from the same texture family (and its texture/noise versions)
+          can appear in both. Public (135) and private (315) image sets are disjoint
+          (30/70 split stratified by texture_type, seed 12) but share the same neurons.
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1038/nn.3402
+        citation: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon JA (2013).
+          A functional and perceptual signature of the second visual area in primates.
+          Nature Neuroscience 16(7):974-981.
+      dataset_documentation:
+        kind: other
+        citation: Full paper text (main + Online Methods); Full paper text; benchmark
+          code
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/date_added
+      status: verified
+      sources:
+      - repository_history
+      note: 'Note: One answer adds the 2020-03-24 registry-name date; compatible.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 49 High, 0 Medium, 8 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /subjects/sex
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/fixation_requirement
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer leads with ''Not stated per monkey''; same facts.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers also list V2 (103); compatible.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    score_identifier: FreemanZiemba2013.V1.public-pls
+  FreemanZiemba2013public.V2-pls:
+    common:
+      dataset: FreemanZiemba2013
+      benchmark_version: 1
+      benchmark_version_description: 1 (internal identifier 'FreemanZiemba2013.V2.public-pls';
+        parent=None)
+      date_added: 2019-12-09 (migrated 2024-01-04)
+      citation: Freeman et al. 2013, Nat Neurosci
+      citation_description: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon
+        JA (2013). A functional and perceptual signature of the second visual area
+        in primates. Nature Neuroscience 16(7):974-981.
+      doi: 10.1038/nn.3402
+      benchmark_type: neural
+      benchmark_type_description: Neural (single-unit electrophysiology in V1/V2;
+        built on NeuralBenchmark)
+      data_public: 'yes'
+      data_public_description: 'Yes. Public split: 135 of 450 images (30%), all 205
+        neurons; downloadable without private access (data_publicly_available: true).'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: public
+      data_normalized: 'no'
+      data_normalized_description: No. Brain-Score only averages 1-ms spike-count
+        bins over 50-200 ms and averages over the 20 repetitions; no z-scoring, and
+        PLS uses scale=False. Only the final score is ceiling-normalized (r^2 / ceiling).
+      metric_type: PLS 25 components, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V1/V2 neurons in 13 anesthetized macaques viewing textures and noise;
+        PLS prediction.
+      summary_description: 'Researchers recorded spikes from single neurons in visual
+        areas V1 and V2 of 13 anesthetized macaque monkeys. Each neuron viewed 450
+        grayscale images in a 4-degree patch over its receptive field: synthetic textures
+        matching the statistics of 15 texture photographs, plus noise images with
+        the same power spectrum but scrambled phase. Each image was flashed for 100
+        ms, 20 times. Brain-Score averages each neuron''s firing 50-200 ms after onset
+        and across repeats, and scores a model on how well a PLS linear readout of
+        its features predicts responses to held-out images, relative to the neurons''
+        split-half reliability.'
+      overall_confidence: high
+      stimulus_count: 135
+    subjects:
+      species: macaque
+      species_description: 'Macaque monkey: 2 Macaca nemestrina and 11 M. cynomolgus
+        (M. fascicularis)'
+      number_of_subjects: 13
+      number_of_subjects_description: '13 monkeys (neurons pooled across animals;
+        per-area animal counts not given; Brain-Score metadata num_subjects: null)'
+      sex: Not stated
+      age: Not stated (adult)
+      awake_or_anesthetized: anesthetized
+      awake_or_anesthetized_description: Anesthetized (sufentanil citrate 6-30 ug/kg/h)
+        and paralyzed (vecuronium bromide 0.1 mg/kg/h)
+      task_during_recording: None (anesthetized)
+      task_during_recording_tags:
+      - anesthetized
+      - passive-viewing
+    recording:
+      modality: Acute single-unit electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v2
+      hemisphere: Not stated
+      number_of_neurons_or_sites: 103
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: 103 single units (V2); paper and Brain-Score
+        data tests agree
+    response_processing:
+      time_window: 100 ms post-response
+      time_window_brainscore: 50–200 ms
+      binning_sorting_normalization: '50–200 ms mean, 1 ms bins (paper: 10 ms)'
+      binning_sorting_normalization_description: 'Paper: single units isolated by
+        spike waveform rising above noise; spikes counted in non-overlapping 10-ms
+        bins for time courses; per-neuron max normalization used only for the Fig.
+        2b population plot. Brain-Score: packaged data in 300 1-ms bins (0-300 ms),
+        averaged over 50-200 ms; no threshold normalization.'
+    stimulus_presentation:
+      visual_degrees: 4
+      visual_degrees_description: 4 deg raised-cosine aperture centered on each neuron's
+        receptive field; Brain-Score VISUAL_DEGREES = 4 (images 320x320 px)
+      visual_degrees_brainscore: 4°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, separated by 100 ms of
+        mean-luminance gray
+      repetitions_per_image: '20'
+      fixation_requirement: N/A (anesthetized)
+      fixation_requirement_description: N/A (anesthetized, paralyzed animals; stimuli
+        centered on each receptive field, non-preferred eye occluded)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '20'
+        number_of_trials_total: 9,000 per neuron
+        number_of_trials_total_brainscore: 2,700
+        number_of_stimuli_with_repeats: '450'
+        number_of_stimuli_with_repeats_brainscore: 135 public, ×20
+        number_of_trials_per_subject: 9,000 per neuron
+      noise:
+        noise_ceiling_method: Not stated (none computed)
+        noise_ceiling_method_description: Not stated (authors did not compute a noise
+          ceiling; they used randomization tests for modulation significance)
+        paper_reported_reliability: Not stated
+        paper_reported_reliability_description: Not stated (no split-half or test-retest
+          reliability reported; significant modulation in 15% of V1 and 63% of V2
+          neurons, P<0.05 randomization test)
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median neuron
+        ceiling_method_description: 'internal_consistency: the 20 repetitions are
+          split into halves (ShuffleSplit over unique repetition values, train_size
+          0.5, 10 splits, random_state 1); each half averaged; per-neuron Pearson
+          r across images; Spearman-Brown corrected (n=2); median over neurons; mean
+          over splits. Applied to the non-averaged assembly.'
+        consistency_metric: Pearson r per neuron, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n = 2 (2r/(1+r))
+        number_of_splits: 10
+        aggregation: Neuron median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per neuron (neuroid), then aggregated to
+          one region-level value
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (single 50-200 ms window)
+        ceiling_summary: Per-neuron split-half reliability of 20 repeats, scaled up;
+          median over ten halvings.
+        ceiling_summary_description: The ceiling measures how repeatable each neuron's
+          image-by-image responses are. The 20 repeats are split randomly in half,
+          the two half-averages are correlated across images, and the result is scaled
+          up to estimate full 20-repeat reliability. The median neuron's value, averaged
+          over ten random halvings, is the bound that a model's squared prediction
+          correlation is divided by.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No further filtering (paper: responsive)'
+        unit_inclusion_criteria_description: 'Paper: every isolated single unit with
+          a measurable visually evoked response to gratings or textures for which
+          characterization was completed (aimed at unbiased sampling). Brain-Score
+          applies no further filtering; all units of the region kept.'
+        units_before_after_filtering: 103 → 103 units
+      session_structure:
+        session_structure: Acute, one unit at a time, ~30 min
+        session_structure_description: Acute recordings, one unit at a time, across
+          13 anesthetized monkeys; after grating characterization each unit received
+          the identical pseudorandom ~30-min sequence of 450 images x 20 repeats (100
+          ms on / 100 ms off)
+        drift_handling: Not stated
+        subject_variability_handling: 'None: neurons pooled across 13 animals'
+      description:
+        what_limits_reliability: Only 20 brief repeats per neuron; weak image-to-image
+          variation in some neurons.
+        what_limits_reliability_description: Each neuron saw each image only 20 times
+          in brief 100-ms flashes, so spike-count noise remains in the averages. Some
+          neurons respond weakly or similarly across texture and noise images, which
+          shrinks image-to-image variation relative to trial noise. Neurons were recorded
+          one at a time across 13 animals, not simultaneously.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median neuron Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 stratified splits, 90/10
+        split_unit: Image
+        stratification: By texture_type (texture vs noise)
+        train_test_overlap: partial
+        train_test_overlap_description: No image overlap between train and test within
+          a split; images from the same texture family (and its texture/noise versions)
+          can appear in both. Public (135) and private (315) image sets are disjoint
+          (30/70 split stratified by texture_type, seed 12) but share the same neurons.
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1038/nn.3402
+        citation: Freeman J, Ziemba CM, Heeger DJ, Simoncelli EP, Movshon JA (2013).
+          A functional and perceptual signature of the second visual area in primates.
+          Nature Neuroscience 16(7):974-981.
+      dataset_documentation:
+        kind: other
+        citation: Full paper text (main + Online Methods); Full paper text; benchmark
+          code
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/freemanziemba2013
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/freemanziemba2013
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/date_added
+      status: verified
+      sources:
+      - repository_history
+      note: 'Note: One answer adds the 2020-03-24 registry-name date; compatible.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 49 High, 0 Medium, 8 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /subjects/sex
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/hemisphere
+      status: undocumented
+      sources:
+      - dataset_paper
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/fixation_requirement
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer leads with ''Not stated per monkey''; same facts.'
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers also list V1 (102); compatible.'
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    score_identifier: FreemanZiemba2013.V2.public-pls

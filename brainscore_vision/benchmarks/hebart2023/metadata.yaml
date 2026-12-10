@@ -1,29 +1,409 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Hebart2023-match:
-        stimulus_set:
-            num_stimuli: 1854
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 1.4543
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023
-            extra_notes: null
-        data:
-            benchmark_type: behavior
-            task: null
-            region: null
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: human
-            datatype: behavioral
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023
-            extra_notes: null
-            data_publicly_available: true
-        metric:
-            type: custom
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023
-            extra_notes: null
+  Hebart2023-match:
+    common:
+      dataset: THINGS odd-one-out (Hebart2023)
+      benchmark_version: 1
+      date_added: '2024-03-12'
+      citation: Hebart et al. 2023, eLife
+      citation_description: Hebart, M. N., Contier, O., Teichmann, L., Rockter, A.
+        H., Zheng, C. Y., Kidder, A., Corriveau, A., Vaziri-Pashkam, M., & Baker,
+        C. I. (2023). THINGS-data, a multimodal collection of large-scale datasets
+        for investigating object representations in human brain and behavior. eLife
+        12, e82580.
+      doi: 10.7554/eLife.82580
+      benchmark_type: behavioral
+      data_public: 'yes'
+      data_public_description: 'Yes. Paper: behavioral triplet dataset on OSF (https://osf.io/f5rn6/).
+        Brain-Score metadata data_publicly_available: true; Brain-Score copy loaded
+        from S3, tests marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: 'No. Assembly stores the raw human-chosen odd-one-out
+        image ID per triplet (model score is later chance- and ceiling-normalized:
+        (raw - 1/3)/(ceiling - 1/3), bounded)'
+      metric_type: Odd-one-out match accuracy, chance-normalized
+      metric_reference: N/A (custom; ceiling from Hebart et al. 2023)
+      summary: Crowdsourced odd-one-out triplets over 1,854 object concepts; model
+        choice agreement vs humans.
+      summary_description: Thousands of online crowd workers were shown three object
+        photos at a time and clicked the one that seemed least like the other two.
+        The photos covered 1,854 everyday object concepts, and millions of these choices
+        were collected to map how people judge similarity between objects. The authors
+        also measured how often different people pick the same odd one out for the
+        same triplet, about two times in three. Brain-Score gives a model the same
+        triplets, lets its internal features decide the odd one out, and scores how
+        often it matches the human pick relative to chance and to that human agreement
+        level.
+      overall_confidence: high
+      stimulus_count: 1854
+    image_level:
+      consistency_metric: Triplet-level choice agreement
+      consistency_metric_description: 'Trial-level (triplet-level) choice agreement:
+        proportion of triplets where the model''s odd-one-out equals the single recorded
+        human odd-one-out (stored as image_3)'
+      human_human_ceiling: 0.6767
+      human_human_ceiling_description: 'Paper: between-subject choice consistency
+        68.91 +/- 1.07% (original set), 68.74 +/- 1.07% and 67.67 +/- 1.08% (new sets);
+        within-subject 86.34 +/- 0.46%. Brain-Score hard-codes 0.6767 (the 67.67%
+        value)'
+    subjects:
+      number_of_subjects: 12340
+      number_of_subjects_description: '12,340 workers after exclusions (14,025 participated);
+        Brain-Score assembly has no subject coordinate and metadata num_subjects:
+        null, so the count in its 453,642-triplet subset is not stated'
+      number_of_subjects_brainscore: Not stated
+      trials_per_subject: Variable (mean ~381, derived)
+      species_of_subject: human
+      subject_expertise: Not stated (MTurk workers)
+      subject_expertise_description: Not stated (crowdsourced Amazon Mechanical Turk
+        workers; no expertise requirement reported)
+      age_range: Not stated (mean 36.71 y)
+      exclusion_criteria: Speed, repetition, consistency filters
+      exclusion_criteria_description: Workers excluded per batch if overly fast in
+        at least 5 separate 20-trial assignments (>25% of responses <800 ms and >50%
+        <1,100 ms), overly repetitive over >=200 trials (outside the central 95% of
+        the distribution), or inconsistent in demographics (>3 different ages); 818,240
+        triplets (14.83%) removed
+      compensation_or_reward: $0.10 per 20-trial task
+    experimental_paradigm:
+      paradigm: Triplet odd-one-out similarity judgment
+      paradigm_tags:
+      - odd-one-out
+      response_format: Three-image odd-one-out click
+      number_of_response_options: 3
+      response_modality: Mouse click
+      instructions: Pick odd one out, focus on object
+      feedback: Not stated (no correct answer)
+      feedback_description: Not stated (no correct answer exists for this similarity
+        task)
+      practice_trials: Not stated
+    stimulus_presentation:
+      presentation_duration: Not stated (until response implied)
+      presentation_duration_description: Not stated (images shown until response is
+        implied; median RT 2,846 ms)
+      masking: Not stated
+      masking_description: Not stated (no mask described)
+      response_window: Not stated (self-paced)
+      viewing_conditions: Online browser, uncontrolled
+      visual_degrees: Not stated
+      visual_degrees_description: Not stated (online, uncontrolled); Brain-Score uses
+        8 deg
+      visual_degrees_brainscore: 8°
+      trial_order: Random, balanced matrix sampling
+      condition_manipulation: N/A (single condition)
+    measurements:
+      dependent_measures: Odd-one-out choice (+ RT)
+      dependent_measures_description: Odd-one-out choice per triplet (reaction times
+        also collected)
+      reaction_time_recorded: true
+      reaction_time_recorded_description: Yes in paper (median 2,846 ms; used for
+        speed exclusions); not in Brain-Score assembly
+      confidence_recorded: Not stated
+      confidence_recorded_description: Not stated (no confidence ratings described)
+      trials_per_image: Not stated (7.99 per object pair)
+      trials_per_subject_per_image: Not stated
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: None (main); noise-ceiling sets repeated
+        number_of_trials_total: 4,699,160
+        number_of_trials_total_brainscore: 453,642
+        number_of_stimuli_with_repeats: 3,000 triplets in noise-ceiling sets
+        number_of_trials_per_subject: Variable, mean ~381 (derived)
+      noise:
+        noise_ceiling_method: Choice consistency on repeated triplets
+        noise_ceiling_method_description: For each repeated triplet, percent of participants
+          making the most common choice; noise ceiling = mean of this across triplets
+          (slight overestimate). Within-subject ceiling from consistency of repeated
+          triplets within a worker
+        paper_reported_reliability: 68.91% between, 86.34% within
+        paper_reported_reliability_description: 'Between-subject: 68.91 +/- 1.07%
+          (original), 68.74 +/- 1.07% and 67.67 +/- 1.08% (new); within-subject 86.34
+          +/- 0.46%'
+      ceiling:
+        ceiling_value: 0.6767
+        ceiling_value_description: 0.6767 (hard-coded constant; test expects 0.6767)
+        ceiling_error: 'None (paper: ±1.08%)'
+        ceiling_method: Precomputed constant from paper
+        ceiling_method_description: Precomputed constant taken from the paper's between-subject
+          noise ceiling (average per-triplet choice consistency); not recomputed from
+          data
+        consistency_metric: Per-triplet choice consistency (paper)
+        correction: none
+        correction_description: None (constant ceiling used as is); the model score
+          itself is chance-corrected as (raw - 1/3)/(ceiling - 1/3)
+        number_of_splits: N/A (constant ceiling)
+        number_of_splits_description: N/A (no split-half; constant ceiling)
+        aggregation: N/A (published constant)
+        unit_of_reliability: triplet
+        unit_of_reliability_description: Triplets (consistency across participants
+          per triplet)
+        reliability_threshold: N/A
+        temporal: false
+        ceiling_summary: Published triplet agreement 0.6767 plugged in, not recomputed;
+          chance rescaled to 0.
+        ceiling_summary_description: The authors had many different workers judge
+          the same 1,000 triplets and recorded, for each triplet, how often people
+          agreed on the most popular odd one out; averaged over triplets this is about
+          68%, the most agreement a single shared model could expect. Brain-Score
+          does not recompute this but plugs in one published value, 0.6767, and rescales
+          model accuracy so chance (1/3) maps to 0 and that value maps to 1.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No further filtering (paper: exclusions)'
+        unit_inclusion_criteria_description: 'Paper: worker-level exclusions for speed,
+          repetitive responding and inconsistent demographics applied upstream (see
+          Exclusion criteria); Brain-Score applies no further filtering (all packaged
+          triplets used)'
+        units_before_after_filtering: 5,517,400 → 4,699,160 triplets
+      session_structure:
+        session_structure: Repeatable 20-trial MTurk HITs
+        session_structure_description: Self-paced, repeatable 20-trial tasks (HITs)
+          on Mechanical Turk, 500 ms between trials, each followed by a demographics
+          form; data collected in four batches over time (first ~1.46 million triplets
+          acquired earlier)
+        drift_handling: Ceilings compared across batches
+        drift_handling_brainscore: none
+        subject_variability_handling: 'None: triplets pooled (paper: group-level)'
+      description:
+        what_limits_reliability: Ambiguous triplets keep human agreement near two
+          thirds; most answered once.
+        what_limits_reliability_description: Many triplets have no clear odd one out,
+          and people weigh object properties differently, so agreement between people
+          stays near two thirds while the same person agrees with themselves far more
+          often (about 86%). Most main-data triplets were answered by one worker only,
+          which leaves each choice a single noisy sample.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (dot-product odd-one-out)
+        mapping_hyperparameters: N/A (no mapping)
+        comparison_metric: Triplet agreement, rescaled to ceiling
+      data_splits:
+        cross_validation: N/A (no fitted mapping)
+        split_unit: N/A (no split)
+        stratification: N/A
+        train_test_overlap: N/A (no training)
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.7554/eLife.82580
+        citation: Hebart, M. N., Contier, O., Teichmann, L., Rockter, A. H., Zheng,
+          C. Y., Kidder, A., Corriveau, A., Vaziri-Pashkam, M., & Baker, C. I. (2023).
+          THINGS-data, a multimodal collection of large-scale datasets for investigating
+          object representations in human brain and behavior. eLife 12, e82580.
+      dataset_documentation:
+        kind: other
+        citation: Participants; Online crowdsourcing procedure; Noise ceiling estimation;
+          Behavioral modeling procedure
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/hebart2023
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/hebart2023
+        citation: Data packaging
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/hebart2023
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: probable
+      sources:
+      - benchmark_code
+      - plugin_metadata
+      note: 'Note: One answer wrote ''None'' rather than ''N/A''; same fact.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 49 High, 0 Medium, 11 Low of 60 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /image_level/consistency_metric
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /image_level/human_human_ceiling
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer gives only the 67.67% value; others add the remaining
+        paper values. Not a contradiction.'
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - plugin_metadata
+    - path: /subjects/subject_expertise
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated (crowdsourced Amazon Mechanical Turk workers; no
+        expertise requirement reported) | Naive crowdsourced Amazon Mechanical Turk
+        workers
+
+        Disagreement was: Two answers say Not stated; one describes the workers as
+        naive.
+
+        Reasons: Methods p.16-17 describes only MTurk recruitment with no expertise
+        screening and never uses the word ''naive'', so Not stated is correct.; Methods
+        Participants (pp.16-17) names only Mechanical Turk recruitment and gives no
+        expertise screening or description of workers as naive.; Methods Participants
+        p.16-17 describes only Amazon Mechanical Turk recruitment, with no expertise
+        screening and no statement that workers were naive.'
+    - path: /subjects/age_range
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+    - path: /experimental_paradigm/feedback
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /experimental_paradigm/practice_trials
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/masking
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: No (not reported) | Not stated (none described)
+
+        Disagreement was: Two answers say Not stated; one says No.
+
+        Reasons: Online procedure p.18 (lines 1285-1302) describes three side-by-side
+        images and a 500 ms intertrial delay with no mask mentioned, so this is not
+        stated rather than explicitly No.; The online procedure (p.18) describes three
+        images side by side and a 500 ms inter-trial gap but never mentions masking
+        either way, so Not stated is the honest value.; Online crowdsourcing procedure
+        p.18 describes three images side by side, a click, and a 500 ms delay before
+        the next trial, with no mask mentioned.'
+    - path: /stimulus_presentation/viewing_conditions
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/trial_order
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /stimulus_presentation/condition_manipulation
+      status: probable
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer wrote ''None (single condition)''; same fact.'
+    - path: /measurements
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /measurements/confidence_recorded
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Dissent: No (not reported) | No (not described)
+
+        Disagreement was: Two answers say No; one says Not stated.
+
+        Reasons: Online procedure p.18 describes only the mouse-click choice and never
+        mentions confidence ratings, so it is not stated.; The online procedure (p.18)
+        describes only the mouse-click odd-one-out choice; the only confidence rating
+        in the paper (line ~1394) belongs to fMRI ICA labeling, not the behavioral
+        task.; Procedure p.18 describes only a mouse-click odd-one-out choice with
+        no confidence measure, and the paper does not explicitly say none was collected.'
+    - path: /measurements/trials_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /measurements/trials_per_subject_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer says N/A, two say Not stated in code; all agree the
+        code has no error and the paper gives +/- 1.08%.'
+    - path: /reliability/ceiling/number_of_splits
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: probable
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/mapping_method
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+    - path: /evaluation/mapping_and_comparison/comparison_metric
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /evaluation/data_splits/cross_validation
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Note: One answer wrote ''None''; same fact.'

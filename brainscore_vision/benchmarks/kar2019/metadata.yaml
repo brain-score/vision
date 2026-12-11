@@ -1,29 +1,388 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Kar2019-ost:
-        stimulus_set:
-            num_stimuli: null
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/kar2019
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: IT
-            hemisphere: null
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/kar2019
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: ost
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/ost
-            extra_notes: null
+  Kar2019-ost:
+    common:
+      dataset: Kar2019
+      benchmark_version: 2
+      date_added: 2019-07-12 (migrated 2024-01-04)
+      citation: Kar et al. 2019, Nat Neurosci
+      citation_description: Kar K, Kubilius J, Schmidt K, Issa EB, DiCarlo JJ (2019).
+        Evidence that recurrent circuits are critical to the ventral stream's execution
+        of core object recognition behavior. Nature Neuroscience 22(6):974-983.
+      doi: 10.1038/s41593-019-0392-5
+      benchmark_type: neural
+      benchmark_type_description: Neural (temporal; macaque IT object solution times)
+      data_public: 'no'
+      data_public_description: 'No (in Brain-Score: data_publicly_available: false;
+        tests require private_access). Paper stated images, behavior and OST data
+        would be released on GitHub (kohitij-kar/image_metrics)'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: private
+      data_normalized: 'no'
+      data_normalized_description: 'No for the target: per-image OSTs stored as raw
+        times (ms) with per-image I1 thresholds as d'' values. Model features are
+        z-scored (StandardScaler, zscore_feats=True) inside each per-time-bin classifier;
+        the final score is divided by the 0.79 ceiling'
+      metric_type: OST correlation, Spearman r
+      metric_reference: Kubilius et al. 2019; Kar et al. 2019
+      summary: IT arrays in two macaques give per-image object solution times; model
+        ranking correlated
+      summary_description: Two rhesus monkeys viewed 1,320 briefly flashed images
+        of ten object categories, rendered objects on cluttered backgrounds plus COCO
+        photographs, while chronically implanted arrays recorded multiunit activity
+        at hundreds of sites in inferior temporal (IT) cortex. For every image the
+        authors located the moment, in 10 ms steps, at which a linear readout of the
+        IT population first reached the monkeys' own accuracy on that image; this
+        is the image's object solution time. Brain-Score records a model's IT-like
+        layer in 10 ms bins, trains a linear classifier at each bin, and finds when
+        each image's model-based accuracy reaches the same target. The model is scored
+        by how well its ranking of image solution times matches the IT ranking.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Rhesus macaque (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 monkeys (M and N) for neural recordings and
+        the monkey I1 threshold; the paper also tested 88 human MTurk observers behaviorally
+        (not part of the Brain-Score target). Brain-Score metadata num_subjects is
+        null
+      sex: All male
+      age: Not stated (adult)
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake (head-fixed, behaving)
+      task_during_recording: Gaze match-to-sample
+      task_during_recording_brainscore: Not stated
+      task_during_recording_tags:
+      - match-to-sample
+      - passive-viewing
+    recording:
+      modality: 96-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      brain_region_description: 'IT cortex (posterior, central and anterior IT; arrays
+        inferior to STS and anterior to PMTS). V4 arrays were also implanted but not
+        used. Brain-Score region: IT'
+      hemisphere: both
+      hemisphere_description: 'Both, recorded sequentially (not simultaneously, ~6-8
+        months per hemisphere). Monkey M: 3 IT arrays right, 2 left (159 right + 32
+        left IT sites); monkey N: 3 IT arrays left, 2 right (139 right + 94 left IT
+        sites)'
+      number_of_neurons_or_sites: 424
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '424 valid IT multiunit sites from 960
+        implanted IT electrodes, pooled over 2 monkeys (M: 159 right + 32 left; N:
+        139 right + 94 left). Brain-Score assembly stores per-image OSTs derived from
+        these sites, not site responses'
+      number_of_neurons_or_sites_brainscore: OSTs only
+    response_processing:
+      time_window: 10 ms bins, 0–250 ms
+      time_window_brainscore: 70–250 ms
+      binning_sorting_normalization: 'No sorting: 3 SD MUA, 10 ms bins'
+      binning_sorting_normalization_description: 'No spike sorting: multiunit events
+        = falling-edge threshold crossings beyond 3 SD of raw voltage; band-pass 0.1
+        Hz-10 kHz, sampled at 20 kHz; spikes counted in non-overlapping 10 ms bins'
+    stimulus_presentation:
+      visual_degrees: 8
+      visual_degrees_description: 8 deg; Brain-Score VISUAL_DEGREES = 8
+      visual_degrees_brainscore: 8°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, followed by a 100 ms gray
+        blank (active task); passive viewing used sequences of 5-10 images, each 100
+        ms on / 100 ms off
+      repetitions_per_image: Not stated
+      repetitions_per_image_brainscore: '44'
+      fixation_requirement: true
+      fixation_requirement_description: Fixate 0.2 deg white circle for 300 ms to
+        start; gaze held within +/-2 deg of fixation until choice screen, else trial
+        aborted
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: Not stated
+        repetitions_per_stimulus_brainscore: 44 model trials
+        number_of_trials_total: Not stated
+        number_of_stimuli_with_repeats: 1,320 images
+        number_of_stimuli_with_repeats_brainscore: 1,318
+        number_of_trials_per_subject: Not stated
+      noise:
+        noise_ceiling_method: Not stated (OST bootstrap SE, half-sites)
+        noise_ceiling_method_description: No explicit noise ceiling for OSTs. OST
+          precision assessed by bootstrapping over trial repetitions (standard error)
+          and stability by re-estimating OSTs from random halves of sites (212 of
+          424) vs all sites (Spearman); site and I1 reliability by Spearman-Brown-corrected
+          split-half correlation
+        paper_reported_reliability: Half-site OST R = 0.77; I1 split-half 0.88
+        paper_reported_reliability_description: 'Half-site (n=212) vs all-site OSTs:
+          Spearman R = 0.77 (control) and 0.76 (challenge); OST standard error ~9
+          ms (bootstrap); behavioral I1 median split-half reliability 0.88 (monkeys),
+          0.84 (humans); active vs passive OSTs Spearman 0.76; site inclusion required
+          image rank-order reliability > 0.6'
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: 0.79
+        ceiling_value_description: 0.79 (hard-coded, 'computed offline by Kohitij
+          Kar'; also asserted in test)
+        ceiling_error: Not stated (no error attribute)
+        ceiling_method: Precomputed constant 0.79 (Kar)
+        ceiling_method_description: Precomputed offline by Kohitij Kar and hard-coded
+          as Score(.79); derivation not documented in code (original commit cites
+          a private conversation with Kar). Score = raw Spearman / 0.79
+        consistency_metric: 'Not stated (metric: Spearman of OSTs)'
+        correction: Not stated
+        number_of_splits: 'Not stated (score: 10 CV splits)'
+        number_of_splits_description: Not stated for the ceiling; the score itself
+          uses 10 cross-validation splits
+        aggregation: 'Not stated (score: mean of 10 splits)'
+        unit_of_reliability: Not stated (scores per image)
+        unit_of_reliability_description: Not stated for ceiling; scores are computed
+          over images (per-image OSTs)
+        reliability_threshold: N/A
+        temporal: false
+        temporal_description: 'No: the ceiling is a single scalar (0.79), not per
+          time bin. (The benchmark itself requires time-varying model IT responses
+          in 10 ms bins, 70-250 ms; static models score NaN.)'
+        ceiling_summary: Fixed 0.79 constant supplied by the dataset author; derivation
+          not recorded in code.
+        ceiling_summary_description: The ceiling is one fixed number, 0.79, supplied
+          by the dataset author and written directly into the code. It stands for
+          the best rank agreement one could expect given noise in the IT solution-time
+          estimates, and every raw model correlation is divided by it. How it was
+          derived is not recorded in the code.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No site filtering (paper: reliability > 0.6)'
+        unit_inclusion_criteria_description: 'Paper: IT sites with significant visual
+          drive (d''visual), image rank-order reliability > 0.6 and selectivity d''
+          > 1. Brain-Score: no site or model-unit filtering (target is the precomputed
+          SVM-decoder OST vector; all model IT units used); images whose model or
+          IT OST is NaN are dropped from the correlation'
+        units_before_after_filtering: 960 → 424 units; 1,320 → 1,318 images
+      session_structure:
+        session_structure: Chronic arrays, ~6–8 months/hemisphere
+        session_structure_description: Chronic arrays recorded ~6-8 months per hemisphere,
+          then explanted and the opposite hemisphere implanted. Behavioral sessions
+          with simultaneous recording, each starting with eye-tracker calibration;
+          image order randomized without replacement until the set was exhausted;
+          separate passive-viewing sessions (5-10 images per fixation trial)
+        drift_handling: Not stated (eye-tracker recalibrated)
+        subject_variability_handling: Sites pooled across monkeys, one OST/image
+      description:
+        what_limits_reliability: Finite repeats and sites put a few ms of error on
+          each solution time.
+        what_limits_reliability_description: Each image's solution time rests on a
+          finite number of trial repeats and a limited sample of sites, so its estimate
+          carries a few milliseconds of error, and it depends on how precisely the
+          decoding curve crosses the behavioral target. Images whose decoding never
+          reaches the target yield no time and drop out. On the model side, the 10
+          ms bin grid, classifier training and the 10 random image splits add variability.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: None (per-bin softmax decoder for OST)
+        mapping_hyperparameters: Softmax classifier, L2 0.463, 10 ms bins
+        comparison_metric: OST Spearman / 0.79 ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image
+        stratification: None
+        train_test_overlap: none
+        train_test_overlap_description: 'None within a split: train and test images
+          are disjoint (duplicates removed beforehand); test sets of different random
+          splits may overlap'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1038/s41593-019-0392-5
+        citation: Kar K, Kubilius J, Schmidt K, Issa EB, DiCarlo JJ (2019). Evidence
+          that recurrent circuits are critical to the ventral stream's execution of
+          core object recognition behavior. Nature Neuroscience 22(6):974-983.
+      dataset_documentation:
+        kind: other
+        citation: modality; code searched; Reporting Summary 'Replication'
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/kar2019
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/kar2019
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: ost, transformations, i1i2'
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/kar2019
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 46 High, 0 Medium, 11 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      - plugin_metadata
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /stimulus_presentation/repetitions_per_image
+      status: undocumented
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - metric_code
+      - repository_history
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_method
+      status: verified
+      sources:
+      - benchmark_code
+      - repository_history
+    - path: /reliability/ceiling/aggregation
+      status: undocumented
+      sources:
+      - benchmark_code
+      - metric_code
+      note: 'Note: One answer also describes score aggregation; all three agree ceiling
+        aggregation is not stated.'
+    - path: /reliability/ceiling/reliability_threshold
+      status: probable
+      sources:
+      - dataset_documentation
+      - benchmark_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+      note: "Dissent: Yes for the benchmark: model must give time-varying IT responses\
+        \ (10 ms bins, 70-250 ms); non-varying models score NaN. The ceiling is a\
+        \ single scalar | No (single scalar ceiling for the whole benchmark)\nDisagreement\
+        \ was: Two answers say No (single scalar ceiling); one says Yes, reading the\
+        \ field as whether the benchmark is temporal, while also noting the ceiling\
+        \ is a single scalar.\nReasons: Rechecked benchmark.py:35@b7676f6: the ceiling\
+        \ is one hard-coded Score(.79), not per time bin; this field asks about the\
+        \ ceiling, so my earlier reading (that the benchmark is temporal) was the\
+        \ wrong question.; benchmark.py:35@b7676f6 sets ceiling = Score(.79), one\
+        \ constant with no time_bin dimension; the field asks about the ceiling, and\
+        \ the benchmark's temporal recording (lines 30,59,67-71) belongs to the mapping/time-window\
+        \ fields.; benchmark.py:35@b7676f6 sets the ceiling as one constant Score(.79)\
+        \ with no time-bin dimension; the field is about the ceiling, and the benchmark\
+        \ being temporal \nCross-check note: Optionally note the benchmark itself\
+        \ scores time-binned responses (benchmark.py:30,67-71), but the ceiling is\
+        \ not temporal."
+    - path: /reliability/ceiling/ceiling_summary
+      status: verified
+      sources:
+      - benchmark_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+    - path: /reliability/session_structure/session_structure
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /reliability/session_structure/subject_variability_handling
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/description/what_limits_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - metric_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code

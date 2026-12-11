@@ -1,0 +1,753 @@
+schema_version: '2.0'
+domain: vision
+benchmarks:
+  Gifford2022.IT-ridge:
+    common:
+      dataset: Gifford2022 (THINGS-EEG2)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Gifford et al. 2022, NeuroImage
+      citation_description: Gifford AT, Dwivedi K, Roig G, Cichy RM (2022). A large
+        and rich EEG dataset for modeling human visual object recognition. NeuroImage
+        264:119754.
+      doi: 10.1016/j.neuroimage.2022.119754
+      benchmark_type: neural
+      benchmark_type_description: Neural (scalp EEG)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and preprocessed EEG and stimuli (plus features)
+        on OSF (doi:10.17605/OSF.IO/3JK45). Brain-Score neural assemblies on public
+        S3, but THINGS images must be obtained by the user, and benchmark tests are
+        marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: Brain-Score z-scores each subject''s data
+        per channel and time point across all stimuli and trials, separately for train
+        and test splits; authors'' preprocessing applied multivariate noise normalization
+        per session'
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Scalp EEG of ten adults viewing THINGS photos; ridge prediction per
+        electrode and 10 ms bin.
+      summary_description: Ten adults watched rapid streams of object photos from
+        the THINGS database while scalp EEG was recorded. Each person saw 16,540 training
+        images 4 times and 200 test images 80 times. Brain-Score uses 17 occipital
+        and parietal electrodes and treats each electrode at each 10 ms step from
+        0 to 600 ms as a separate target. It fits a ridge regression from a model's
+        features to these targets on the training images for each person, and scores
+        how well predictions for the test images correlate with the EEG, relative
+        to the data's own repeatability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 10
+      sex: 2 male, 8 female
+      age: Mean 28.5 years (SD 4)
+      awake_or_anesthetized: awake
+      task_during_recording: Target detection keypress after RSVP
+      task_during_recording_tags:
+      - oddball-detection
+      - button-press
+    recording:
+      modality: 64-channel scalp EEG
+      field_strength: N/A (EEG)
+      field_strength_description: N/A (EEG, not MRI)
+      tr: N/A (EEG)
+      tr_description: N/A (EEG, not fMRI)
+      brain_region: it
+      brain_region_description: 'Paper: 17 occipital and parietal scalp channels (O1,
+        Oz, O2, PO7, PO3, POz, PO4, PO8, P7, P5, P3, P1, Pz, P2, P4, P6, P8); Brain-Score
+        labels the region ''IT'' (only because it supports V1/V2/V4/IT) and records
+        the model''s IT layer'
+      brain_region_brainscore: IT
+      hemisphere: both
+      hemisphere_description: Both hemispheres (left, midline and right posterior
+        scalp channels)
+      number_of_neurons_or_sites: 170
+      number_of_neurons_or_sites_unit: channels
+      number_of_neurons_or_sites_description: 17 channels x 10 subjects = 170 channels;
+        Brain-Score flattens 60 time bins into neuroids = 10,200 neuroids (1,020 per
+        subject)
+      number_of_neurons_or_sites_brainscore: 10,200 neuroids
+    response_processing:
+      time_window: −200 to 800 ms epoch
+      time_window_brainscore: 0–600 ms, 10 ms bins
+      binning_sorting_normalization: N/A (EEG); 10 ms bins, MVNN (BS adds z-scoring)
+      binning_sorting_normalization_description: N/A spike sorting (EEG). Epoched,
+        baseline-corrected (pre-stimulus mean per trial and channel), downsampled
+        to 100 Hz (10 ms bins), MVNN per session; Brain-Score adds per-subject z-scoring
+        and treats each 10 ms bin as a separate target
+    stimulus_presentation:
+      visual_degrees: 7
+      visual_degrees_description: 7 deg (500x500 px images); Brain-Score uses 7
+      visual_degrees_brainscore: 7°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, 200 ms SOA; RSVP sequences
+        of 20 images framed by 750 ms blanks
+      repetitions_per_image: 4 train, 80 test
+      fixation_requirement: true
+      fixation_requirement_description: Instructed to fixate a central bull's-eye
+        target throughout; no eye tracking or enforcement reported
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 80 test, 4 train
+        number_of_trials_total: 821,600 (82,160 per subject)
+        number_of_stimuli_with_repeats: 16,740 images, ×4 or ×80
+        number_of_trials_per_subject: 82,160
+      noise:
+        noise_ceiling_method: Split-half repeats, 100 iterations
+        noise_ceiling_method_description: Split 80 test repeats into two 40-repeat
+          halves; correlate one half's average with the other (lower bound) or with
+          all-80 average (upper bound); 100 random iterations
+        paper_reported_reliability: Not stated (gray band, Figs. 4–5)
+        paper_reported_reliability_description: 'Not stated numerically: noise ceiling
+          lower/upper bounds shown only as a gray band over time (Figs. 4-5; Supplementary
+          Figs. 21-22). Encoding models stay below the lower bound; gap smallest in
+          the first 100 ms and largest at 200-220 ms; model correlations peak at 110
+          ms (r about 0.66-0.67)'
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median neuroid
+        ceiling_method_description: 'internal_consistency on the unaveraged test assembly
+          (200 images x 80 reps; 170 channels x 60 bins = 10,200 channel-time neuroids):
+          10 random 40/40 repetition splits, halves averaged, Pearson r per neuroid
+          across images, Spearman-Brown corrected; per-subject ceiling = mean over
+          splits of median over that subject''s neuroids'
+        consistency_metric: Pearson r per neuroid, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of repetitions, train_size
+          0.5, random_state=1)
+        aggregation: Neuroid median, split mean, subject mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per channel x 10 ms time bin
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No temporal ceiling metric; time bins are flattened
+          into separate neuroids, each with its own split-half ceiling, then aggregated
+          by median
+        ceiling_summary: Per electrode-time split-half of 80 repeats; median per person,
+          averaged over ten people.
+        ceiling_summary_description: For each electrode at each 10 ms time point,
+          the 80 test repeats are split into two halves ten times; the half-averages
+          are correlated across the 200 test images and corrected for the halving.
+          The median over these electrode-time targets gives each person's ceiling.
+          A model's squared correlation is divided by that person's ceiling and the
+          results are averaged over the ten people.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No filtering (paper: 17 of 64 channels)'
+        unit_inclusion_criteria_description: Authors' 17 occipital/parietal channels
+          of 64 (17 x 10 subjects = 170 neuroids); Brain-Score keeps all of them,
+          all 10 subjects, and time bins starting 0-590 ms; no reliability filter
+        units_before_after_filtering: 640 → 170 channels
+        units_before_after_filtering_brainscore: no drop
+      session_structure:
+        session_structure: 4 sessions × 19 runs
+        session_structure_description: 4 sessions per participant, each 19 runs of
+          about 5 min (4 test runs with all 200 test images, then 15 training runs
+          with half of the training images per session); 5 min resting state at start
+          and end
+        drift_handling: Per-session MVNN
+        drift_handling_brainscore: subject z-score
+        subject_variability_handling: Per-subject mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Weak single-trial EEG signal, four training repeats,
+          overlapping responses at 200 ms.
+        what_limits_reliability_description: Scalp EEG mixes signals from many brain
+          sources and carries little signal per trial, so individual electrode-time
+          measurements are noisy. Training images were repeated only four times, and
+          the fast 200 ms presentation rate lets responses to neighbouring images
+          overlap.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α, per subject
+        mapping_hyperparameters: Fixed α=1 (REDUCED_ALPHA_LIST ignored)
+        comparison_metric: Median neuroid Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 16,540/200 split'
+        split_unit: Image + concept, 16,540 train/200 test
+        stratification: 'None (paper: category-balanced concepts)'
+        train_test_overlap: none
+        train_test_overlap_description: 'None: no shared images or concepts between
+          train and test'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuroimage.2022.119754
+        citation: Gifford AT, Dwivedi K, Roig G, Cichy RM (2022). A large and rich
+          EEG dataset for modeling human visual object recognition. NeuroImage 264:119754.
+      dataset_documentation:
+        kind: other
+        citation: -; test.py files list only model scores
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/gifford2022
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/gifford2022
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/gifford2022
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add;
+        compatible.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 52 High, 1 Medium, 4 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/hemisphere
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Dissent: Bilateral (left, midline and right scalp channels) | N/A (scalp
+        EEG, bilateral and midline channels)
+
+        Disagreement was: Two answers give a value (Both/Bilateral); the third gives
+        N/A (scalp EEG), though it also notes bilateral and midline channels.
+
+        Reasons: Gifford et al. 2022 Sec. 2.4 p.3 lists the 17 kept channels as O1,
+        Oz, O2, PO7, PO3, POz, PO4, PO8, P7, P5, P3, P1, Pz, P2, P4, P6, P8, which
+        cover left, midline and right sites, so a value can be given rather than N/A.;
+        Gifford et al. 2022 Sec. 2.4 p.3 lists O1/PO7/PO3/P7/P5/P3/P1 (left), Oz/POz/Pz
+        (midline) and O2/PO4/PO8/P2/P4/P6/P8 (right); scalp coverage is a recordable
+        fact, so Bilateral rather than N/A.; Gifford et al. 2022 Sec. 2.4 p.3 lists
+        the 17 channels (O1, Oz, O2, PO7, PO3, POz, PO4, PO8, P7, P5, P3, P1, Pz,
+        P2, P4, P6, P8), which cover left, midline and right sites, so a value c'
+    - path: /response_processing/time_window
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - dataset_paper
+      - data_packaging
+      - brainscore_code
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Note: Answers add different compatible details (peak r, gap timing);
+        all verified in the paper.'
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+      note: 'Dissent: Partly: each time bin is a separate neuroid in one pooled median;
+        no per-time ceiling or temporal model readout | No (single static time bin
+        presented to the model)
+
+        Disagreement was: Two answers say No; one says Partly. All three describe
+        the same mechanism (time bins flattened into neuroids, single bin to the model).
+
+        Reasons: benchmark.py:41 uses plain internal_consistency, not internal_consistency_temporal
+        or TemporalCeiling, and lines 69-76 flatten the 60 time bins into neuroids
+        and drop the time dimension, so the ceiling is not temporal; each channel-time
+        neuroid simply gets its own split-half value before the median.; gifford2022/benchmark.py:69-76
+        selects 60 bins (0-600 ms), flattens them into neuroids and drops the time
+        dimension, so each channel x bin gets its own split-half ceiling pooled by
+        median with no per-time ceiling; option 1 states this mechanism most precisely.;
+        In benchmark.py:73-76 the 60 time bi
+
+        Cross-check note: Window is 0-600 ms (60 x 10 ms bins).'
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: ''170 channels'' in one answer is 17 channels x 10 subjects; consistent.'
+    - path: /reliability/description/what_limits_reliability
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Note: One answer omits the authors'' category-proportion constraint;
+        omission only.'
+  Gifford2022.IT-ridgecv:
+    common:
+      dataset: Gifford2022 (THINGS-EEG2)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Gifford et al. 2022, NeuroImage
+      citation_description: Gifford AT, Dwivedi K, Roig G, Cichy RM (2022). A large
+        and rich EEG dataset for modeling human visual object recognition. NeuroImage
+        264:119754.
+      doi: 10.1016/j.neuroimage.2022.119754
+      benchmark_type: neural
+      benchmark_type_description: Neural (scalp EEG)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and preprocessed EEG and stimuli (plus features)
+        on OSF (doi:10.17605/OSF.IO/3JK45). Brain-Score neural assemblies on public
+        S3, but THINGS images must be obtained by the user, and benchmark tests are
+        marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: Brain-Score z-scores each subject''s data
+        per channel and time point across all stimuli and trials, separately for train
+        and test splits; authors'' preprocessing applied multivariate noise normalization
+        per session'
+      metric_type: RidgeCV (reduced alphas), Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Scalp EEG of ten adults viewing THINGS photos; ridge prediction per
+        electrode and 10 ms bin.
+      summary_description: Ten adults watched rapid streams of object photos from
+        the THINGS database while scalp EEG was recorded. Each person saw 16,540 training
+        images 4 times and 200 test images 80 times. Brain-Score uses 17 occipital
+        and parietal electrodes and treats each electrode at each 10 ms step from
+        0 to 600 ms as a separate target. It fits a ridge regression from a model's
+        features to these targets on the training images for each person, and scores
+        how well predictions for the test images correlate with the EEG, relative
+        to the data's own repeatability.
+      overall_confidence: high
+    subjects:
+      species: human
+      number_of_subjects: 10
+      sex: 2 male, 8 female
+      age: Mean 28.5 years (SD 4)
+      awake_or_anesthetized: awake
+      task_during_recording: Target detection keypress after RSVP
+      task_during_recording_tags:
+      - oddball-detection
+      - button-press
+    recording:
+      modality: 64-channel scalp EEG
+      field_strength: N/A (EEG)
+      field_strength_description: N/A (EEG, not MRI)
+      tr: N/A (EEG)
+      tr_description: N/A (EEG, not fMRI)
+      brain_region: it
+      brain_region_description: 'Paper: 17 occipital and parietal scalp channels (O1,
+        Oz, O2, PO7, PO3, POz, PO4, PO8, P7, P5, P3, P1, Pz, P2, P4, P6, P8); Brain-Score
+        labels the region ''IT'' (only because it supports V1/V2/V4/IT) and records
+        the model''s IT layer'
+      brain_region_brainscore: IT
+      hemisphere: both
+      hemisphere_description: Both hemispheres (left, midline and right posterior
+        scalp channels)
+      number_of_neurons_or_sites: 170
+      number_of_neurons_or_sites_unit: channels
+      number_of_neurons_or_sites_description: 17 channels x 10 subjects = 170 channels;
+        Brain-Score flattens 60 time bins into neuroids = 10,200 neuroids (1,020 per
+        subject)
+      number_of_neurons_or_sites_brainscore: 10,200 neuroids
+    response_processing:
+      time_window: −200 to 800 ms epoch
+      time_window_brainscore: 0–600 ms, 10 ms bins
+      binning_sorting_normalization: N/A (EEG); 10 ms bins, MVNN (BS adds z-scoring)
+      binning_sorting_normalization_description: N/A spike sorting (EEG). Epoched,
+        baseline-corrected (pre-stimulus mean per trial and channel), downsampled
+        to 100 Hz (10 ms bins), MVNN per session; Brain-Score adds per-subject z-scoring
+        and treats each 10 ms bin as a separate target
+    stimulus_presentation:
+      visual_degrees: 7
+      visual_degrees_description: 7 deg (500x500 px images); Brain-Score uses 7
+      visual_degrees_brainscore: 7°
+      presentation_duration: 100
+      presentation_duration_description: 100 ms per image, 200 ms SOA; RSVP sequences
+        of 20 images framed by 750 ms blanks
+      repetitions_per_image: 4 train, 80 test
+      fixation_requirement: true
+      fixation_requirement_description: Instructed to fixate a central bull's-eye
+        target throughout; no eye tracking or enforcement reported
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 80 test, 4 train
+        number_of_trials_total: 821,600 (82,160 per subject)
+        number_of_stimuli_with_repeats: 16,740 images, ×4 or ×80
+        number_of_trials_per_subject: 82,160
+      noise:
+        noise_ceiling_method: Split-half repeats, 100 iterations
+        noise_ceiling_method_description: Split 80 test repeats into two 40-repeat
+          halves; correlate one half's average with the other (lower bound) or with
+          all-80 average (upper bound); 100 random iterations
+        paper_reported_reliability: Not stated (gray band, Figs. 4–5)
+        paper_reported_reliability_description: 'Not stated numerically: noise ceiling
+          lower/upper bounds shown only as a gray band over time (Figs. 4-5; Supplementary
+          Figs. 21-22). Encoding models stay below the lower bound; gap smallest in
+          the first 100 ms and largest at 200-220 ms; model correlations peak at 110
+          ms (r about 0.66-0.67)'
+        signal_to_noise_ratio: Not stated
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median neuroid
+        ceiling_method_description: 'internal_consistency on the unaveraged test assembly
+          (200 images x 80 reps; 170 channels x 60 bins = 10,200 channel-time neuroids):
+          10 random 40/40 repetition splits, halves averaged, Pearson r per neuroid
+          across images, Spearman-Brown corrected; per-subject ceiling = mean over
+          splits of median over that subject''s neuroids'
+        consistency_metric: Pearson r per neuroid, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of repetitions, train_size
+          0.5, random_state=1)
+        aggregation: Neuroid median, split mean, subject mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per channel x 10 ms time bin
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No temporal ceiling metric; time bins are flattened
+          into separate neuroids, each with its own split-half ceiling, then aggregated
+          by median
+        ceiling_summary: Per electrode-time split-half of 80 repeats; median per person,
+          averaged over ten people.
+        ceiling_summary_description: For each electrode at each 10 ms time point,
+          the 80 test repeats are split into two halves ten times; the half-averages
+          are correlated across the 200 test images and corrected for the halving.
+          The median over these electrode-time targets gives each person's ceiling.
+          A model's squared correlation is divided by that person's ceiling and the
+          results are averaged over the ten people.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 'No filtering (paper: 17 of 64 channels)'
+        unit_inclusion_criteria_description: Authors' 17 occipital/parietal channels
+          of 64 (17 x 10 subjects = 170 neuroids); Brain-Score keeps all of them,
+          all 10 subjects, and time bins starting 0-590 ms; no reliability filter
+        units_before_after_filtering: 640 → 170 channels
+        units_before_after_filtering_brainscore: no drop
+      session_structure:
+        session_structure: 4 sessions × 19 runs
+        session_structure_description: 4 sessions per participant, each 19 runs of
+          about 5 min (4 test runs with all 200 test images, then 15 training runs
+          with half of the training images per session); 5 min resting state at start
+          and end
+        drift_handling: Per-session MVNN
+        drift_handling_brainscore: subject z-score
+        subject_variability_handling: Per-subject mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Weak single-trial EEG signal, four training repeats,
+          overlapping responses at 200 ms.
+        what_limits_reliability_description: Scalp EEG mixes signals from many brain
+          sources and carries little signal per trial, so individual electrode-time
+          measurements are noisy. Training images were repeated only four times, and
+          the fast 200 ms presentation rate lets responses to neighbouring images
+          overlap.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per subject
+        mapping_hyperparameters: RidgeCV, 23 alphas 0.01–1e7, GCV
+        comparison_metric: Median neuroid Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 16,540/200 split'
+        split_unit: Image + concept, 16,540 train/200 test
+        stratification: 'None (paper: category-balanced concepts)'
+        train_test_overlap: none
+        train_test_overlap_description: 'None: no shared images or concepts between
+          train and test'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuroimage.2022.119754
+        citation: Gifford AT, Dwivedi K, Roig G, Cichy RM (2022). A large and rich
+          EEG dataset for modeling human visual object recognition. NeuroImage 264:119754.
+      dataset_documentation:
+        kind: other
+        citation: -; test.py files list only model scores
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/gifford2022
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/gifford2022
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/gifford2022
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add;
+        compatible.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 52 High, 1 Medium, 4 Low of 57 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/hemisphere
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Dissent: Bilateral (left, midline and right scalp channels) | N/A (scalp
+        EEG, bilateral and midline channels)
+
+        Disagreement was: Two answers give a value (Both/Bilateral); the third gives
+        N/A (scalp EEG), though it also notes bilateral and midline channels.
+
+        Reasons: Gifford et al. 2022 Sec. 2.4 p.3 lists the 17 kept channels as O1,
+        Oz, O2, PO7, PO3, POz, PO4, PO8, P7, P5, P3, P1, Pz, P2, P4, P6, P8, which
+        cover left, midline and right sites, so a value can be given rather than N/A.;
+        Gifford et al. 2022 Sec. 2.4 p.3 lists O1/PO7/PO3/P7/P5/P3/P1 (left), Oz/POz/Pz
+        (midline) and O2/PO4/PO8/P2/P4/P6/P8 (right); scalp coverage is a recordable
+        fact, so Bilateral rather than N/A.; Gifford et al. 2022 Sec. 2.4 p.3 lists
+        the 17 channels (O1, Oz, O2, PO7, PO3, POz, PO4, PO8, P7, P5, P3, P1, Pz,
+        P2, P4, P6, P8), which cover left, midline and right sites, so a value c'
+    - path: /response_processing/time_window
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /response_processing/binning_sorting_normalization
+      status: probable
+      sources:
+      - dataset_paper
+      - data_packaging
+      - brainscore_code
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Note: Answers add different compatible details (peak r, gap timing);
+        all verified in the paper.'
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/ceiling/temporal
+      status: verified
+      sources:
+      - benchmark_code
+      - brainscore_code
+      note: 'Dissent: Partly: each time bin is a separate neuroid in one pooled median;
+        no per-time ceiling or temporal model readout | No (single static time bin
+        presented to the model)
+
+        Disagreement was: Two answers say No; one says Partly. All three describe
+        the same mechanism (time bins flattened into neuroids, single bin to the model).
+
+        Reasons: benchmark.py:41 uses plain internal_consistency, not internal_consistency_temporal
+        or TemporalCeiling, and lines 69-76 flatten the 60 time bins into neuroids
+        and drop the time dimension, so the ceiling is not temporal; each channel-time
+        neuroid simply gets its own split-half value before the median.; gifford2022/benchmark.py:69-76
+        selects 60 bins (0-600 ms), flattens them into neuroids and drops the time
+        dimension, so each channel x bin gets its own split-half ceiling pooled by
+        median with no per-time ceiling; option 1 states this mechanism most precisely.;
+        In benchmark.py:73-76 the 60 time bi
+
+        Cross-check note: Window is 0-600 ms (60 x 10 ms bins).'
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: ''170 channels'' in one answer is 17 channels x 10 subjects; consistent.'
+    - path: /reliability/description/what_limits_reliability
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/stratification
+      status: verified
+      sources:
+      - dataset_paper
+      - metric_code
+      note: 'Note: One answer omits the authors'' category-proportion constraint;
+        omission only.'

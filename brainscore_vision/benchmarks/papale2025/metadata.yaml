@@ -1,0 +1,2117 @@
+schema_version: '2.0'
+domain: vision
+benchmarks:
+  Papale2025.V1-ridge:
+    common:
+      dataset: Papale2025 (TVSD)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Papale et al. 2025, Neuron
+      citation_description: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive
+        dataset of spiking activity to reveal the syntax of the ventral stream. Neuron
+        113:539-553.
+      doi: 10.1016/j.neuron.2024.12.003
+      benchmark_type: neural
+      benchmark_type_description: Neural (electrophysiology, multi-unit activity)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and MUA data public on G-Node GIN (doi:10.12751/g-node.hc7zlv).
+        Brain-Score neural assemblies are on public S3, but THINGS stimuli must be
+        fetched by the user (licence), and benchmark tests are marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: uses authors'' normalized MUA (per recording
+        day, z-scored with mean/SD of test-image trials); Brain-Score adds no further
+        normalization'
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Utah-array V1/V4/IT spiking in two macaques viewing THINGS; ridge prediction
+        of 100 test images.
+      summary_description: Two macaque monkeys with chronically implanted Utah electrode
+        arrays in V1, V4 and IT held their gaze on a dot while natural object photos
+        from the THINGS database were shown, and multi-unit spiking was recorded at
+        each electrode. About 22,000 training images were each shown once and 100
+        test images were each shown 30 times. Brain-Score fits a ridge regression
+        from a model's features to each monkey's electrode responses on the training
+        images, then predicts the held-out test images. The score is how well predictions
+        correlate with the recorded responses, judged relative to how repeatable the
+        electrodes are across test repeats.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Macaque monkey (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 (monkey N, monkey F)
+      sex: All male (both)
+      age: 7, 6 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 64-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v1
+      hemisphere: left
+      number_of_neurons_or_sites: 742
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '742 reliable electrodes (monkey F 332,
+        monkey N 410) of 1,024 V1 channels (512 per monkey, channels 0-511). Paper:
+        960 V1 electrodes in 15 arrays (7 in N, 8 in F), so the code''s 512 V1 channels
+        for N exceed N''s 448 paper electrodes'
+    response_processing:
+      time_window: Region-specific, 25–175 ms
+      time_window_brainscore: 70–170 ms label
+      binning_sorting_normalization: Window-mean MUA, z-scored per day
+      binning_sorting_normalization_description: 'No spike sorting (MUA): 0.5-5 kHz
+        bandpass, full-wave rectification, 200 Hz low-pass, 50/60 Hz band-stop (Butterworth
+        order 2), downsampled to 1 kHz; averaged in the regional window and z-scored
+        per day using test-pool mean/SD. Brain-Score uses these normalized values
+        as one time bin'
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: '500x500 px images: about 17.3 deg (monkey N, 28.9
+        px/deg, 47 cm) and 18.6 deg (monkey F, 26.9 px/deg, 58 cm), shown 100 px down
+        and right of gaze; Brain-Score uses 18 deg as a compromise'
+      visual_degrees_brainscore: 18°
+      presentation_duration: 200
+      presentation_duration_description: 200 ms on, 200 ms gray screen off; 4 images
+        per trial after 300 ms fixation
+      repetitions_per_image: 1 train, 30 test
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a 0.3 deg red dot for 300 ms
+        before the sequence and keep gaze within a 1 deg diameter window through each
+        image and the following 200 ms; only completed images kept'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 30 test, 1 train
+        number_of_trials_total: 50,496 presentations (13,723 trials)
+        number_of_stimuli_with_repeats: 100 test images ×30
+        number_of_trials_per_subject: 25,248 per monkey
+      noise:
+        noise_ceiling_method: Leave-one-repeat-out oracle correlation
+        noise_ceiling_method_description: 'Oracle correlation: each single test repetition
+          correlated with the mean of the other 29, averaged over 30 leave-one-out
+          folds; also mean reliability (mean pairwise correlation between repetitions)
+          over the 100 test images'
+        paper_reported_reliability: Oracle sig. in 87.3% (N), 75.0% (F)
+        paper_reported_reliability_description: Significant oracle correlation (p<0.05,
+          Bonferroni) in 87.3% of channels (monkey N) and 75.0% (monkey F); median
+          oracle per area shown in Fig. 5A (not numeric); 759 (N) and 606 (F) sites
+          had mean reliability > 0.3
+        signal_to_noise_ratio: 'SNR > 2: 74.3% (N), 54.0% (F) sites'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median electrode
+        ceiling_method_description: 'internal_consistency on the unaveraged, reliability-filtered
+          test assembly (100 images x 30 reps): 10 random 15/15 repetition splits,
+          each half averaged, Pearson r per electrode across images, Spearman-Brown
+          corrected; per-monkey ceiling = mean over splits of median over that monkey''s
+          electrodes'
+        consistency_metric: Pearson r per electrode, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of the 30 repetitions,
+          train_size 0.5, random_state=1)
+        aggregation: Electrode median, split mean, monkey mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per electrode (MUA recording site, neuroid)
+        reliability_threshold: '> 0.3 electrode reliability'
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-electrode split-half of 30 test repeats, corrected up;
+          median electrode, per monkey.
+        ceiling_summary_description: For each reliable electrode, the 30 test repeats
+          are split into two halves ten times; the half-averages are correlated across
+          the 100 test images, corrected up to full-data length, and the median electrode
+          is taken. A model's squared correlation is divided by this value separately
+          for each monkey.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Mean reliability > 0.3 + channel range
+        unit_inclusion_criteria_description: Electrodes with the authors' mean reliability
+          (averaged across stored reliab columns) > 0.3; all electrodes packaged unfiltered
+          and filtered at load time; assigned to V1/V4/IT by fixed channel ranges
+          per monkey
+        units_before_after_filtering: 1,024 → 742 units
+      session_structure:
+        session_structure: 4 sessions per monkey
+        session_structure_description: 'Four sessions per monkey: over 7 days (F,
+          6,952 trials) and 4 consecutive days (N, 6,771 trials); train and test images
+          randomly interleaved'
+        drift_handling: Per-day z-score
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-monkey mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Training images seen once; many V4 and IT sites fail
+          the reliability cut.
+        what_limits_reliability_description: Training images are seen only once, so
+          the targets used to fit the mapping are single noisy trials. Electrode quality
+          varies and many sites, particularly in V4 and IT, fall below the reliability
+          cut and are excluded. The two monkeys also viewed images on different screen
+          setups.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α, per monkey
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median electrode Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 22,248/100 split'
+        split_unit: Image, 22,248 train/100 test
+        stratification: 'None (paper: 12 images per concept)'
+        train_test_overlap: partial
+        train_test_overlap_description: No shared images (0 of 100 test paths in the
+          22,248 training paths); all 100 test concepts also appear among the 1,854
+          training concepts
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuron.2024.12.003
+        citation: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive dataset
+          of spiking activity to reveal the syntax of the ventral stream. Neuron 113:539-553.
+      dataset_documentation:
+        kind: other
+        citation: Surgeries; -; Stimulus presentation; Signal-to-noise ratio; test.py
+          files list only model scores; Checked things_imgs.mat in data/papale2025/data_packaging
+          (train 1,854 classes, test 100 classes, 100 overlap, 0 shared paths)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/papale2025
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/papale2025
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/papale2025
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add
+        (stimuli licence note vs private_access test marker); both verified in code.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer adds the OSF preprint link from the explained_variance
+        comment; verified, compatible.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 55 High, 1 Medium, 2 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer omits the per-monkey trial counts; compatible.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer omits the 759/606 reliable-site counts (verified in
+        paper p.543); omission only.'
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers give whole-dataset totals (2,048 -> 1,355), one gives
+        region-specific counts; these are different scopes, not contradictory (region
+        counts sum to the totals per test.py and the channel map). Final value gives
+        both.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/train_test_overlap
+      status: probable
+      sources:
+      - dataset_documentation
+      note: 'Dissent: No image overlap (distinct test images); test images'' concepts
+        come from THINGS, whose 1,854 concepts all appear in training, so concept
+        overlap is likely but n
+
+        Disagreement was: Two answers state, from things_imgs.mat, that all 100 test
+        concepts also occur in training; the third says concept overlap is likely
+        but not stated.
+
+        Reasons: Re-loaded data/papale2025/data_packaging/things_imgs.mat: 22,248
+        train images over 1,854 classes and 100 test images over 100 classes, with
+        all 100 test classes in train and 0 shared image paths, so concept overlap
+        is established, not just likely.; Re-inspected brainscore_vision/data/papale2025/data_packaging/things_imgs.mat
+        (HDF5): train has 1,854 classes, test 100 classes, all 100 in train, 0 shared
+        things_path entries, so overlap is established from the packaged metadata,
+        not just likely.; I read brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3
+        with h5py: the trainin
+
+        Cross-check note: Source: brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3'
+  Papale2025.V4-ridge:
+    common:
+      dataset: Papale2025 (TVSD)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Papale et al. 2025, Neuron
+      citation_description: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive
+        dataset of spiking activity to reveal the syntax of the ventral stream. Neuron
+        113:539-553.
+      doi: 10.1016/j.neuron.2024.12.003
+      benchmark_type: neural
+      benchmark_type_description: Neural (electrophysiology, multi-unit activity)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and MUA data public on G-Node GIN (doi:10.12751/g-node.hc7zlv).
+        Brain-Score neural assemblies are on public S3, but THINGS stimuli must be
+        fetched by the user (licence), and benchmark tests are marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: uses authors'' normalized MUA (per recording
+        day, z-scored with mean/SD of test-image trials); Brain-Score adds no further
+        normalization'
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Utah-array V1/V4/IT spiking in two macaques viewing THINGS; ridge prediction
+        of 100 test images.
+      summary_description: Two macaque monkeys with chronically implanted Utah electrode
+        arrays in V1, V4 and IT held their gaze on a dot while natural object photos
+        from the THINGS database were shown, and multi-unit spiking was recorded at
+        each electrode. About 22,000 training images were each shown once and 100
+        test images were each shown 30 times. Brain-Score fits a ridge regression
+        from a model's features to each monkey's electrode responses on the training
+        images, then predicts the held-out test images. The score is how well predictions
+        correlate with the recorded responses, judged relative to how repeatable the
+        electrodes are across test repeats.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Macaque monkey (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 (monkey N, monkey F)
+      sex: All male (both)
+      age: 7, 6 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 64-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      hemisphere: left
+      number_of_neurons_or_sites: 315
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '315 reliable electrodes (monkey F 117,
+        monkey N 198) of 448 V4 channels (N 256 = channels 512-767, F 192 = channels
+        832-1023); paper: 448 V4 electrodes in 7 arrays'
+    response_processing:
+      time_window: Region-specific, 25–175 ms
+      time_window_brainscore: 70–170 ms label
+      binning_sorting_normalization: Window-mean MUA, z-scored per day
+      binning_sorting_normalization_description: 'No spike sorting (MUA): 0.5-5 kHz
+        bandpass, full-wave rectification, 200 Hz low-pass, 50/60 Hz band-stop (Butterworth
+        order 2), downsampled to 1 kHz; averaged in the regional window and z-scored
+        per day using test-pool mean/SD. Brain-Score uses these normalized values
+        as one time bin'
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: '500x500 px images: about 17.3 deg (monkey N, 28.9
+        px/deg, 47 cm) and 18.6 deg (monkey F, 26.9 px/deg, 58 cm), shown 100 px down
+        and right of gaze; Brain-Score uses 18 deg as a compromise'
+      visual_degrees_brainscore: 18°
+      presentation_duration: 200
+      presentation_duration_description: 200 ms on, 200 ms gray screen off; 4 images
+        per trial after 300 ms fixation
+      repetitions_per_image: 1 train, 30 test
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a 0.3 deg red dot for 300 ms
+        before the sequence and keep gaze within a 1 deg diameter window through each
+        image and the following 200 ms; only completed images kept'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 30 test, 1 train
+        number_of_trials_total: 50,496 presentations (13,723 trials)
+        number_of_stimuli_with_repeats: 100 test images ×30
+        number_of_trials_per_subject: 25,248 per monkey
+      noise:
+        noise_ceiling_method: Leave-one-repeat-out oracle correlation
+        noise_ceiling_method_description: 'Oracle correlation: each single test repetition
+          correlated with the mean of the other 29, averaged over 30 leave-one-out
+          folds; also mean reliability (mean pairwise correlation between repetitions)
+          over the 100 test images'
+        paper_reported_reliability: Oracle sig. in 87.3% (N), 75.0% (F)
+        paper_reported_reliability_description: Significant oracle correlation (p<0.05,
+          Bonferroni) in 87.3% of channels (monkey N) and 75.0% (monkey F); median
+          oracle per area shown in Fig. 5A (not numeric); 759 (N) and 606 (F) sites
+          had mean reliability > 0.3
+        signal_to_noise_ratio: 'SNR > 2: 74.3% (N), 54.0% (F) sites'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median electrode
+        ceiling_method_description: 'internal_consistency on the unaveraged, reliability-filtered
+          test assembly (100 images x 30 reps): 10 random 15/15 repetition splits,
+          each half averaged, Pearson r per electrode across images, Spearman-Brown
+          corrected; per-monkey ceiling = mean over splits of median over that monkey''s
+          electrodes'
+        consistency_metric: Pearson r per electrode, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of the 30 repetitions,
+          train_size 0.5, random_state=1)
+        aggregation: Electrode median, split mean, monkey mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per electrode (MUA recording site, neuroid)
+        reliability_threshold: '> 0.3 electrode reliability'
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-electrode split-half of 30 test repeats, corrected up;
+          median electrode, per monkey.
+        ceiling_summary_description: For each reliable electrode, the 30 test repeats
+          are split into two halves ten times; the half-averages are correlated across
+          the 100 test images, corrected up to full-data length, and the median electrode
+          is taken. A model's squared correlation is divided by this value separately
+          for each monkey.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Mean reliability > 0.3 + channel range
+        unit_inclusion_criteria_description: Electrodes with the authors' mean reliability
+          (averaged across stored reliab columns) > 0.3; all electrodes packaged unfiltered
+          and filtered at load time; assigned to V1/V4/IT by fixed channel ranges
+          per monkey
+        units_before_after_filtering: 448 → 315 units
+      session_structure:
+        session_structure: 4 sessions per monkey
+        session_structure_description: 'Four sessions per monkey: over 7 days (F,
+          6,952 trials) and 4 consecutive days (N, 6,771 trials); train and test images
+          randomly interleaved'
+        drift_handling: Per-day z-score
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-monkey mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Training images seen once; many V4 and IT sites fail
+          the reliability cut.
+        what_limits_reliability_description: Training images are seen only once, so
+          the targets used to fit the mapping are single noisy trials. Electrode quality
+          varies and many sites, particularly in V4 and IT, fall below the reliability
+          cut and are excluded. The two monkeys also viewed images on different screen
+          setups.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α, per monkey
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median electrode Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 22,248/100 split'
+        split_unit: Image, 22,248 train/100 test
+        stratification: 'None (paper: 12 images per concept)'
+        train_test_overlap: partial
+        train_test_overlap_description: No shared images (0 of 100 test paths in the
+          22,248 training paths); all 100 test concepts also appear among the 1,854
+          training concepts
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuron.2024.12.003
+        citation: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive dataset
+          of spiking activity to reveal the syntax of the ventral stream. Neuron 113:539-553.
+      dataset_documentation:
+        kind: other
+        citation: Surgeries; -; Stimulus presentation; Signal-to-noise ratio; test.py
+          files list only model scores; Checked things_imgs.mat in data/papale2025/data_packaging
+          (train 1,854 classes, test 100 classes, 100 overlap, 0 shared paths)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/papale2025
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/papale2025
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/papale2025
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add
+        (stimuli licence note vs private_access test marker); both verified in code.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer adds the OSF preprint link from the explained_variance
+        comment; verified, compatible.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 55 High, 1 Medium, 2 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer omits the per-monkey trial counts; compatible.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer omits the 759/606 reliable-site counts (verified in
+        paper p.543); omission only.'
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers give whole-dataset totals (2,048 -> 1,355), one gives
+        region-specific counts; these are different scopes, not contradictory (region
+        counts sum to the totals per test.py and the channel map). Final value gives
+        both.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/train_test_overlap
+      status: probable
+      sources:
+      - dataset_documentation
+      note: 'Dissent: No image overlap (distinct test images); test images'' concepts
+        come from THINGS, whose 1,854 concepts all appear in training, so concept
+        overlap is likely but n
+
+        Disagreement was: Two answers state, from things_imgs.mat, that all 100 test
+        concepts also occur in training; the third says concept overlap is likely
+        but not stated.
+
+        Reasons: Re-loaded data/papale2025/data_packaging/things_imgs.mat: 22,248
+        train images over 1,854 classes and 100 test images over 100 classes, with
+        all 100 test classes in train and 0 shared image paths, so concept overlap
+        is established, not just likely.; Re-inspected brainscore_vision/data/papale2025/data_packaging/things_imgs.mat
+        (HDF5): train has 1,854 classes, test 100 classes, all 100 in train, 0 shared
+        things_path entries, so overlap is established from the packaged metadata,
+        not just likely.; I read brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3
+        with h5py: the trainin
+
+        Cross-check note: Source: brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3'
+  Papale2025.IT-ridge:
+    common:
+      dataset: Papale2025 (TVSD)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Papale et al. 2025, Neuron
+      citation_description: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive
+        dataset of spiking activity to reveal the syntax of the ventral stream. Neuron
+        113:539-553.
+      doi: 10.1016/j.neuron.2024.12.003
+      benchmark_type: neural
+      benchmark_type_description: Neural (electrophysiology, multi-unit activity)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and MUA data public on G-Node GIN (doi:10.12751/g-node.hc7zlv).
+        Brain-Score neural assemblies are on public S3, but THINGS stimuli must be
+        fetched by the user (licence), and benchmark tests are marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: uses authors'' normalized MUA (per recording
+        day, z-scored with mean/SD of test-image trials); Brain-Score adds no further
+        normalization'
+      metric_type: Ridge α=1, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Utah-array V1/V4/IT spiking in two macaques viewing THINGS; ridge prediction
+        of 100 test images.
+      summary_description: Two macaque monkeys with chronically implanted Utah electrode
+        arrays in V1, V4 and IT held their gaze on a dot while natural object photos
+        from the THINGS database were shown, and multi-unit spiking was recorded at
+        each electrode. About 22,000 training images were each shown once and 100
+        test images were each shown 30 times. Brain-Score fits a ridge regression
+        from a model's features to each monkey's electrode responses on the training
+        images, then predicts the held-out test images. The score is how well predictions
+        correlate with the recorded responses, judged relative to how repeatable the
+        electrodes are across test repeats.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Macaque monkey (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 (monkey N, monkey F)
+      sex: All male (both)
+      age: 7, 6 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 64-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      hemisphere: left
+      number_of_neurons_or_sites: 298
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '298 reliable electrodes (monkey F 157,
+        monkey N 141) of 576 IT channels (N 256 = channels 768-1023, F 320 = channels
+        512-831); paper: 576 IT electrodes in 9 arrays'
+    response_processing:
+      time_window: Region-specific, 25–175 ms
+      time_window_brainscore: 70–170 ms label
+      binning_sorting_normalization: Window-mean MUA, z-scored per day
+      binning_sorting_normalization_description: 'No spike sorting (MUA): 0.5-5 kHz
+        bandpass, full-wave rectification, 200 Hz low-pass, 50/60 Hz band-stop (Butterworth
+        order 2), downsampled to 1 kHz; averaged in the regional window and z-scored
+        per day using test-pool mean/SD. Brain-Score uses these normalized values
+        as one time bin'
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: '500x500 px images: about 17.3 deg (monkey N, 28.9
+        px/deg, 47 cm) and 18.6 deg (monkey F, 26.9 px/deg, 58 cm), shown 100 px down
+        and right of gaze; Brain-Score uses 18 deg as a compromise'
+      visual_degrees_brainscore: 18°
+      presentation_duration: 200
+      presentation_duration_description: 200 ms on, 200 ms gray screen off; 4 images
+        per trial after 300 ms fixation
+      repetitions_per_image: 1 train, 30 test
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a 0.3 deg red dot for 300 ms
+        before the sequence and keep gaze within a 1 deg diameter window through each
+        image and the following 200 ms; only completed images kept'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 30 test, 1 train
+        number_of_trials_total: 50,496 presentations (13,723 trials)
+        number_of_stimuli_with_repeats: 100 test images ×30
+        number_of_trials_per_subject: 25,248 per monkey
+      noise:
+        noise_ceiling_method: Leave-one-repeat-out oracle correlation
+        noise_ceiling_method_description: 'Oracle correlation: each single test repetition
+          correlated with the mean of the other 29, averaged over 30 leave-one-out
+          folds; also mean reliability (mean pairwise correlation between repetitions)
+          over the 100 test images'
+        paper_reported_reliability: Oracle sig. in 87.3% (N), 75.0% (F)
+        paper_reported_reliability_description: Significant oracle correlation (p<0.05,
+          Bonferroni) in 87.3% of channels (monkey N) and 75.0% (monkey F); median
+          oracle per area shown in Fig. 5A (not numeric); 759 (N) and 606 (F) sites
+          had mean reliability > 0.3
+        signal_to_noise_ratio: 'SNR > 2: 74.3% (N), 54.0% (F) sites'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median electrode
+        ceiling_method_description: 'internal_consistency on the unaveraged, reliability-filtered
+          test assembly (100 images x 30 reps): 10 random 15/15 repetition splits,
+          each half averaged, Pearson r per electrode across images, Spearman-Brown
+          corrected; per-monkey ceiling = mean over splits of median over that monkey''s
+          electrodes'
+        consistency_metric: Pearson r per electrode, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of the 30 repetitions,
+          train_size 0.5, random_state=1)
+        aggregation: Electrode median, split mean, monkey mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per electrode (MUA recording site, neuroid)
+        reliability_threshold: '> 0.3 electrode reliability'
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-electrode split-half of 30 test repeats, corrected up;
+          median electrode, per monkey.
+        ceiling_summary_description: For each reliable electrode, the 30 test repeats
+          are split into two halves ten times; the half-averages are correlated across
+          the 100 test images, corrected up to full-data length, and the median electrode
+          is taken. A model's squared correlation is divided by this value separately
+          for each monkey.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Mean reliability > 0.3 + channel range
+        unit_inclusion_criteria_description: Electrodes with the authors' mean reliability
+          (averaged across stored reliab columns) > 0.3; all electrodes packaged unfiltered
+          and filtered at load time; assigned to V1/V4/IT by fixed channel ranges
+          per monkey
+        units_before_after_filtering: 576 → 298 units
+      session_structure:
+        session_structure: 4 sessions per monkey
+        session_structure_description: 'Four sessions per monkey: over 7 days (F,
+          6,952 trials) and 4 consecutive days (N, 6,771 trials); train and test images
+          randomly interleaved'
+        drift_handling: Per-day z-score
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-monkey mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Training images seen once; many V4 and IT sites fail
+          the reliability cut.
+        what_limits_reliability_description: Training images are seen only once, so
+          the targets used to fit the mapping are single noisy trials. Electrode quality
+          varies and many sites, particularly in V4 and IT, fall below the reliability
+          cut and are excluded. The two monkeys also viewed images on different screen
+          setups.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, fixed α, per monkey
+        mapping_hyperparameters: Fixed α=1 (ALPHA_LIST ignored)
+        comparison_metric: Median electrode Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 22,248/100 split'
+        split_unit: Image, 22,248 train/100 test
+        stratification: 'None (paper: 12 images per concept)'
+        train_test_overlap: partial
+        train_test_overlap_description: No shared images (0 of 100 test paths in the
+          22,248 training paths); all 100 test concepts also appear among the 1,854
+          training concepts
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuron.2024.12.003
+        citation: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive dataset
+          of spiking activity to reveal the syntax of the ventral stream. Neuron 113:539-553.
+      dataset_documentation:
+        kind: other
+        citation: Surgeries; -; Stimulus presentation; Signal-to-noise ratio; test.py
+          files list only model scores; Checked things_imgs.mat in data/papale2025/data_packaging
+          (train 1,854 classes, test 100 classes, 100 overlap, 0 shared paths)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/papale2025
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/papale2025
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/papale2025
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add
+        (stimuli licence note vs private_access test marker); both verified in code.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer adds the OSF preprint link from the explained_variance
+        comment; verified, compatible.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 55 High, 1 Medium, 2 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer omits the per-monkey trial counts; compatible.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer omits the 759/606 reliable-site counts (verified in
+        paper p.543); omission only.'
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers give whole-dataset totals (2,048 -> 1,355), one gives
+        region-specific counts; these are different scopes, not contradictory (region
+        counts sum to the totals per test.py and the channel map). Final value gives
+        both.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/train_test_overlap
+      status: probable
+      sources:
+      - dataset_documentation
+      note: 'Dissent: No image overlap (distinct test images); test images'' concepts
+        come from THINGS, whose 1,854 concepts all appear in training, so concept
+        overlap is likely but n
+
+        Disagreement was: Two answers state, from things_imgs.mat, that all 100 test
+        concepts also occur in training; the third says concept overlap is likely
+        but not stated.
+
+        Reasons: Re-loaded data/papale2025/data_packaging/things_imgs.mat: 22,248
+        train images over 1,854 classes and 100 test images over 100 classes, with
+        all 100 test classes in train and 0 shared image paths, so concept overlap
+        is established, not just likely.; Re-inspected brainscore_vision/data/papale2025/data_packaging/things_imgs.mat
+        (HDF5): train has 1,854 classes, test 100 classes, all 100 in train, 0 shared
+        things_path entries, so overlap is established from the packaged metadata,
+        not just likely.; I read brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3
+        with h5py: the trainin
+
+        Cross-check note: Source: brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3'
+  Papale2025.V1-ridgecv:
+    common:
+      dataset: Papale2025 (TVSD)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Papale et al. 2025, Neuron
+      citation_description: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive
+        dataset of spiking activity to reveal the syntax of the ventral stream. Neuron
+        113:539-553.
+      doi: 10.1016/j.neuron.2024.12.003
+      benchmark_type: neural
+      benchmark_type_description: Neural (electrophysiology, multi-unit activity)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and MUA data public on G-Node GIN (doi:10.12751/g-node.hc7zlv).
+        Brain-Score neural assemblies are on public S3, but THINGS stimuli must be
+        fetched by the user (licence), and benchmark tests are marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: uses authors'' normalized MUA (per recording
+        day, z-scored with mean/SD of test-image trials); Brain-Score adds no further
+        normalization'
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Utah-array V1/V4/IT spiking in two macaques viewing THINGS; ridge prediction
+        of 100 test images.
+      summary_description: Two macaque monkeys with chronically implanted Utah electrode
+        arrays in V1, V4 and IT held their gaze on a dot while natural object photos
+        from the THINGS database were shown, and multi-unit spiking was recorded at
+        each electrode. About 22,000 training images were each shown once and 100
+        test images were each shown 30 times. Brain-Score fits a ridge regression
+        from a model's features to each monkey's electrode responses on the training
+        images, then predicts the held-out test images. The score is how well predictions
+        correlate with the recorded responses, judged relative to how repeatable the
+        electrodes are across test repeats.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Macaque monkey (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 (monkey N, monkey F)
+      sex: All male (both)
+      age: 7, 6 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 64-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v1
+      hemisphere: left
+      number_of_neurons_or_sites: 742
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '742 reliable electrodes (monkey F 332,
+        monkey N 410) of 1,024 V1 channels (512 per monkey, channels 0-511). Paper:
+        960 V1 electrodes in 15 arrays (7 in N, 8 in F), so the code''s 512 V1 channels
+        for N exceed N''s 448 paper electrodes'
+    response_processing:
+      time_window: Region-specific, 25–175 ms
+      time_window_brainscore: 70–170 ms label
+      binning_sorting_normalization: Window-mean MUA, z-scored per day
+      binning_sorting_normalization_description: 'No spike sorting (MUA): 0.5-5 kHz
+        bandpass, full-wave rectification, 200 Hz low-pass, 50/60 Hz band-stop (Butterworth
+        order 2), downsampled to 1 kHz; averaged in the regional window and z-scored
+        per day using test-pool mean/SD. Brain-Score uses these normalized values
+        as one time bin'
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: '500x500 px images: about 17.3 deg (monkey N, 28.9
+        px/deg, 47 cm) and 18.6 deg (monkey F, 26.9 px/deg, 58 cm), shown 100 px down
+        and right of gaze; Brain-Score uses 18 deg as a compromise'
+      visual_degrees_brainscore: 18°
+      presentation_duration: 200
+      presentation_duration_description: 200 ms on, 200 ms gray screen off; 4 images
+        per trial after 300 ms fixation
+      repetitions_per_image: 1 train, 30 test
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a 0.3 deg red dot for 300 ms
+        before the sequence and keep gaze within a 1 deg diameter window through each
+        image and the following 200 ms; only completed images kept'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 30 test, 1 train
+        number_of_trials_total: 50,496 presentations (13,723 trials)
+        number_of_stimuli_with_repeats: 100 test images ×30
+        number_of_trials_per_subject: 25,248 per monkey
+      noise:
+        noise_ceiling_method: Leave-one-repeat-out oracle correlation
+        noise_ceiling_method_description: 'Oracle correlation: each single test repetition
+          correlated with the mean of the other 29, averaged over 30 leave-one-out
+          folds; also mean reliability (mean pairwise correlation between repetitions)
+          over the 100 test images'
+        paper_reported_reliability: Oracle sig. in 87.3% (N), 75.0% (F)
+        paper_reported_reliability_description: Significant oracle correlation (p<0.05,
+          Bonferroni) in 87.3% of channels (monkey N) and 75.0% (monkey F); median
+          oracle per area shown in Fig. 5A (not numeric); 759 (N) and 606 (F) sites
+          had mean reliability > 0.3
+        signal_to_noise_ratio: 'SNR > 2: 74.3% (N), 54.0% (F) sites'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median electrode
+        ceiling_method_description: 'internal_consistency on the unaveraged, reliability-filtered
+          test assembly (100 images x 30 reps): 10 random 15/15 repetition splits,
+          each half averaged, Pearson r per electrode across images, Spearman-Brown
+          corrected; per-monkey ceiling = mean over splits of median over that monkey''s
+          electrodes'
+        consistency_metric: Pearson r per electrode, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of the 30 repetitions,
+          train_size 0.5, random_state=1)
+        aggregation: Electrode median, split mean, monkey mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per electrode (MUA recording site, neuroid)
+        reliability_threshold: '> 0.3 electrode reliability'
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-electrode split-half of 30 test repeats, corrected up;
+          median electrode, per monkey.
+        ceiling_summary_description: For each reliable electrode, the 30 test repeats
+          are split into two halves ten times; the half-averages are correlated across
+          the 100 test images, corrected up to full-data length, and the median electrode
+          is taken. A model's squared correlation is divided by this value separately
+          for each monkey.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Mean reliability > 0.3 + channel range
+        unit_inclusion_criteria_description: Electrodes with the authors' mean reliability
+          (averaged across stored reliab columns) > 0.3; all electrodes packaged unfiltered
+          and filtered at load time; assigned to V1/V4/IT by fixed channel ranges
+          per monkey
+        units_before_after_filtering: 1,024 → 742 units
+      session_structure:
+        session_structure: 4 sessions per monkey
+        session_structure_description: 'Four sessions per monkey: over 7 days (F,
+          6,952 trials) and 4 consecutive days (N, 6,771 trials); train and test images
+          randomly interleaved'
+        drift_handling: Per-day z-score
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-monkey mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Training images seen once; many V4 and IT sites fail
+          the reliability cut.
+        what_limits_reliability_description: Training images are seen only once, so
+          the targets used to fit the mapping are single noisy trials. Electrode quality
+          varies and many sites, particularly in V4 and IT, fall below the reliability
+          cut and are excluded. The two monkeys also viewed images on different screen
+          setups.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per monkey
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, LOO
+        comparison_metric: Median electrode Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 22,248/100 split'
+        split_unit: Image, 22,248 train/100 test
+        stratification: 'None (paper: 12 images per concept)'
+        train_test_overlap: partial
+        train_test_overlap_description: No shared images (0 of 100 test paths in the
+          22,248 training paths); all 100 test concepts also appear among the 1,854
+          training concepts
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuron.2024.12.003
+        citation: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive dataset
+          of spiking activity to reveal the syntax of the ventral stream. Neuron 113:539-553.
+      dataset_documentation:
+        kind: other
+        citation: Surgeries; -; Stimulus presentation; Signal-to-noise ratio; test.py
+          files list only model scores; Checked things_imgs.mat in data/papale2025/data_packaging
+          (train 1,854 classes, test 100 classes, 100 overlap, 0 shared paths)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/papale2025
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/papale2025
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/papale2025
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add
+        (stimuli licence note vs private_access test marker); both verified in code.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer adds the OSF preprint link from the explained_variance
+        comment; verified, compatible.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 55 High, 1 Medium, 2 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer omits the per-monkey trial counts; compatible.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer omits the 759/606 reliable-site counts (verified in
+        paper p.543); omission only.'
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers give whole-dataset totals (2,048 -> 1,355), one gives
+        region-specific counts; these are different scopes, not contradictory (region
+        counts sum to the totals per test.py and the channel map). Final value gives
+        both.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/train_test_overlap
+      status: probable
+      sources:
+      - dataset_documentation
+      note: 'Dissent: No image overlap (distinct test images); test images'' concepts
+        come from THINGS, whose 1,854 concepts all appear in training, so concept
+        overlap is likely but n
+
+        Disagreement was: Two answers state, from things_imgs.mat, that all 100 test
+        concepts also occur in training; the third says concept overlap is likely
+        but not stated.
+
+        Reasons: Re-loaded data/papale2025/data_packaging/things_imgs.mat: 22,248
+        train images over 1,854 classes and 100 test images over 100 classes, with
+        all 100 test classes in train and 0 shared image paths, so concept overlap
+        is established, not just likely.; Re-inspected brainscore_vision/data/papale2025/data_packaging/things_imgs.mat
+        (HDF5): train has 1,854 classes, test 100 classes, all 100 in train, 0 shared
+        things_path entries, so overlap is established from the packaged metadata,
+        not just likely.; I read brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3
+        with h5py: the trainin
+
+        Cross-check note: Source: brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3'
+  Papale2025.V4-ridgecv:
+    common:
+      dataset: Papale2025 (TVSD)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Papale et al. 2025, Neuron
+      citation_description: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive
+        dataset of spiking activity to reveal the syntax of the ventral stream. Neuron
+        113:539-553.
+      doi: 10.1016/j.neuron.2024.12.003
+      benchmark_type: neural
+      benchmark_type_description: Neural (electrophysiology, multi-unit activity)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and MUA data public on G-Node GIN (doi:10.12751/g-node.hc7zlv).
+        Brain-Score neural assemblies are on public S3, but THINGS stimuli must be
+        fetched by the user (licence), and benchmark tests are marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: uses authors'' normalized MUA (per recording
+        day, z-scored with mean/SD of test-image trials); Brain-Score adds no further
+        normalization'
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Utah-array V1/V4/IT spiking in two macaques viewing THINGS; ridge prediction
+        of 100 test images.
+      summary_description: Two macaque monkeys with chronically implanted Utah electrode
+        arrays in V1, V4 and IT held their gaze on a dot while natural object photos
+        from the THINGS database were shown, and multi-unit spiking was recorded at
+        each electrode. About 22,000 training images were each shown once and 100
+        test images were each shown 30 times. Brain-Score fits a ridge regression
+        from a model's features to each monkey's electrode responses on the training
+        images, then predicts the held-out test images. The score is how well predictions
+        correlate with the recorded responses, judged relative to how repeatable the
+        electrodes are across test repeats.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Macaque monkey (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 (monkey N, monkey F)
+      sex: All male (both)
+      age: 7, 6 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 64-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      hemisphere: left
+      number_of_neurons_or_sites: 315
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '315 reliable electrodes (monkey F 117,
+        monkey N 198) of 448 V4 channels (N 256 = channels 512-767, F 192 = channels
+        832-1023); paper: 448 V4 electrodes in 7 arrays'
+    response_processing:
+      time_window: Region-specific, 25–175 ms
+      time_window_brainscore: 70–170 ms label
+      binning_sorting_normalization: Window-mean MUA, z-scored per day
+      binning_sorting_normalization_description: 'No spike sorting (MUA): 0.5-5 kHz
+        bandpass, full-wave rectification, 200 Hz low-pass, 50/60 Hz band-stop (Butterworth
+        order 2), downsampled to 1 kHz; averaged in the regional window and z-scored
+        per day using test-pool mean/SD. Brain-Score uses these normalized values
+        as one time bin'
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: '500x500 px images: about 17.3 deg (monkey N, 28.9
+        px/deg, 47 cm) and 18.6 deg (monkey F, 26.9 px/deg, 58 cm), shown 100 px down
+        and right of gaze; Brain-Score uses 18 deg as a compromise'
+      visual_degrees_brainscore: 18°
+      presentation_duration: 200
+      presentation_duration_description: 200 ms on, 200 ms gray screen off; 4 images
+        per trial after 300 ms fixation
+      repetitions_per_image: 1 train, 30 test
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a 0.3 deg red dot for 300 ms
+        before the sequence and keep gaze within a 1 deg diameter window through each
+        image and the following 200 ms; only completed images kept'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 30 test, 1 train
+        number_of_trials_total: 50,496 presentations (13,723 trials)
+        number_of_stimuli_with_repeats: 100 test images ×30
+        number_of_trials_per_subject: 25,248 per monkey
+      noise:
+        noise_ceiling_method: Leave-one-repeat-out oracle correlation
+        noise_ceiling_method_description: 'Oracle correlation: each single test repetition
+          correlated with the mean of the other 29, averaged over 30 leave-one-out
+          folds; also mean reliability (mean pairwise correlation between repetitions)
+          over the 100 test images'
+        paper_reported_reliability: Oracle sig. in 87.3% (N), 75.0% (F)
+        paper_reported_reliability_description: Significant oracle correlation (p<0.05,
+          Bonferroni) in 87.3% of channels (monkey N) and 75.0% (monkey F); median
+          oracle per area shown in Fig. 5A (not numeric); 759 (N) and 606 (F) sites
+          had mean reliability > 0.3
+        signal_to_noise_ratio: 'SNR > 2: 74.3% (N), 54.0% (F) sites'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median electrode
+        ceiling_method_description: 'internal_consistency on the unaveraged, reliability-filtered
+          test assembly (100 images x 30 reps): 10 random 15/15 repetition splits,
+          each half averaged, Pearson r per electrode across images, Spearman-Brown
+          corrected; per-monkey ceiling = mean over splits of median over that monkey''s
+          electrodes'
+        consistency_metric: Pearson r per electrode, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of the 30 repetitions,
+          train_size 0.5, random_state=1)
+        aggregation: Electrode median, split mean, monkey mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per electrode (MUA recording site, neuroid)
+        reliability_threshold: '> 0.3 electrode reliability'
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-electrode split-half of 30 test repeats, corrected up;
+          median electrode, per monkey.
+        ceiling_summary_description: For each reliable electrode, the 30 test repeats
+          are split into two halves ten times; the half-averages are correlated across
+          the 100 test images, corrected up to full-data length, and the median electrode
+          is taken. A model's squared correlation is divided by this value separately
+          for each monkey.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Mean reliability > 0.3 + channel range
+        unit_inclusion_criteria_description: Electrodes with the authors' mean reliability
+          (averaged across stored reliab columns) > 0.3; all electrodes packaged unfiltered
+          and filtered at load time; assigned to V1/V4/IT by fixed channel ranges
+          per monkey
+        units_before_after_filtering: 448 → 315 units
+      session_structure:
+        session_structure: 4 sessions per monkey
+        session_structure_description: 'Four sessions per monkey: over 7 days (F,
+          6,952 trials) and 4 consecutive days (N, 6,771 trials); train and test images
+          randomly interleaved'
+        drift_handling: Per-day z-score
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-monkey mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Training images seen once; many V4 and IT sites fail
+          the reliability cut.
+        what_limits_reliability_description: Training images are seen only once, so
+          the targets used to fit the mapping are single noisy trials. Electrode quality
+          varies and many sites, particularly in V4 and IT, fall below the reliability
+          cut and are excluded. The two monkeys also viewed images on different screen
+          setups.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per monkey
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, LOO
+        comparison_metric: Median electrode Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 22,248/100 split'
+        split_unit: Image, 22,248 train/100 test
+        stratification: 'None (paper: 12 images per concept)'
+        train_test_overlap: partial
+        train_test_overlap_description: No shared images (0 of 100 test paths in the
+          22,248 training paths); all 100 test concepts also appear among the 1,854
+          training concepts
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuron.2024.12.003
+        citation: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive dataset
+          of spiking activity to reveal the syntax of the ventral stream. Neuron 113:539-553.
+      dataset_documentation:
+        kind: other
+        citation: Surgeries; -; Stimulus presentation; Signal-to-noise ratio; test.py
+          files list only model scores; Checked things_imgs.mat in data/papale2025/data_packaging
+          (train 1,854 classes, test 100 classes, 100 overlap, 0 shared paths)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/papale2025
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/papale2025
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/papale2025
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add
+        (stimuli licence note vs private_access test marker); both verified in code.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer adds the OSF preprint link from the explained_variance
+        comment; verified, compatible.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 55 High, 1 Medium, 2 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer omits the per-monkey trial counts; compatible.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer omits the 759/606 reliable-site counts (verified in
+        paper p.543); omission only.'
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers give whole-dataset totals (2,048 -> 1,355), one gives
+        region-specific counts; these are different scopes, not contradictory (region
+        counts sum to the totals per test.py and the channel map). Final value gives
+        both.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/train_test_overlap
+      status: probable
+      sources:
+      - dataset_documentation
+      note: 'Dissent: No image overlap (distinct test images); test images'' concepts
+        come from THINGS, whose 1,854 concepts all appear in training, so concept
+        overlap is likely but n
+
+        Disagreement was: Two answers state, from things_imgs.mat, that all 100 test
+        concepts also occur in training; the third says concept overlap is likely
+        but not stated.
+
+        Reasons: Re-loaded data/papale2025/data_packaging/things_imgs.mat: 22,248
+        train images over 1,854 classes and 100 test images over 100 classes, with
+        all 100 test classes in train and 0 shared image paths, so concept overlap
+        is established, not just likely.; Re-inspected brainscore_vision/data/papale2025/data_packaging/things_imgs.mat
+        (HDF5): train has 1,854 classes, test 100 classes, all 100 in train, 0 shared
+        things_path entries, so overlap is established from the packaged metadata,
+        not just likely.; I read brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3
+        with h5py: the trainin
+
+        Cross-check note: Source: brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3'
+  Papale2025.IT-ridgecv:
+    common:
+      dataset: Papale2025 (TVSD)
+      benchmark_version: 3
+      date_added: '2025-12-09'
+      citation: Papale et al. 2025, Neuron
+      citation_description: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive
+        dataset of spiking activity to reveal the syntax of the ventral stream. Neuron
+        113:539-553.
+      doi: 10.1016/j.neuron.2024.12.003
+      benchmark_type: neural
+      benchmark_type_description: Neural (electrophysiology, multi-unit activity)
+      data_public: 'yes'
+      data_public_description: 'Yes: raw and MUA data public on G-Node GIN (doi:10.12751/g-node.hc7zlv).
+        Brain-Score neural assemblies are on public S3, but THINGS stimuli must be
+        fetched by the user (licence), and benchmark tests are marked private_access'
+      data_access:
+        recorded_data: public
+        stimulus_set: restricted
+        brainscore_copy: private
+      data_normalized: 'yes'
+      data_normalized_description: 'Yes: uses authors'' normalized MUA (per recording
+        day, z-scored with mean/SD of test-image trials); Brain-Score adds no further
+        normalization'
+      metric_type: RidgeCV, Pearson r, r²/ceiling
+      metric_reference: Schrimpf et al. 2018 (Brain-Score)
+      summary: Utah-array V1/V4/IT spiking in two macaques viewing THINGS; ridge prediction
+        of 100 test images.
+      summary_description: Two macaque monkeys with chronically implanted Utah electrode
+        arrays in V1, V4 and IT held their gaze on a dot while natural object photos
+        from the THINGS database were shown, and multi-unit spiking was recorded at
+        each electrode. About 22,000 training images were each shown once and 100
+        test images were each shown 30 times. Brain-Score fits a ridge regression
+        from a model's features to each monkey's electrode responses on the training
+        images, then predicts the held-out test images. The score is how well predictions
+        correlate with the recorded responses, judged relative to how repeatable the
+        electrodes are across test repeats.
+      overall_confidence: high
+    subjects:
+      species: macaque
+      species_description: Macaque monkey (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 (monkey N, monkey F)
+      sex: All male (both)
+      age: 7, 6 years
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake, head-fixed
+      task_during_recording: Passive fixation, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 64-electrode Utah array MUA
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      hemisphere: left
+      number_of_neurons_or_sites: 298
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: '298 reliable electrodes (monkey F 157,
+        monkey N 141) of 576 IT channels (N 256 = channels 768-1023, F 320 = channels
+        512-831); paper: 576 IT electrodes in 9 arrays'
+    response_processing:
+      time_window: Region-specific, 25–175 ms
+      time_window_brainscore: 70–170 ms label
+      binning_sorting_normalization: Window-mean MUA, z-scored per day
+      binning_sorting_normalization_description: 'No spike sorting (MUA): 0.5-5 kHz
+        bandpass, full-wave rectification, 200 Hz low-pass, 50/60 Hz band-stop (Butterworth
+        order 2), downsampled to 1 kHz; averaged in the regional window and z-scored
+        per day using test-pool mean/SD. Brain-Score uses these normalized values
+        as one time bin'
+    stimulus_presentation:
+      visual_degrees: null
+      visual_degrees_description: '500x500 px images: about 17.3 deg (monkey N, 28.9
+        px/deg, 47 cm) and 18.6 deg (monkey F, 26.9 px/deg, 58 cm), shown 100 px down
+        and right of gaze; Brain-Score uses 18 deg as a compromise'
+      visual_degrees_brainscore: 18°
+      presentation_duration: 200
+      presentation_duration_description: 200 ms on, 200 ms gray screen off; 4 images
+        per trial after 300 ms fixation
+      repetitions_per_image: 1 train, 30 test
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a 0.3 deg red dot for 300 ms
+        before the sequence and keep gaze within a 1 deg diameter window through each
+        image and the following 200 ms; only completed images kept'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: 30 test, 1 train
+        number_of_trials_total: 50,496 presentations (13,723 trials)
+        number_of_stimuli_with_repeats: 100 test images ×30
+        number_of_trials_per_subject: 25,248 per monkey
+      noise:
+        noise_ceiling_method: Leave-one-repeat-out oracle correlation
+        noise_ceiling_method_description: 'Oracle correlation: each single test repetition
+          correlated with the mean of the other 29, averaged over 30 leave-one-out
+          folds; also mean reliability (mean pairwise correlation between repetitions)
+          over the 100 test images'
+        paper_reported_reliability: Oracle sig. in 87.3% (N), 75.0% (F)
+        paper_reported_reliability_description: Significant oracle correlation (p<0.05,
+          Bonferroni) in 87.3% of channels (monkey N) and 75.0% (monkey F); median
+          oracle per area shown in Fig. 5A (not numeric); 759 (N) and 606 (F) sites
+          had mean reliability > 0.3
+        signal_to_noise_ratio: 'SNR > 2: 74.3% (N), 54.0% (F) sites'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median electrode
+        ceiling_method_description: 'internal_consistency on the unaveraged, reliability-filtered
+          test assembly (100 images x 30 reps): 10 random 15/15 repetition splits,
+          each half averaged, Pearson r per electrode across images, Spearman-Brown
+          corrected; per-monkey ceiling = mean over splits of median over that monkey''s
+          electrodes'
+        consistency_metric: Pearson r per electrode, split halves
+        correction: spearman_brown
+        correction_description: Spearman-Brown, n=2
+        number_of_splits: 10
+        number_of_splits_description: 10 (random half-splits of the 30 repetitions,
+          train_size 0.5, random_state=1)
+        aggregation: Electrode median, split mean, monkey mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per electrode (MUA recording site, neuroid)
+        reliability_threshold: '> 0.3 electrode reliability'
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-electrode split-half of 30 test repeats, corrected up;
+          median electrode, per monkey.
+        ceiling_summary_description: For each reliable electrode, the 30 test repeats
+          are split into two halves ten times; the half-averages are correlated across
+          the 100 test images, corrected up to full-data length, and the median electrode
+          is taken. A model's squared correlation is divided by this value separately
+          for each monkey.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Mean reliability > 0.3 + channel range
+        unit_inclusion_criteria_description: Electrodes with the authors' mean reliability
+          (averaged across stored reliab columns) > 0.3; all electrodes packaged unfiltered
+          and filtered at load time; assigned to V1/V4/IT by fixed channel ranges
+          per monkey
+        units_before_after_filtering: 576 → 298 units
+      session_structure:
+        session_structure: 4 sessions per monkey
+        session_structure_description: 'Four sessions per monkey: over 7 days (F,
+          6,952 trials) and 4 consecutive days (N, 6,771 trials); train and test images
+          randomly interleaved'
+        drift_handling: Per-day z-score
+        drift_handling_brainscore: none
+        subject_variability_handling: Per-monkey mapping and ceiling, averaged
+      description:
+        what_limits_reliability: Training images seen once; many V4 and IT sites fail
+          the reliability cut.
+        what_limits_reliability_description: Training images are seen only once, so
+          the targets used to fit the mapping are single noisy trials. Electrode quality
+          varies and many sites, particularly in V4 and IT, fall below the reliability
+          cut and are excluded. The two monkeys also viewed images on different screen
+          setups.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: Ridge, RidgeCV α, per monkey
+        mapping_hyperparameters: RidgeCV, 99 alphas 0.01–1e7, LOO
+        comparison_metric: Median electrode Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 'None: fixed 22,248/100 split'
+        split_unit: Image, 22,248 train/100 test
+        stratification: 'None (paper: 12 images per concept)'
+        train_test_overlap: partial
+        train_test_overlap_description: No shared images (0 of 100 test paths in the
+          22,248 training paths); all 100 test concepts also appear among the 1,854
+          training concepts
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1016/j.neuron.2024.12.003
+        citation: Papale P, Wang F, Self MW, Roelfsema PR (2025). An extensive dataset
+          of spiking activity to reveal the syntax of the ventral stream. Neuron 113:539-553.
+      dataset_documentation:
+        kind: other
+        citation: Surgeries; -; Stimulus presentation; Signal-to-noise ratio; test.py
+          files list only model scores; Checked things_imgs.mat in data/papale2025/data_packaging
+          (train 1,854 classes, test 100 classes, 100 overlap, 0 shared paths)
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/papale2025
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/papale2025
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/papale2025
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_public
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      note: 'Note: Answers differ only in which Brain-Score access detail they add
+        (stimuli licence note vs private_access test marker); both verified in code.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/metric_reference
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer adds the OSF preprint link from the explained_variance
+        comment; verified, compatible.'
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 55 High, 1 Medium, 2 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: undocumented
+      sources:
+      - curation_workbook
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - data_packaging
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+      - dataset_documentation
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: One answer omits the per-monkey trial counts; compatible.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Note: One answer omits the 759/606 reliable-site counts (verified in
+        paper p.543); omission only.'
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - data_packaging
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: verified
+      sources:
+      - dataset_paper
+      - data_packaging
+      note: 'Note: Two answers give whole-dataset totals (2,048 -> 1,355), one gives
+        region-specific counts; these are different scopes, not contradictory (region
+        counts sum to the totals per test.py and the channel map). Final value gives
+        both.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /evaluation/data_splits/train_test_overlap
+      status: probable
+      sources:
+      - dataset_documentation
+      note: 'Dissent: No image overlap (distinct test images); test images'' concepts
+        come from THINGS, whose 1,854 concepts all appear in training, so concept
+        overlap is likely but n
+
+        Disagreement was: Two answers state, from things_imgs.mat, that all 100 test
+        concepts also occur in training; the third says concept overlap is likely
+        but not stated.
+
+        Reasons: Re-loaded data/papale2025/data_packaging/things_imgs.mat: 22,248
+        train images over 1,854 classes and 100 test images over 100 classes, with
+        all 100 test classes in train and 0 shared image paths, so concept overlap
+        is established, not just likely.; Re-inspected brainscore_vision/data/papale2025/data_packaging/things_imgs.mat
+        (HDF5): train has 1,854 classes, test 100 classes, all 100 in train, 0 shared
+        things_path entries, so overlap is established from the packaged metadata,
+        not just likely.; I read brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3
+        with h5py: the trainin
+
+        Cross-check note: Source: brainscore_vision/data/papale2025/data_packaging/things_imgs.mat@15e53e3'

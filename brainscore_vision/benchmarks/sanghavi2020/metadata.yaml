@@ -1,169 +1,2057 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-    Sanghavi2020.IT-pls:
-        stimulus_set:
-            num_stimuli: 5760
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 4.7545
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: IT
-            hemisphere: L
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-            extra_notes: null
-    Sanghavi2020.V4-pls:
-        stimulus_set:
-            num_stimuli: 5760
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 4.7545
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V4
-            hemisphere: L
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-            extra_notes: null
-    SanghaviJozwik2020.IT-pls:
-        stimulus_set:
-            num_stimuli: 4916
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 2.6779
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: IT
-            hemisphere: L
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-            extra_notes: null
-    SanghaviJozwik2020.V4-pls:
-        stimulus_set:
-            num_stimuli: 4916
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 2.6779
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V4
-            hemisphere: L
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-            extra_notes: null
-    SanghaviMurty2020.IT-pls:
-        stimulus_set:
-            num_stimuli: 300
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0431
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: IT
-            hemisphere: L
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-            extra_notes: null
-    SanghaviMurty2020.V4-pls:
-        stimulus_set:
-            num_stimuli: 300
-            datatype: image
-            stimuli_subtype: null
-            total_size_mb: 0.0431
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-        data:
-            benchmark_type: neural
-            task: null
-            region: V4
-            hemisphere: L
-            num_recording_sites: null
-            duration_ms: null
-            species: null
-            datatype: null
-            num_subjects: null
-            pre_processing: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
-            extra_notes: null
-            data_publicly_available: false
-        metric:
-            type: pls
-            reference: null
-            public: null
-            brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-            extra_notes: null
+  Sanghavi2020.V4-pls:
+    common:
+      dataset: Sanghavi2020
+      benchmark_version: 2
+      benchmark_version_description: '2 (all three variants; raised from 1 on 2026-01-13
+        in commit 0af14b46 after the r^2/ceiling normalization change #2169)'
+      date_added: 2020-09-22 (migrated 2024-01-04)
+      citation: Sanghavi & DiCarlo 2020, OSF data
+      citation_description: No dataset paper; Sanghavi, S. & DiCarlo, J. J. (2020),
+        OSF data record osf.io/CHWDK (DOI 10.17605/OSF.IO/CHWDK). Images are the HvM
+        set (Majaj et al. 2015)
+      doi: 10.17605/OSF.IO/CHWDK (OSF data)
+      benchmark_type: neural
+      data_public: 'no'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: 'no'
+      data_normalized_description: No. Responses are mean firing rates per time window,
+        averaged over repetitions; no z-scoring in packaging or benchmark; PLS fit
+        with scale=False. Normalizer images are used only to filter electrodes
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4/IT site recordings for 5760 HvM images; 25-component PLS prediction,
+        no paper.
+      summary_description: Electrode recordings from V4 and IT sites were packaged
+        by Brain-Score for 5760 HvM object images; no dataset paper describes the
+        animals or recording setup. Each image was shown 28 times, and each site's
+        firing rate is averaged from 70 to 170 ms after image onset. A 25-component
+        PLS regression maps model features to each site, fit on 90% of images and
+        tested on the remaining 10% over 10 splits. The score is the median held-out
+        correlation, squared and divided by the sites' split-half reliability.
+      overall_confidence: low
+      stimulus_count: 5760
+    subjects:
+      species: Not stated
+      species_description: Not stated (no dataset paper)
+      number_of_subjects: Not stated (no dataset paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: Electrode-array electrophysiology (no paper)
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not fMRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      hemisphere: left
+      hemisphere_description: Left (from Brain-Score data packaging; no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+    response_processing:
+      time_window: 70–170 ms (no paper)
+      binning_sorting_normalization: Window mean of 10 ms bins; sorting Not stated
+      binning_sorting_normalization_description: Mean firing rate computed from 10
+        ms PSTH bins (-100 to 380 ms) within each window (from Brain-Score data packaging;
+        no dataset paper); spike detection/sorting Not stated (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: 8
+      presentation_duration: 100
+      presentation_duration_description: 100 ms (from Brain-Score data packaging;
+        no dataset paper)
+      repetitions_per_image: 28 (packaging; no paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '28'
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (5760 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.8892049
+        ceiling_value_description: 0.8892049 (expected test value, tolerance abs 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median site
+        ceiling_method_description: 'Split-half internal consistency over repetitions:
+          10 random half splits, each half averaged, Pearson r per site across images,
+          Spearman-Brown corrected (n=2), median over sites, mean over splits; computed
+          on the non-averaged assembly. Ceiled score = r^2 / ceiling'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        aggregation: Site median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Recording site (neuroid), correlated across
+          images
+        reliability_threshold: 'None (packaging: split-half < 0.7 removed)'
+        temporal: false
+        temporal_description: No (single 70-170 ms window)
+        ceiling_summary: Per-site split-half repeat reliability, corrected for halving;
+          median site over ten splits.
+        ceiling_summary_description: The repeats of each image are split at random
+          into two halves, each half is averaged, and the two halves are compared
+          across images for every site, with a correction for using only half the
+          data. The median site value, averaged over ten splits, is the ceiling; a
+          model's squared correlation is divided by it.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Region + split-half consistency ≥ 0.7
+        unit_inclusion_criteria_description: At packaging, electrodes kept if split-half
+          Spearman-Brown internal consistency on the separate normalizer image set
+          (70-170 ms window), averaged over splits, is >= 0.7; then selected by region
+          (V4 or IT). Benchmark applies no further filter
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        session_structure_description: Not stated (no dataset paper); Sanghavi2020
+          packaging comment mentions sessions at repetition indices 0 and 25 having
+          one repetition each (kept)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Not stated
+        subject_variability_handling_brainscore: sites pooled
+      description:
+        what_limits_reliability: No dataset paper; site variability and finite repeats
+          limit it; ceilings about 0.86–0.97.
+        what_limits_reliability_description: No dataset paper, so the authors' view
+          is unknown. From the code, reliability depends on trial-to-trial variability
+          of each site and the finite number of repeats per image; weakly consistent
+          sites were already dropped at a 0.7 threshold, so stored ceilings are high
+          (about 0.86-0.97, IT lower than V4).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median site Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image, repeats averaged
+        stratification: By object_name
+        train_test_overlap: none
+        train_test_overlap_description: No image overlap between train and test within
+          a split (same sites in both); test images can recur across the 10 independent
+          shuffle splits
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.17605/OSF.IO/CHWDK
+        citation: No dataset paper; Sanghavi, S. & DiCarlo, J. J. (2020), OSF data
+          record osf.io/CHWDK (DOI 10.17605/OSF.IO/CHWDK). Images are the HvM set
+          (Majaj et al. 2015)
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked; -; n/a
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 36 High, 3 Medium, 19 Low of 58 applicable fields.
+
+        Set to Low (was High): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /recording
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/visual_degrees
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/presentation_duration
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/repetitions_per_image
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/fixation_requirement
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - plugin_metadata
+      note: 'Dissent: 5760 (HvM images, Majaj et al. 2015, stimulus set "hvm") (from
+        Brain-Score data packaging; no dataset paper) | Not stated explicitly; all
+        5760 HvM images carry the repetition axis
+
+        Disagreement was: One answer gives Not stated (whether every image has all
+        repeats is undocumented); the other two give 5760.
+
+        Reasons: metadata.yaml only gives num_stimuli; sanghavi2020.py:19-21 notes
+        sessions with a single repetition and averaging uses skipna=True, so it is
+        not documented that every image has every repeat.; Packaging stores a full
+        images x repetitions array (sanghavi2020.py:17,56), but average_repetition
+        uses skipna=True (neural_common.py:379), so missing trials are possible and
+        no source says every image has all 28 repeats; I am revising my earlier answer.;
+        metadata.yaml:4 gives num_stimuli 5760, but the packaging stacks a full image-by-repetition
+        grid and average_repetition uses skipna=True (neural_common.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - data_packaging
+      note: 'Note: One answer described aggregation as ''median over 10 splits averaged'';
+        code takes per-site consistency averaged over splits. Not a factual conflict
+        on threshold or data.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/subject_variability_handling
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+  Sanghavi2020.IT-pls:
+    common:
+      dataset: Sanghavi2020
+      benchmark_version: 2
+      benchmark_version_description: '2 (all three variants; raised from 1 on 2026-01-13
+        in commit 0af14b46 after the r^2/ceiling normalization change #2169)'
+      date_added: 2020-09-22 (migrated 2024-01-04)
+      citation: Sanghavi & DiCarlo 2020, OSF data
+      citation_description: No dataset paper; Sanghavi, S. & DiCarlo, J. J. (2020),
+        OSF data record osf.io/CHWDK (DOI 10.17605/OSF.IO/CHWDK). Images are the HvM
+        set (Majaj et al. 2015)
+      doi: 10.17605/OSF.IO/CHWDK (OSF data)
+      benchmark_type: neural
+      data_public: 'no'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: 'no'
+      data_normalized_description: No. Responses are mean firing rates per time window,
+        averaged over repetitions; no z-scoring in packaging or benchmark; PLS fit
+        with scale=False. Normalizer images are used only to filter electrodes
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4/IT site recordings for 5760 HvM images; 25-component PLS prediction,
+        no paper.
+      summary_description: Electrode recordings from V4 and IT sites were packaged
+        by Brain-Score for 5760 HvM object images; no dataset paper describes the
+        animals or recording setup. Each image was shown 28 times, and each site's
+        firing rate is averaged from 70 to 170 ms after image onset. A 25-component
+        PLS regression maps model features to each site, fit on 90% of images and
+        tested on the remaining 10% over 10 splits. The score is the median held-out
+        correlation, squared and divided by the sites' split-half reliability.
+      overall_confidence: low
+      stimulus_count: 5760
+    subjects:
+      species: Not stated
+      species_description: Not stated (no dataset paper)
+      number_of_subjects: Not stated (no dataset paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: Electrode-array electrophysiology (no paper)
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not fMRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      hemisphere: left
+      hemisphere_description: Left (from Brain-Score data packaging; no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+    response_processing:
+      time_window: 70–170 ms (no paper)
+      binning_sorting_normalization: Window mean of 10 ms bins; sorting Not stated
+      binning_sorting_normalization_description: Mean firing rate computed from 10
+        ms PSTH bins (-100 to 380 ms) within each window (from Brain-Score data packaging;
+        no dataset paper); spike detection/sorting Not stated (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: 8
+      presentation_duration: 100
+      presentation_duration_description: 100 ms (from Brain-Score data packaging;
+        no dataset paper)
+      repetitions_per_image: 28 (packaging; no paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '28'
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (5760 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.868293
+        ceiling_value_description: 0.868293 (expected test value, tolerance abs 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median site
+        ceiling_method_description: 'Split-half internal consistency over repetitions:
+          10 random half splits, each half averaged, Pearson r per site across images,
+          Spearman-Brown corrected (n=2), median over sites, mean over splits; computed
+          on the non-averaged assembly. Ceiled score = r^2 / ceiling'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        aggregation: Site median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Recording site (neuroid), correlated across
+          images
+        reliability_threshold: 'None (packaging: split-half < 0.7 removed)'
+        temporal: false
+        temporal_description: No (single 70-170 ms window)
+        ceiling_summary: Per-site split-half repeat reliability, corrected for halving;
+          median site over ten splits.
+        ceiling_summary_description: The repeats of each image are split at random
+          into two halves, each half is averaged, and the two halves are compared
+          across images for every site, with a correction for using only half the
+          data. The median site value, averaged over ten splits, is the ceiling; a
+          model's squared correlation is divided by it.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Region + split-half consistency ≥ 0.7
+        unit_inclusion_criteria_description: At packaging, electrodes kept if split-half
+          Spearman-Brown internal consistency on the separate normalizer image set
+          (70-170 ms window), averaged over splits, is >= 0.7; then selected by region
+          (V4 or IT). Benchmark applies no further filter
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        session_structure_description: Not stated (no dataset paper); Sanghavi2020
+          packaging comment mentions sessions at repetition indices 0 and 25 having
+          one repetition each (kept)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Not stated
+        subject_variability_handling_brainscore: sites pooled
+      description:
+        what_limits_reliability: No dataset paper; site variability and finite repeats
+          limit it; ceilings about 0.86–0.97.
+        what_limits_reliability_description: No dataset paper, so the authors' view
+          is unknown. From the code, reliability depends on trial-to-trial variability
+          of each site and the finite number of repeats per image; weakly consistent
+          sites were already dropped at a 0.7 threshold, so stored ceilings are high
+          (about 0.86-0.97, IT lower than V4).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median site Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image, repeats averaged
+        stratification: By object_name
+        train_test_overlap: none
+        train_test_overlap_description: No image overlap between train and test within
+          a split (same sites in both); test images can recur across the 10 independent
+          shuffle splits
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.17605/OSF.IO/CHWDK
+        citation: No dataset paper; Sanghavi, S. & DiCarlo, J. J. (2020), OSF data
+          record osf.io/CHWDK (DOI 10.17605/OSF.IO/CHWDK). Images are the HvM set
+          (Majaj et al. 2015)
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked; -; n/a
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 36 High, 3 Medium, 19 Low of 58 applicable fields.
+
+        Set to Low (was High): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /recording
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/visual_degrees
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/presentation_duration
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/repetitions_per_image
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/fixation_requirement
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - plugin_metadata
+      note: 'Dissent: 5760 (HvM images, Majaj et al. 2015, stimulus set "hvm") (from
+        Brain-Score data packaging; no dataset paper) | Not stated explicitly; all
+        5760 HvM images carry the repetition axis
+
+        Disagreement was: One answer gives Not stated (whether every image has all
+        repeats is undocumented); the other two give 5760.
+
+        Reasons: metadata.yaml only gives num_stimuli; sanghavi2020.py:19-21 notes
+        sessions with a single repetition and averaging uses skipna=True, so it is
+        not documented that every image has every repeat.; Packaging stores a full
+        images x repetitions array (sanghavi2020.py:17,56), but average_repetition
+        uses skipna=True (neural_common.py:379), so missing trials are possible and
+        no source says every image has all 28 repeats; I am revising my earlier answer.;
+        metadata.yaml:4 gives num_stimuli 5760, but the packaging stacks a full image-by-repetition
+        grid and average_repetition uses skipna=True (neural_common.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - data_packaging
+      note: 'Note: One answer described aggregation as ''median over 10 splits averaged'';
+        code takes per-site consistency averaged over splits. Not a factual conflict
+        on threshold or data.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/subject_variability_handling
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+  SanghaviJozwik2020.V4-pls:
+    common:
+      dataset: Sanghavi2020
+      benchmark_version: 2
+      benchmark_version_description: '2 (all three variants; raised from 1 on 2026-01-13
+        in commit 0af14b46 after the r^2/ceiling normalization change #2169)'
+      date_added: 2020-09-22 (migrated 2024-01-04)
+      citation: Sanghavi et al. 2020, OSF data
+      citation_description: No dataset paper; Sanghavi, S., Jozwik, K. M. & DiCarlo,
+        J. J. (2020), OSF data record osf.io/FHY36 (DOI 10.17605/OSF.IO/FHY36). Stimuli
+        are BOLD5000 images per the loader; the BibTeX comment (Rust & DiCarlo 2012)
+        does not match
+      doi: 10.17605/OSF.IO/FHY36 (OSF data)
+      benchmark_type: neural
+      data_public: 'no'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: 'no'
+      data_normalized_description: No. Responses are mean firing rates per time window,
+        averaged over repetitions; no z-scoring in packaging or benchmark; PLS fit
+        with scale=False. Normalizer images are used only to filter electrodes
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4/IT site recordings for 4916 BOLD5000 images; 25-component PLS prediction,
+        no paper.
+      summary_description: Electrode recordings from V4 and IT sites were packaged
+        by Brain-Score for 4916 BOLD5000 images; no dataset paper describes the animals
+        or recording setup. Each image was shown 37 times, and each site's firing
+        rate is averaged from 70 to 170 ms after image onset. A 25-component PLS regression
+        maps model features to each site, fit on 90% of images and tested on the remaining
+        10%. The score is the median held-out correlation, squared and divided by
+        the sites' split-half reliability.
+      overall_confidence: low
+      stimulus_count: 4916
+    subjects:
+      species: Not stated
+      species_description: Not stated (no dataset paper)
+      number_of_subjects: Not stated (no dataset paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: Electrode-array electrophysiology (no paper)
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not fMRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      hemisphere: left
+      hemisphere_description: Left (from Brain-Score data packaging; no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+    response_processing:
+      time_window: 70–170 ms (no paper)
+      binning_sorting_normalization: Window mean of 10 ms bins; sorting Not stated
+      binning_sorting_normalization_description: Mean firing rate computed from 10
+        ms PSTH bins (-100 to 380 ms) within each window (from Brain-Score data packaging;
+        no dataset paper); spike detection/sorting Not stated (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: 8
+      presentation_duration: 100
+      presentation_duration_description: 100 ms (from Brain-Score data packaging;
+        no dataset paper)
+      repetitions_per_image: 37 (packaging; no paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '37'
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (4916 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.9630336
+        ceiling_value_description: 0.9630336 (expected test value, tolerance abs 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median site
+        ceiling_method_description: 'Split-half internal consistency over repetitions:
+          10 random half splits, each half averaged, Pearson r per site across images,
+          Spearman-Brown corrected (n=2), median over sites, mean over splits; computed
+          on the non-averaged assembly. Ceiled score = r^2 / ceiling'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        aggregation: Site median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Recording site (neuroid), correlated across
+          images
+        reliability_threshold: 'None (packaging: split-half < 0.7 removed)'
+        temporal: false
+        temporal_description: No (single 70-170 ms window)
+        ceiling_summary: Per-site split-half repeat reliability, corrected for halving;
+          median site over ten splits.
+        ceiling_summary_description: The repeats of each image are split at random
+          into two halves, each half is averaged, and the two halves are compared
+          across images for every site, with a correction for using only half the
+          data. The median site value, averaged over ten splits, is the ceiling; a
+          model's squared correlation is divided by it.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Region + consistency ≥ 0.7; 30 images dropped
+        unit_inclusion_criteria_description: At packaging, sites kept if split-half
+          Spearman-Brown internal consistency on the 25 normalizer images (70-170
+          ms), averaged over splits, is >= 0.7; then region selection (V4 or IT).
+          The last 30 images (5 grey, 25 normalizer) are excluded from the stimuli;
+          benchmark applies no further filter
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        session_structure_description: Not stated (no dataset paper); Sanghavi2020
+          packaging comment mentions sessions at repetition indices 0 and 25 having
+          one repetition each (kept)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Not stated
+        subject_variability_handling_brainscore: sites pooled
+      description:
+        what_limits_reliability: No dataset paper; site variability and finite repeats
+          limit it; ceilings about 0.86–0.97.
+        what_limits_reliability_description: No dataset paper, so the authors' view
+          is unknown. From the code, reliability depends on trial-to-trial variability
+          of each site and the finite number of repeats per image; weakly consistent
+          sites were already dropped at a 0.7 threshold, so stored ceilings are high
+          (about 0.86-0.97, IT lower than V4).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median site Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image, repeats averaged
+        stratification: None
+        train_test_overlap: none
+        train_test_overlap_description: No image overlap between train and test within
+          a split (same sites in both); test images can recur across the 10 independent
+          shuffle splits
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.17605/OSF.IO/FHY36
+        citation: No dataset paper; Sanghavi, S., Jozwik, K. M. & DiCarlo, J. J. (2020),
+          OSF data record osf.io/FHY36 (DOI 10.17605/OSF.IO/FHY36). Stimuli are BOLD5000
+          images per the loader; the BibTeX comment (Rust & DiCarlo 2012) does not
+          match
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked; -; n/a
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 36 High, 3 Medium, 19 Low of 58 applicable fields.
+
+        Set to Low (was High): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /recording
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/visual_degrees
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/presentation_duration
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/repetitions_per_image
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/fixation_requirement
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - plugin_metadata
+      note: 'Dissent: 4916 (BOLD5000 stimulus set; last 30 files (5 grey, 25 normalizer)
+        dropped) (from Brain-Score data packaging; no dataset paper) | Not stated
+        explicitly; all 4916 BOLD5000 images carry the repetition axis
+
+        Disagreement was: One answer gives Not stated; the other two give 4916.
+
+        Reasons: metadata.yaml only gives num_stimuli; sanghavi2020.py:19-21 notes
+        sessions with a single repetition and averaging uses skipna=True, so it is
+        not documented that every image has every repeat.; metadata.yaml:60 gives
+        4916 images, but no code or metadata says each image has all 37 repeats, and
+        repetition averaging skips NaNs (neural_common.py:379); I am revising my earlier
+        answer.; metadata.yaml:60 gives 4916 images, and nothing in sanghavijozwik2020.py
+        or the tests says whether every image was repeated; skipna averaging allows
+        gaps.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/subject_variability_handling
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+  SanghaviJozwik2020.IT-pls:
+    common:
+      dataset: Sanghavi2020
+      benchmark_version: 2
+      benchmark_version_description: '2 (all three variants; raised from 1 on 2026-01-13
+        in commit 0af14b46 after the r^2/ceiling normalization change #2169)'
+      date_added: 2020-09-22 (migrated 2024-01-04)
+      citation: Sanghavi et al. 2020, OSF data
+      citation_description: No dataset paper; Sanghavi, S., Jozwik, K. M. & DiCarlo,
+        J. J. (2020), OSF data record osf.io/FHY36 (DOI 10.17605/OSF.IO/FHY36). Stimuli
+        are BOLD5000 images per the loader; the BibTeX comment (Rust & DiCarlo 2012)
+        does not match
+      doi: 10.17605/OSF.IO/FHY36 (OSF data)
+      benchmark_type: neural
+      data_public: 'no'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: 'no'
+      data_normalized_description: No. Responses are mean firing rates per time window,
+        averaged over repetitions; no z-scoring in packaging or benchmark; PLS fit
+        with scale=False. Normalizer images are used only to filter electrodes
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4/IT site recordings for 4916 BOLD5000 images; 25-component PLS prediction,
+        no paper.
+      summary_description: Electrode recordings from V4 and IT sites were packaged
+        by Brain-Score for 4916 BOLD5000 images; no dataset paper describes the animals
+        or recording setup. Each image was shown 37 times, and each site's firing
+        rate is averaged from 70 to 170 ms after image onset. A 25-component PLS regression
+        maps model features to each site, fit on 90% of images and tested on the remaining
+        10%. The score is the median held-out correlation, squared and divided by
+        the sites' split-half reliability.
+      overall_confidence: low
+      stimulus_count: 4916
+    subjects:
+      species: Not stated
+      species_description: Not stated (no dataset paper)
+      number_of_subjects: Not stated (no dataset paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: Electrode-array electrophysiology (no paper)
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not fMRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      hemisphere: left
+      hemisphere_description: Left (from Brain-Score data packaging; no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+    response_processing:
+      time_window: 70–170 ms (no paper)
+      binning_sorting_normalization: Window mean of 10 ms bins; sorting Not stated
+      binning_sorting_normalization_description: Mean firing rate computed from 10
+        ms PSTH bins (-100 to 380 ms) within each window (from Brain-Score data packaging;
+        no dataset paper); spike detection/sorting Not stated (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: 8
+      presentation_duration: 100
+      presentation_duration_description: 100 ms (from Brain-Score data packaging;
+        no dataset paper)
+      repetitions_per_image: 37 (packaging; no paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '37'
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (4916 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.860352
+        ceiling_value_description: 0.860352 (expected test value, tolerance abs 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median site
+        ceiling_method_description: 'Split-half internal consistency over repetitions:
+          10 random half splits, each half averaged, Pearson r per site across images,
+          Spearman-Brown corrected (n=2), median over sites, mean over splits; computed
+          on the non-averaged assembly. Ceiled score = r^2 / ceiling'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        aggregation: Site median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Recording site (neuroid), correlated across
+          images
+        reliability_threshold: 'None (packaging: split-half < 0.7 removed)'
+        temporal: false
+        temporal_description: No (single 70-170 ms window)
+        ceiling_summary: Per-site split-half repeat reliability, corrected for halving;
+          median site over ten splits.
+        ceiling_summary_description: The repeats of each image are split at random
+          into two halves, each half is averaged, and the two halves are compared
+          across images for every site, with a correction for using only half the
+          data. The median site value, averaged over ten splits, is the ceiling; a
+          model's squared correlation is divided by it.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Region + consistency ≥ 0.7; 30 images dropped
+        unit_inclusion_criteria_description: At packaging, sites kept if split-half
+          Spearman-Brown internal consistency on the 25 normalizer images (70-170
+          ms), averaged over splits, is >= 0.7; then region selection (V4 or IT).
+          The last 30 images (5 grey, 25 normalizer) are excluded from the stimuli;
+          benchmark applies no further filter
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        session_structure_description: Not stated (no dataset paper); Sanghavi2020
+          packaging comment mentions sessions at repetition indices 0 and 25 having
+          one repetition each (kept)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Not stated
+        subject_variability_handling_brainscore: sites pooled
+      description:
+        what_limits_reliability: No dataset paper; site variability and finite repeats
+          limit it; ceilings about 0.86–0.97.
+        what_limits_reliability_description: No dataset paper, so the authors' view
+          is unknown. From the code, reliability depends on trial-to-trial variability
+          of each site and the finite number of repeats per image; weakly consistent
+          sites were already dropped at a 0.7 threshold, so stored ceilings are high
+          (about 0.86-0.97, IT lower than V4).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median site Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image, repeats averaged
+        stratification: None
+        train_test_overlap: none
+        train_test_overlap_description: No image overlap between train and test within
+          a split (same sites in both); test images can recur across the 10 independent
+          shuffle splits
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.17605/OSF.IO/FHY36
+        citation: No dataset paper; Sanghavi, S., Jozwik, K. M. & DiCarlo, J. J. (2020),
+          OSF data record osf.io/FHY36 (DOI 10.17605/OSF.IO/FHY36). Stimuli are BOLD5000
+          images per the loader; the BibTeX comment (Rust & DiCarlo 2012) does not
+          match
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked; -; n/a
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 36 High, 3 Medium, 19 Low of 58 applicable fields.
+
+        Set to Low (was High): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /recording
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/visual_degrees
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/presentation_duration
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/repetitions_per_image
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/fixation_requirement
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - plugin_metadata
+      note: 'Dissent: 4916 (BOLD5000 stimulus set; last 30 files (5 grey, 25 normalizer)
+        dropped) (from Brain-Score data packaging; no dataset paper) | Not stated
+        explicitly; all 4916 BOLD5000 images carry the repetition axis
+
+        Disagreement was: One answer gives Not stated; the other two give 4916.
+
+        Reasons: metadata.yaml only gives num_stimuli; sanghavi2020.py:19-21 notes
+        sessions with a single repetition and averaging uses skipna=True, so it is
+        not documented that every image has every repeat.; metadata.yaml:60 gives
+        4916 images, but no code or metadata says each image has all 37 repeats, and
+        repetition averaging skips NaNs (neural_common.py:379); I am revising my earlier
+        answer.; metadata.yaml:60 gives 4916 images, and nothing in sanghavijozwik2020.py
+        or the tests says whether every image was repeated; skipna averaging allows
+        gaps.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/subject_variability_handling
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+  SanghaviMurty2020.V4-pls:
+    common:
+      dataset: Sanghavi2020
+      benchmark_version: 2
+      benchmark_version_description: '2 (all three variants; raised from 1 on 2026-01-13
+        in commit 0af14b46 after the r^2/ceiling normalization change #2169)'
+      date_added: 2020-09-22 (migrated 2024-01-04)
+      citation: Sanghavi et al. 2020, OSF data
+      citation_description: No dataset paper; Sanghavi, S., Murty, N. A. R. & DiCarlo,
+        J. J. (2020), OSF data record osf.io/fchme (DOI 10.17605/OSF.IO/FCHME). Stimuli
+        are a 300-image natural set registered as Rust2012 per the loader; the BibTeX
+        comment (BOLD5000) does not match
+      doi: 10.17605/OSF.IO/FCHME (OSF data)
+      benchmark_type: neural
+      data_public: 'no'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: 'no'
+      data_normalized_description: No. Responses are mean firing rates per time window,
+        averaged over repetitions; no z-scoring in packaging or benchmark; PLS fit
+        with scale=False. Normalizer images are used only to filter electrodes
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4/IT site recordings for 300 natural images (Rust2012); 25-component
+        PLS, no paper.
+      summary_description: Electrode recordings from V4 and IT sites were packaged
+        by Brain-Score for 300 natural images (registered as the Rust2012 stimulus
+        set); no dataset paper describes the animals or recording setup. Each image
+        was shown 50 times, and each site's firing rate is averaged from 70 to 170
+        ms after image onset. A 25-component PLS regression maps model features to
+        each site, fit on 90% of images and tested on the remaining 10%. The score
+        is the median held-out correlation, squared and divided by the sites' split-half
+        reliability.
+      overall_confidence: low
+      stimulus_count: 300
+    subjects:
+      species: Not stated
+      species_description: Not stated (no dataset paper)
+      number_of_subjects: Not stated (no dataset paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: Electrode-array electrophysiology (no paper)
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not fMRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      hemisphere: left
+      hemisphere_description: Left (from Brain-Score data packaging; no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+    response_processing:
+      time_window: 70–170 ms (no paper)
+      binning_sorting_normalization: Window mean of 10 ms bins; sorting Not stated
+      binning_sorting_normalization_description: Mean firing rate computed from 10
+        ms PSTH bins (-100 to 380 ms) within each window (from Brain-Score data packaging;
+        no dataset paper); spike detection/sorting Not stated (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: 5
+      presentation_duration: 200
+      presentation_duration_description: 200 ms (from Brain-Score data packaging;
+        no dataset paper)
+      repetitions_per_image: 50 (packaging; no paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '50'
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (300 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.9666086
+        ceiling_value_description: 0.9666086 (expected test value, tolerance abs 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median site
+        ceiling_method_description: 'Split-half internal consistency over repetitions:
+          10 random half splits, each half averaged, Pearson r per site across images,
+          Spearman-Brown corrected (n=2), median over sites, mean over splits; computed
+          on the non-averaged assembly. Ceiled score = r^2 / ceiling'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        aggregation: Site median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Recording site (neuroid), correlated across
+          images
+        reliability_threshold: 'None (packaging: split-half < 0.7 removed)'
+        temporal: false
+        temporal_description: No (single 70-170 ms window)
+        ceiling_summary: Per-site split-half repeat reliability, corrected for halving;
+          median site over ten splits.
+        ceiling_summary_description: The repeats of each image are split at random
+          into two halves, each half is averaged, and the two halves are compared
+          across images for every site, with a correction for using only half the
+          data. The median site value, averaged over ten splits, is the ceiling; a
+          model's squared correlation is divided by it.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Region + split-half consistency ≥ 0.7
+        unit_inclusion_criteria_description: At packaging, electrodes kept if split-half
+          Spearman-Brown internal consistency on the separate normalizer image set
+          (70-170 ms window), averaged over splits, is >= 0.7; then selected by region
+          (V4 or IT). Benchmark applies no further filter
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        session_structure_description: Not stated (no dataset paper); Sanghavi2020
+          packaging comment mentions sessions at repetition indices 0 and 25 having
+          one repetition each (kept)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Not stated
+        subject_variability_handling_brainscore: sites pooled
+      description:
+        what_limits_reliability: No dataset paper; site variability and finite repeats
+          limit it; ceilings about 0.86–0.97.
+        what_limits_reliability_description: No dataset paper, so the authors' view
+          is unknown. From the code, reliability depends on trial-to-trial variability
+          of each site and the finite number of repeats per image; weakly consistent
+          sites were already dropped at a 0.7 threshold, so stored ceilings are high
+          (about 0.86-0.97, IT lower than V4).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median site Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image, repeats averaged
+        stratification: None
+        train_test_overlap: none
+        train_test_overlap_description: No image overlap between train and test within
+          a split (same sites in both); test images can recur across the 10 independent
+          shuffle splits
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.17605/OSF.IO/FCHME
+        citation: No dataset paper; Sanghavi, S., Murty, N. A. R. & DiCarlo, J. J.
+          (2020), OSF data record osf.io/fchme (DOI 10.17605/OSF.IO/FCHME). Stimuli
+          are a 300-image natural set registered as Rust2012 per the loader; the BibTeX
+          comment (BOLD5000) does not match
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked; -; n/a
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 36 High, 3 Medium, 19 Low of 58 applicable fields.
+
+        Set to Low (was High): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /recording
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/visual_degrees
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/presentation_duration
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/repetitions_per_image
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/fixation_requirement
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - plugin_metadata
+      note: 'Dissent: 300 ("nat300" images packaged as stimulus set "Rust2012"; BIBTEX
+        comment instead says BOLD5000, conflicting with registry) (from Brain-Score
+        data packaging; no  | Not stated explicitly; all 300 Rust2012/nat300 images
+        carry the repetition axis
+
+        Disagreement was: One answer gives Not stated; the other two give 300.
+
+        Reasons: metadata.yaml only gives num_stimuli; sanghavi2020.py:19-21 notes
+        sessions with a single repetition and averaging uses skipna=True, so it is
+        not documented that every image has every repeat.; metadata.yaml:116 gives
+        300 images, but no source says each image has all 50 repeats, and repetition
+        averaging skips NaNs (neural_common.py:379); I am revising my earlier answer.;
+        metadata.yaml:116 gives 300 images, and nothing in sanghavimurty2020.py says
+        whether every image was repeated; the stimulus set count alone does not establish
+        coverage.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - data_packaging
+      note: 'Note: One answer described aggregation as ''median over 10 splits averaged'';
+        code takes per-site consistency averaged over splits. Not a factual conflict
+        on threshold or data.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/subject_variability_handling
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+  SanghaviMurty2020.IT-pls:
+    common:
+      dataset: Sanghavi2020
+      benchmark_version: 2
+      benchmark_version_description: '2 (all three variants; raised from 1 on 2026-01-13
+        in commit 0af14b46 after the r^2/ceiling normalization change #2169)'
+      date_added: 2020-09-22 (migrated 2024-01-04)
+      citation: Sanghavi et al. 2020, OSF data
+      citation_description: No dataset paper; Sanghavi, S., Murty, N. A. R. & DiCarlo,
+        J. J. (2020), OSF data record osf.io/fchme (DOI 10.17605/OSF.IO/FCHME). Stimuli
+        are a 300-image natural set registered as Rust2012 per the loader; the BibTeX
+        comment (BOLD5000) does not match
+      doi: 10.17605/OSF.IO/FCHME (OSF data)
+      benchmark_type: neural
+      data_public: 'no'
+      data_access:
+        recorded_data: private
+        stimulus_set: not_stated
+        brainscore_copy: not_stated
+      data_normalized: 'no'
+      data_normalized_description: No. Responses are mean firing rates per time window,
+        averaged over repetitions; no z-scoring in packaging or benchmark; PLS fit
+        with scale=False. Normalizer images are used only to filter electrodes
+      metric_type: PLS, Pearson r, r²/ceiling
+      metric_reference: Yamins et al. 2014; Schrimpf et al. 2018
+      summary: V4/IT site recordings for 300 natural images (Rust2012); 25-component
+        PLS, no paper.
+      summary_description: Electrode recordings from V4 and IT sites were packaged
+        by Brain-Score for 300 natural images (registered as the Rust2012 stimulus
+        set); no dataset paper describes the animals or recording setup. Each image
+        was shown 50 times, and each site's firing rate is averaged from 70 to 170
+        ms after image onset. A 25-component PLS regression maps model features to
+        each site, fit on 90% of images and tested on the remaining 10%. The score
+        is the median held-out correlation, squared and divided by the sites' split-half
+        reliability.
+      overall_confidence: low
+      stimulus_count: 300
+    subjects:
+      species: Not stated
+      species_description: Not stated (no dataset paper)
+      number_of_subjects: Not stated (no dataset paper)
+      sex: Not stated (no paper)
+      age: Not stated (no paper)
+      awake_or_anesthetized: Not stated (no dataset paper)
+      task_during_recording: Not stated (no dataset paper)
+    recording:
+      modality: Electrode-array electrophysiology (no paper)
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not fMRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      hemisphere: left
+      hemisphere_description: Left (from Brain-Score data packaging; no dataset paper)
+      number_of_neurons_or_sites: Not stated (no dataset paper)
+    response_processing:
+      time_window: 70–170 ms (no paper)
+      binning_sorting_normalization: Window mean of 10 ms bins; sorting Not stated
+      binning_sorting_normalization_description: Mean firing rate computed from 10
+        ms PSTH bins (-100 to 380 ms) within each window (from Brain-Score data packaging;
+        no dataset paper); spike detection/sorting Not stated (no dataset paper)
+    stimulus_presentation:
+      visual_degrees: 5
+      presentation_duration: 200
+      presentation_duration_description: 200 ms (from Brain-Score data packaging;
+        no dataset paper)
+      repetitions_per_image: 50 (packaging; no paper)
+      fixation_requirement: Not stated (no dataset paper)
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: '50'
+        number_of_trials_total: Not stated (no dataset paper)
+        number_of_stimuli_with_repeats: Not stated (300 images in set)
+        number_of_trials_per_subject: Not stated (no dataset paper)
+      noise:
+        noise_ceiling_method: Not stated (no dataset paper)
+        paper_reported_reliability: Not stated (no dataset paper)
+        signal_to_noise_ratio: Not stated (no dataset paper)
+      ceiling:
+        ceiling_value: 0.875714
+        ceiling_value_description: 0.875714 (expected test value, tolerance abs 0.001)
+        ceiling_error: Runtime only (SEM, 10 splits)
+        ceiling_method: Split-half + Spearman-Brown, median site
+        ceiling_method_description: 'Split-half internal consistency over repetitions:
+          10 random half splits, each half averaged, Pearson r per site across images,
+          Spearman-Brown corrected (n=2), median over sites, mean over splits; computed
+          on the non-averaged assembly. Ceiled score = r^2 / ceiling'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        aggregation: Site median, mean of 10 splits
+        unit_of_reliability: unit
+        unit_of_reliability_description: Recording site (neuroid), correlated across
+          images
+        reliability_threshold: 'None (packaging: split-half < 0.7 removed)'
+        temporal: false
+        temporal_description: No (single 70-170 ms window)
+        ceiling_summary: Per-site split-half repeat reliability, corrected for halving;
+          median site over ten splits.
+        ceiling_summary_description: The repeats of each image are split at random
+          into two halves, each half is averaged, and the two halves are compared
+          across images for every site, with a correction for using only half the
+          data. The median site value, averaged over ten splits, is the ceiling; a
+          model's squared correlation is divided by it.
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: Region + split-half consistency ≥ 0.7
+        unit_inclusion_criteria_description: At packaging, electrodes kept if split-half
+          Spearman-Brown internal consistency on the separate normalizer image set
+          (70-170 ms window), averaged over splits, is >= 0.7; then selected by region
+          (V4 or IT). Benchmark applies no further filter
+        units_before_after_filtering: Not stated (no dataset paper)
+      session_structure:
+        session_structure: Not stated (no dataset paper)
+        session_structure_description: Not stated (no dataset paper); Sanghavi2020
+          packaging comment mentions sessions at repetition indices 0 and 25 having
+          one repetition each (kept)
+        drift_handling: Not stated (no dataset paper)
+        subject_variability_handling: Not stated
+        subject_variability_handling_brainscore: sites pooled
+      description:
+        what_limits_reliability: No dataset paper; site variability and finite repeats
+          limit it; ceilings about 0.86–0.97.
+        what_limits_reliability_description: No dataset paper, so the authors' view
+          is unknown. From the code, reliability depends on trial-to-trial variability
+          of each site and the finite number of repeats per image; weakly consistent
+          sites were already dropped at a 0.7 threshold, so stored ceilings are high
+          (about 0.86-0.97, IT lower than V4).
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: PLS regression
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median site Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: 10 shuffle splits, 90/10
+        split_unit: Image, repeats averaged
+        stratification: None
+        train_test_overlap: none
+        train_test_overlap_description: No image overlap between train and test within
+          a split (same sites in both); test images can recur across the 10 independent
+          shuffle splits
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.17605/OSF.IO/FCHME
+        citation: No dataset paper; Sanghavi, S., Murty, N. A. R. & DiCarlo, J. J.
+          (2020), OSF data record osf.io/fchme (DOI 10.17605/OSF.IO/FCHME). Stimuli
+          are a 300-image natural set registered as Rust2012 per the loader; the BibTeX
+          comment (BOLD5000) does not match
+      dataset_documentation:
+        kind: other
+        citation: Brain-Score code checked; -; n/a
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/sanghavi2020
+        citation: Data packaging
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, transformations, internal_consistency'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/sanghavi2020
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 36 High, 3 Medium, 19 Low of 58 applicable fields.
+
+        Set to Low (was High): the dataset paper was not accessible, and the brief
+        rates overall confidence Low in that case.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - plugin_metadata
+    - path: /recording
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_documentation
+    - path: /recording/number_of_neurons_or_sites
+      status: undocumented
+      sources:
+      - plugin_metadata
+    - path: /response_processing
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/visual_degrees
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation/presentation_duration
+      status: probable
+      sources:
+      - data_packaging
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/repetitions_per_image
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /stimulus_presentation/fixation_requirement
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability
+      status: verified
+      sources:
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+    - path: /reliability/repeats_and_coverage/repetitions_per_stimulus
+      status: probable
+      sources:
+      - benchmark_code
+      note: 'Capped at Medium: no dataset paper exists; value comes from Brain-Score
+        data packaging.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - benchmark_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_stimuli_with_repeats
+      status: undocumented
+      sources:
+      - plugin_metadata
+      note: 'Dissent: 300 ("nat300" images packaged as stimulus set "Rust2012"; BIBTEX
+        comment instead says BOLD5000, conflicting with registry) (from Brain-Score
+        data packaging; no  | Not stated explicitly; all 300 Rust2012/nat300 images
+        carry the repetition axis
+
+        Disagreement was: One answer gives Not stated; the other two give 300.
+
+        Reasons: metadata.yaml only gives num_stimuli; sanghavi2020.py:19-21 notes
+        sessions with a single repetition and averaging uses skipna=True, so it is
+        not documented that every image has every repeat.; metadata.yaml:116 gives
+        300 images, but no source says each image has all 50 repeats, and repetition
+        averaging skips NaNs (neural_common.py:379); I am revising my earlier answer.;
+        metadata.yaml:116 gives 300 images, and nothing in sanghavimurty2020.py says
+        whether every image was repeated; the stimulus set count alone does not establish
+        coverage.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_documentation
+      - data_packaging
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - metric_code
+    - path: /reliability/unit_inclusion_and_stability/unit_inclusion_criteria
+      status: verified
+      sources:
+      - data_packaging
+      note: 'Note: One answer described aggregation as ''median over 10 splits averaged'';
+        code takes per-site consistency averaged over splits. Not a factual conflict
+        on threshold or data.'
+    - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/session_structure
+      status: undocumented
+      sources:
+      - data_packaging
+    - path: /reliability/session_structure/drift_handling
+      status: undocumented
+      sources:
+      - dataset_documentation
+    - path: /reliability/session_structure/subject_variability_handling
+      status: undocumented
+      sources:
+      - benchmark_code
+    - path: /evaluation
+      status: verified
+      sources:
+      - benchmark_code
+      - metric_code
+      - brainscore_code

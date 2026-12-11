@@ -1,64 +1,727 @@
+schema_version: '2.0'
+domain: vision
 benchmarks:
-
-  MajajHong2015public.IT-reverse_pls:
-    stimulus_set:
-      num_stimuli: 2560
-      datatype: image
-      stimuli_subtype: null
-      total_size_mb: 2.1
-      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/majajhong2015
-      extra_notes: null
-
-    data:
-      benchmark_type: neural
-      task: null
-      region: IT
-      hemisphere: L
-      num_recording_sites: null
-      duration_ms: null
-      species: macaque
-      datatype: spike_rate
-      num_subjects: null
-      pre_processing: trial-averaged responses (per benchmark definition)
-      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/majajhong2015
-      extra_notes: Reverse benchmark implemented in brainscore_vision/benchmarks/muzellec2026
-      data_publicly_available: true
-
-    metric:
-      type: reverse_pls
-      reference: null
-      public: true
-      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-      extra_notes: Neural-to-model reverse predictivity using PLS regression
-
-
   MajajHong2015public.V4-reverse_pls:
-    stimulus_set:
-      num_stimuli: 2560
-      datatype: image
-      stimuli_subtype: null
-      total_size_mb: 2.1
-      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/majajhong2015
-      extra_notes: null
-
-    data:
+    common:
+      dataset: MajajHong2015
+      benchmark_version: 4
+      date_added: '2026-03-02'
+      citation: Majaj et al. 2015, J Neurosci (data)
+      citation_description: 'Data: Majaj NJ, Hong H, Solomon EA, DiCarlo JJ (2015).
+        Simple learned weighted sums of inferior temporal neuronal firing rates accurately
+        predict human core object recognition performance. J Neurosci 35(39):13402-13418.
+        The reverse benchmark''s BIBTEX cites the metric paper, Muzellec & Kar (bioRxiv
+        2025; Nat Mach Intell 2026)'
+      doi: 10.1523/JNEUROSCI.5181-14.2015
       benchmark_type: neural
-      task: null
-      region: V4
-      hemisphere: L
-      num_recording_sites: null
-      duration_ms: null
+      data_public: 'yes'
+      data_public_description: 'Yes (public split: hvm-public, variations 0 and 3,
+        low and medium variation; loads MajajHong2015.public)'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: public
+      data_normalized: unclear
+      data_normalized_description: 'No further normalization in Brain-Score: the benchmark
+        only selects the region and averages repetitions, and PLS uses scale=False.
+        Paper: each site''s response was background (blank) subtracted and divided
+        by its per-day SD. The code does not say whether the packaged assembly carries
+        this normalization.'
+      metric_type: 'Reverse PLS, Pearson r (paper: ridge)'
+      metric_reference: Muzellec & Kar 2026 (Nat Mach Intell)
+      summary: Utah-array V4/IT spiking in two macaques viewing 64 rendered objects;
+        PLS prediction.
+      summary_description: Two adult rhesus monkeys held their gaze on a central dot
+        while chronically implanted multielectrode (Utah) arrays recorded mostly multiunit
+        spiking in visual areas V4 and IT. They viewed thousands of grayscale renderings
+        of 64 objects from 8 categories, shown at varied position, size and pose on
+        random natural backgrounds, each flashed for 100 ms many times (typically
+        about 50). Responses were averaged over repeats to give one value per site
+        per image. In Brain-Score a model sees the same images and a cross-validated
+        linear (PLS) mapping is fit from model features to each site, or for the reverse
+        variants from the sites to the model's units; the score is how well held-out
+        images are predicted, relative to how repeatable the neural data are.
+      overall_confidence: high
+      stimulus_count: 2560
+    subjects:
       species: macaque
-      datatype: spike_rate
-      num_subjects: null
-      pre_processing: trial-averaged responses (per benchmark definition)
-      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/data/majajhong2015
-      extra_notes: Reverse benchmark implemented in brainscore_vision/benchmarks/muzellec2026
-      data_publicly_available: true
+      species_description: Rhesus macaque (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 monkeys (M1, M2); Brain-Score pools both
+      sex: All male
+      age: Not stated (adult)
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake (alert, head-fixed)
+      task_during_recording: Passive fixation RSVP, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 96-electrode Utah array electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: v4
+      hemisphere: left
+      number_of_neurons_or_sites: 128
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: 'Paper: 128 V4 sites; Brain-Score 88
+        expected (same filtered public assembly; count not asserted)'
+      number_of_neurons_or_sites_brainscore: 88 expected
+    response_processing:
+      time_window: 70–170 ms
+      time_window_brainscore: packaged single bin
+      binning_sorting_normalization: Window counts, 3× RMS MUA, per-day SD
+      binning_sorting_normalization_description: 'No spike sorting for main data:
+        multiunit threshold crossings (3x RMS of baseline voltage, threshold set once
+        per session on a blank/gray screen); band-pass 250 Hz-7.5 kHz, sampled at
+        30 kHz; spike counts in window, blank response subtracted, divided by per-day
+        SD'
+    stimulus_presentation:
+      visual_degrees: 8
+      presentation_duration: 100
+      presentation_duration_description: 100 ms on, 100 ms blank; 5-10 images per
+        fixation trial
+      repetitions_per_image: ≥ 28, typically ~50
+      repetitions_per_image_brainscore: '50'
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a central 0.25 deg red square
+        within a +/-1 to +/-2.5 deg window; trial started after 160 ms of fixation
+        and fixation held through the RSVP sequence'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: ~50 typical (min 28)
+        number_of_trials_total: ~250,000 per site
+        number_of_stimuli_with_repeats: 5760 images
+        number_of_stimuli_with_repeats_brainscore: 3200 public
+        number_of_trials_per_subject: Not stated
+      noise:
+        noise_ceiling_method: Not stated (behavioral ceiling only)
+        noise_ceiling_method_description: 'No neural noise ceiling reported by the
+          authors. Their ceiling was behavioral: human-to-human consistency with Spearman-Brown
+          extrapolation, used to bound the linking hypotheses. Neural stability was
+          checked by same-day vs across-day resampling.'
+        paper_reported_reliability: Not stated (d' stability r = 0.908 IT, 0.923 V4)
+        paper_reported_reliability_description: 'No per-site neural split-half reliability
+          reported. Stability check: d'' patterns predicted from same-day vs across-day
+          trial samples correlated r = 0.908 +/- 0.016 (IT) and 0.923 +/- 0.016 (V4)'
+        signal_to_noise_ratio: 'Not stated for MUA (SUA: SNR ≥ 3.5)'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SD/√n splits)
+        ceiling_method: Image-wise split-half + Spearman-Brown
+        ceiling_method_description: 'SplitHalfPredictorConsistency on the unaveraged
+          neural data: 10 splits (rng seed 0); for each image its unique repetitions
+          are randomly halved and each half averaged (images with <2 repetitions skipped;
+          split set to NaN if <10 images kept); Pearson r per site across images,
+          Spearman-Brown corrected; nanmedian over sites, nanmean over splits. It
+          is neural reliability only, although model units are the prediction target
+          (paper treats models as noise-free)'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        number_of_splits_description: 10 (rng seed 0)
+        aggregation: Site NaN-median, split NaN-mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per recording site (neuroid), summarized
+          by median
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-site split-half neural reliability divides the reverse
+          score; model noise not modelled.
+        ceiling_summary_description: 'The ceiling measures how repeatable the monkey
+          recordings are: for each image the repeats are split in two, each half averaged,
+          the halves correlated per site and adjusted to full length, and the median
+          site over ten random splits is used. The reverse score (squared correlation
+          over model units) is divided by this neural value, even though the neural
+          data are the predictors here; model noise is not modelled.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 296 most driven of 576, minus 40 bad sites
+        unit_inclusion_criteria_description: 'Paper: 296 most visually driven of 576
+          electrodes, drive = cross-validated mean of top-10% image responses (d''
+          vs blank) on an independent ~795-image set (min 350). Brain-Score also removes
+          40 hard-coded erroneous sites (Tito_L_P_*)'
+        units_before_after_filtering: '296 → 256 units (paper: 576 → 296)'
+      session_structure:
+        session_structure: Many daily sessions, pooled; counts differ
+        session_structure_description: 'Responses collected piecemeal over many daily
+          sessions and pooled; each trial a 5-10 image RSVP sequence; threshold set
+          once per session. Paper gives differing day counts: 68 d (M1) and 65 d (M2)
+          in Methods, ~45 d (M1 43, M2 47) in the stability section, ~30 d per animal
+          in Results'
+        drift_handling: Per-day blank subtraction, SD
+        drift_handling_brainscore: none
+        subject_variability_handling: Monkeys pooled, no per-subject fit
+      description:
+        what_limits_reliability: Multiunit signals over many days; as few as 28 repeats;
+          weak V4 responses.
+        what_limits_reliability_description: Signals are mostly multiunit and were
+          gathered over many days on fixed arrays, so the neurons picked up by an
+          electrode may change between sessions. Repeat counts vary by image (as few
+          as 28), two animals are pooled, and cluttered high-variation images give
+          weaker responses, especially in V4. V4 also has fewer sites in Brain-Score
+          after flagged sites were dropped.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: 'PLS, neural → model (paper: ridge)'
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median model-unit Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: '10 stratified splits, 90/10 (paper: CV)'
+        split_unit: Image, repeats averaged
+        stratification: By object_name
+        train_test_overlap: none
+        train_test_overlap_description: 'None: train and test images are disjoint
+          within each split (same sites in both; stratified so all objects appear
+          in train and test; shuffle splits may reuse images across different splits)'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1523/JNEUROSCI.5181-14.2015
+        citation: 'Data: Majaj NJ, Hong H, Solomon EA, DiCarlo JJ (2015). Simple learned
+          weighted sums of inferior temporal neuronal firing rates accurately predict
+          human core object recognition performance. J Neurosci 35(39):13402-13418.
+          The reverse benchmark''s BIBTEX cites the metric paper, Muzellec & Kar (bioRxiv
+          2025; Nat Mach Intell 2026)'
+      paper_muzellec2026:
+        kind: paper
+        citation: Muzellec 2026
+      dataset_documentation:
+        kind: other
+        citation: transformations.py
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/muzellec2026
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data
+        citation: 'Data packaging: majajhong2015, li2026'
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, predictor_consistency, internal_consistency,
+          transformations'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/muzellec2026
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - paper_muzellec2026
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/citation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer adds the Muzellec & Kar metric citation; compatible.
+        Code BIBTEX gives the 2025 bioRxiv version.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - paper_muzellec2026
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated | Not stated
 
-    metric:
-      type: reverse_pls
-      reference: null
-      public: true
-      brainscore_link: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics/regression_correlation
-      extra_notes: Neural-to-model reverse predictivity using PLS regression
+        Disagreement was: Two answers say no total trial count is reported; one gives
+        ~250,000 image presentations per site.
+
+        Reasons: The paper Results text (just before the p.13410 footer) says each
+        image was shown at least 28 (typically >47) times per site, about 250,000
+        visual stimulus tests per site.; Results p.13409 of Majaj et al. 2015 says
+        each image was shown at least 28 (typically >47) times per site, about 250,000
+        visual stimulus tests per site, so a per-site total is stated.; Majaj et al.
+        2015 Results (paper text line ~863) says each image was shown at least 28
+        (typically >47) times per site, about 250,000 visual stimulus tests at each
+        site.
+
+        Cross-check note: ~250,000 visual stimulus tests per site (5760 images x at
+        least 28, typically >47, repeats); no grand total across sites is stated.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Note: Labels differ (Not stated / N/A / behavioral ceiling) but all three
+        say there is no neural noise ceiling.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/ceiling/aggregation
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer cites the internal_consistency code and says plain median/mean;
+        same aggregation, but the reverse ceiling actually uses nanmedian/nanmean
+        in predictor_consistency/ceiling.py.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - paper_muzellec2026
+      - dataset_documentation
+      - benchmark_code
+      - metric_code
+      - brainscore_code
+  MajajHong2015public.IT-reverse_pls:
+    common:
+      dataset: MajajHong2015
+      benchmark_version: 4
+      date_added: '2026-03-02'
+      citation: Majaj et al. 2015, J Neurosci (data)
+      citation_description: 'Data: Majaj NJ, Hong H, Solomon EA, DiCarlo JJ (2015).
+        Simple learned weighted sums of inferior temporal neuronal firing rates accurately
+        predict human core object recognition performance. J Neurosci 35(39):13402-13418.
+        The reverse benchmark''s BIBTEX cites the metric paper, Muzellec & Kar (bioRxiv
+        2025; Nat Mach Intell 2026)'
+      doi: 10.1523/JNEUROSCI.5181-14.2015
+      benchmark_type: neural
+      data_public: 'yes'
+      data_public_description: 'Yes (public split: hvm-public, variations 0 and 3,
+        low and medium variation; loads MajajHong2015.public)'
+      data_access:
+        recorded_data: public
+        stimulus_set: not_stated
+        brainscore_copy: public
+      data_normalized: unclear
+      data_normalized_description: 'No further normalization in Brain-Score: the benchmark
+        only selects the region and averages repetitions, and PLS uses scale=False.
+        Paper: each site''s response was background (blank) subtracted and divided
+        by its per-day SD. The code does not say whether the packaged assembly carries
+        this normalization.'
+      metric_type: 'Reverse PLS, Pearson r (paper: ridge)'
+      metric_reference: Muzellec & Kar 2026 (Nat Mach Intell)
+      summary: Utah-array V4/IT spiking in two macaques viewing 64 rendered objects;
+        PLS prediction.
+      summary_description: Two adult rhesus monkeys held their gaze on a central dot
+        while chronically implanted multielectrode (Utah) arrays recorded mostly multiunit
+        spiking in visual areas V4 and IT. They viewed thousands of grayscale renderings
+        of 64 objects from 8 categories, shown at varied position, size and pose on
+        random natural backgrounds, each flashed for 100 ms many times (typically
+        about 50). Responses were averaged over repeats to give one value per site
+        per image. In Brain-Score a model sees the same images and a cross-validated
+        linear (PLS) mapping is fit from model features to each site, or for the reverse
+        variants from the sites to the model's units; the score is how well held-out
+        images are predicted, relative to how repeatable the neural data are.
+      overall_confidence: high
+      stimulus_count: 2560
+    subjects:
+      species: macaque
+      species_description: Rhesus macaque (Macaca mulatta)
+      number_of_subjects: 2
+      number_of_subjects_description: 2 monkeys (M1, M2); Brain-Score pools both
+      sex: All male
+      age: Not stated (adult)
+      awake_or_anesthetized: awake
+      awake_or_anesthetized_description: Awake (alert, head-fixed)
+      task_during_recording: Passive fixation RSVP, juice reward
+      task_during_recording_tags:
+      - passive-viewing
+      - fixation
+      - reward
+    recording:
+      modality: 96-electrode Utah array electrophysiology
+      field_strength: N/A (electrophysiology)
+      field_strength_description: N/A (electrophysiology, not MRI)
+      tr: N/A (electrophysiology)
+      tr_description: N/A (electrophysiology, not fMRI)
+      brain_region: it
+      brain_region_description: IT (PIT+CIT+AIT)
+      hemisphere: left
+      number_of_neurons_or_sites: 168
+      number_of_neurons_or_sites_unit: units
+      number_of_neurons_or_sites_description: 168 IT sites (same filtered public assembly;
+        count not asserted)
+    response_processing:
+      time_window: 70–170 ms
+      time_window_brainscore: packaged single bin
+      binning_sorting_normalization: Window counts, 3× RMS MUA, per-day SD
+      binning_sorting_normalization_description: 'No spike sorting for main data:
+        multiunit threshold crossings (3x RMS of baseline voltage, threshold set once
+        per session on a blank/gray screen); band-pass 250 Hz-7.5 kHz, sampled at
+        30 kHz; spike counts in window, blank response subtracted, divided by per-day
+        SD'
+    stimulus_presentation:
+      visual_degrees: 8
+      presentation_duration: 100
+      presentation_duration_description: 100 ms on, 100 ms blank; 5-10 images per
+        fixation trial
+      repetitions_per_image: ≥ 28, typically ~50
+      repetitions_per_image_brainscore: '50'
+      fixation_requirement: true
+      fixation_requirement_description: 'Yes: fixate a central 0.25 deg red square
+        within a +/-1 to +/-2.5 deg window; trial started after 160 ms of fixation
+        and fixation held through the RSVP sequence'
+    reliability:
+      repeats_and_coverage:
+        repetitions_per_stimulus: ~50 typical (min 28)
+        number_of_trials_total: ~250,000 per site
+        number_of_stimuli_with_repeats: 5760 images
+        number_of_stimuli_with_repeats_brainscore: 3200 public
+        number_of_trials_per_subject: Not stated
+      noise:
+        noise_ceiling_method: Not stated (behavioral ceiling only)
+        noise_ceiling_method_description: 'No neural noise ceiling reported by the
+          authors. Their ceiling was behavioral: human-to-human consistency with Spearman-Brown
+          extrapolation, used to bound the linking hypotheses. Neural stability was
+          checked by same-day vs across-day resampling.'
+        paper_reported_reliability: Not stated (d' stability r = 0.908 IT, 0.923 V4)
+        paper_reported_reliability_description: 'No per-site neural split-half reliability
+          reported. Stability check: d'' patterns predicted from same-day vs across-day
+          trial samples correlated r = 0.908 +/- 0.016 (IT) and 0.923 +/- 0.016 (V4)'
+        signal_to_noise_ratio: 'Not stated for MUA (SUA: SNR ≥ 3.5)'
+      ceiling:
+        ceiling_value: Runtime only
+        ceiling_value_description: Not stated (computed at runtime)
+        ceiling_error: Runtime only (SD/√n splits)
+        ceiling_method: Image-wise split-half + Spearman-Brown
+        ceiling_method_description: 'SplitHalfPredictorConsistency on the unaveraged
+          neural data: 10 splits (rng seed 0); for each image its unique repetitions
+          are randomly halved and each half averaged (images with <2 repetitions skipped;
+          split set to NaN if <10 images kept); Pearson r per site across images,
+          Spearman-Brown corrected; nanmedian over sites, nanmean over splits. It
+          is neural reliability only, although model units are the prediction target
+          (paper treats models as noise-free)'
+        consistency_metric: Pearson r per site, split halves
+        correction: spearman_brown
+        correction_description: 'Spearman-Brown, n=2: 2r/(1+r)'
+        number_of_splits: 10
+        number_of_splits_description: 10 (rng seed 0)
+        aggregation: Site NaN-median, split NaN-mean
+        unit_of_reliability: unit
+        unit_of_reliability_description: Per recording site (neuroid), summarized
+          by median
+        reliability_threshold: None
+        temporal: false
+        temporal_description: No (single time bin)
+        ceiling_summary: Per-site split-half neural reliability divides the reverse
+          score; model noise not modelled.
+        ceiling_summary_description: 'The ceiling measures how repeatable the monkey
+          recordings are: for each image the repeats are split in two, each half averaged,
+          the halves correlated per site and adjusted to full length, and the median
+          site over ten random splits is used. The reverse score (squared correlation
+          over model units) is divided by this neural value, even though the neural
+          data are the predictors here; model noise is not modelled.'
+      unit_inclusion_and_stability:
+        unit_inclusion_criteria: 296 most driven of 576, minus 40 bad sites
+        unit_inclusion_criteria_description: 'Paper: 296 most visually driven of 576
+          electrodes, drive = cross-validated mean of top-10% image responses (d''
+          vs blank) on an independent ~795-image set (min 350). Brain-Score also removes
+          40 hard-coded erroneous sites (Tito_L_P_*)'
+        units_before_after_filtering: '296 → 256 units (paper: 576 → 296)'
+      session_structure:
+        session_structure: Many daily sessions, pooled; counts differ
+        session_structure_description: 'Responses collected piecemeal over many daily
+          sessions and pooled; each trial a 5-10 image RSVP sequence; threshold set
+          once per session. Paper gives differing day counts: 68 d (M1) and 65 d (M2)
+          in Methods, ~45 d (M1 43, M2 47) in the stability section, ~30 d per animal
+          in Results'
+        drift_handling: Per-day blank subtraction, SD
+        drift_handling_brainscore: none
+        subject_variability_handling: Monkeys pooled, no per-subject fit
+      description:
+        what_limits_reliability: Multiunit signals over many days; as few as 28 repeats;
+          weak V4 responses.
+        what_limits_reliability_description: Signals are mostly multiunit and were
+          gathered over many days on fixed arrays, so the neurons picked up by an
+          electrode may change between sessions. Repeat counts vary by image (as few
+          as 28), two animals are pooled, and cluttered high-variation images give
+          weaker responses, especially in V4. V4 also has fewer sites in Brain-Score
+          after flagged sites were dropped.
+    evaluation:
+      mapping_and_comparison:
+        mapping_method: 'PLS, neural → model (paper: ridge)'
+        mapping_hyperparameters: PLS, 25 components, scale=False
+        comparison_metric: Median model-unit Pearson r, r²/ceiling
+      data_splits:
+        cross_validation: '10 stratified splits, 90/10 (paper: CV)'
+        split_unit: Image, repeats averaged
+        stratification: By object_name
+        train_test_overlap: none
+        train_test_overlap_description: 'None: train and test images are disjoint
+          within each split (same sites in both; stratified so all objects appear
+          in train and test; shuffle splits may reuse images across different splits)'
+    sources:
+      dataset_paper:
+        kind: paper
+        url: https://doi.org/10.1523/JNEUROSCI.5181-14.2015
+        citation: 'Data: Majaj NJ, Hong H, Solomon EA, DiCarlo JJ (2015). Simple learned
+          weighted sums of inferior temporal neuronal firing rates accurately predict
+          human core object recognition performance. J Neurosci 35(39):13402-13418.
+          The reverse benchmark''s BIBTEX cites the metric paper, Muzellec & Kar (bioRxiv
+          2025; Nat Mach Intell 2026)'
+      paper_muzellec2026:
+        kind: paper
+        citation: Muzellec 2026
+      dataset_documentation:
+        kind: other
+        citation: transformations.py
+      benchmark_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/benchmarks/muzellec2026
+        citation: Benchmark plugin code
+      data_packaging:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/data
+        citation: 'Data packaging: majajhong2015, li2026'
+      metric_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision/metrics
+        citation: 'Metric code: regression_correlation, predictor_consistency, internal_consistency,
+          transformations'
+      brainscore_code:
+        kind: other
+        url: https://github.com/brain-score/vision/tree/master/brainscore_vision
+        citation: Shared Brain-Score helper code
+      plugin_metadata:
+        kind: unreviewed
+        citation: Existing plugin metadata; primary sources need review.
+      repository_history:
+        kind: other
+        url: https://github.com/brain-score/vision/commits/master/brainscore_vision/benchmarks/muzellec2026
+        citation: Commit history of the plugin
+      curation_workbook:
+        kind: unreviewed
+        citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+    assertions:
+    - path: /common
+      status: verified
+      sources:
+      - dataset_paper
+      - paper_muzellec2026
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - plugin_metadata
+      - repository_history
+    - path: /common/dataset
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/citation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      note: 'Note: One answer adds the Muzellec & Kar metric citation; compatible.
+        Code BIBTEX gives the 2025 bioRxiv version.'
+    - path: /common/data_access
+      status: probable
+      sources:
+      - curation_workbook
+    - path: /common/overall_confidence
+      status: probable
+      sources:
+      - curation_workbook
+      note: 'Computed: 54 High, 0 Medium, 4 Low of 58 applicable fields.'
+    - path: /common/stimulus_count
+      status: probable
+      sources:
+      - plugin_metadata
+    - path: /subjects
+      status: verified
+      sources:
+      - dataset_paper
+    - path: /subjects/age
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /recording
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+      - plugin_metadata
+    - path: /recording/field_strength
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /recording/tr
+      status: probable
+      sources:
+      - dataset_paper
+    - path: /response_processing
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+      - data_packaging
+    - path: /stimulus_presentation
+      status: verified
+      sources:
+      - dataset_paper
+      - benchmark_code
+    - path: /reliability
+      status: verified
+      sources:
+      - dataset_paper
+      - paper_muzellec2026
+      - benchmark_code
+      - data_packaging
+      - metric_code
+      - brainscore_code
+      - plugin_metadata
+    - path: /reliability/repeats_and_coverage/number_of_trials_total
+      status: verified
+      sources:
+      - dataset_paper
+      note: 'Dissent: Not stated | Not stated
+
+        Disagreement was: Two answers say no total trial count is reported; one gives
+        ~250,000 image presentations per site.
+
+        Reasons: The paper Results text (just before the p.13410 footer) says each
+        image was shown at least 28 (typically >47) times per site, about 250,000
+        visual stimulus tests per site.; Results p.13409 of Majaj et al. 2015 says
+        each image was shown at least 28 (typically >47) times per site, about 250,000
+        visual stimulus tests per site, so a per-site total is stated.; Majaj et al.
+        2015 Results (paper text line ~863) says each image was shown at least 28
+        (typically >47) times per site, about 250,000 visual stimulus tests at each
+        site.
+
+        Cross-check note: ~250,000 visual stimulus tests per site (5760 images x at
+        least 28, typically >47, repeats); no grand total across sites is stated.'
+    - path: /reliability/repeats_and_coverage/number_of_trials_per_subject
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/noise_ceiling_method
+      status: undocumented
+      sources:
+      - dataset_paper
+      note: 'Note: Labels differ (Not stated / N/A / behavioral ceiling) but all three
+        say there is no neural noise ceiling.'
+    - path: /reliability/noise/paper_reported_reliability
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/noise/signal_to_noise_ratio
+      status: undocumented
+      sources:
+      - dataset_paper
+    - path: /reliability/ceiling/ceiling_value
+      status: uncertain
+      sources:
+      - benchmark_code
+    - path: /reliability/ceiling/ceiling_error
+      status: uncertain
+      sources:
+      - benchmark_code
+      - metric_code
+    - path: /reliability/ceiling/aggregation
+      status: verified
+      sources:
+      - metric_code
+      - brainscore_code
+      note: 'Note: One answer cites the internal_consistency code and says plain median/mean;
+        same aggregation, but the reverse ceiling actually uses nanmedian/nanmean
+        in predictor_consistency/ceiling.py.'
+    - path: /evaluation
+      status: verified
+      sources:
+      - paper_muzellec2026
+      - dataset_documentation
+      - benchmark_code
+      - metric_code
+      - brainscore_code

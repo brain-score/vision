@@ -93,7 +93,7 @@ class TestPreflightInRunScore:
         assert score.attrs['requested_outputs'] == ('neural:IT',)
         assert score.attrs['response'] == ()
         assert 'protocol' not in score.attrs
-        assert score.attrs['subject_identifier'] == 'test-model'
+        assert score.attrs['model_identifier'] == 'test-model'
         assert score.attrs['compatibility']['match'] == 'full'
         assert score.attrs['entry_point'] == 'brainscore_vision'
         # No session answered in this fake run; the plan and versions are still recorded.

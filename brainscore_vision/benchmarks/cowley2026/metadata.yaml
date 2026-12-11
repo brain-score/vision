@@ -54,7 +54,7 @@ benchmarks:
     recording:
       modality: 96-electrode Utah array electrophysiology
       field_strength: N/A (electrophysiology)
-      field_strength_description: N/A (electrophysiology, not MRI)
+      field_strength_description: N/A (electrophysiology)
       tr: N/A (electrophysiology)
       tr_description: N/A (electrophysiology, not fMRI)
       brain_region: v4
@@ -212,6 +212,9 @@ benchmarks:
       curation_workbook:
         kind: unreviewed
         citation: Brain-Score benchmark curation workbook, brainscore_benchmark_cards_compact_2026-11-24.xlsx
+      proposal_c6d6c59cf51b354a_other:
+        kind: other
+        url: https://www.mschrimpf.com
     assertions:
     - path: /common
       status: verified
@@ -278,6 +281,7 @@ benchmarks:
       status: probable
       sources:
       - dataset_paper
+      - proposal_c6d6c59cf51b354a_other
     - path: /recording/tr
       status: probable
       sources:

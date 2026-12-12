@@ -6,7 +6,7 @@ doi:[10.1073/pnas.1403112111](https://doi.org/10.1073/pnas.1403112111).
 
 The original HMO weights are lost. The paper built HMO from **random filters**, which it selected by
 hyperparameter search and boosting. The reproduction of that procedure is in the `hmo_yamins2014` plugin
-(`hmo_yamins2014_v7`, `hmo_yamins2014_v5`). This model is a contrast point, and is **not** a reproduction
+(`hmo_yamins2014_v14`, `hmo_yamins2014_v15`). This model is a contrast point, and is **not** a reproduction
 of the paper's method:
 
 - **Same per-layer operations as HMO, in order:** convolution, then threshold/saturation (clamp at 0, no
@@ -25,8 +25,8 @@ of the paper's method:
 Layer commitment (explicit, per the paper's mapping): `layer1` -> V1, `layer2` -> V2, `layer3` -> V4,
 `layer4` (top) -> IT. 8 visual degrees.
 
-Measured: Brain-Score MajajHong2015public IT-pls 0.226, V4-pls 0.325. For comparison, `hmo_yamins2014_v5` gets
-0.272 / 0.388 and `hmo_yamins2014_v7` 0.220 / 0.360.
+Measured: Brain-Score MajajHong2015public IT-pls 0.226, V4-pls 0.325. For comparison, `hmo_yamins2014_v14` gets
+0.376 / 0.388 and `hmo_yamins2014_v15` 0.376 / 0.360.
 
 Weights: `weights.pth`, a plain `state_dict` of 15,368,021 bytes with sha1
 `73b6d8c0f1bfa8925fc23a0caf1ee5d9340c305a`. It is loaded with `load_weight_file` from

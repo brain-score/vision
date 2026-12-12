@@ -4,15 +4,15 @@ The original HMO weights / hyperparameters were never released and are lost. The
 we re-implemented the Hierarchical Modular Optimization procedure (TPE hyperparameter search over random-filter
 L-N-P networks of depth 1-3, AdaBoost selection of 10 components per round, 3 rounds of error-reweighting, a boosted
 second level on top), ran it on a re-rendered screening set, and saved the selected networks as a JSON spec
-(hyperparameters + RNG seeds of the random filters). Nothing is trained by gradient descent and there are no weight
-files: the network is rebuilt deterministically from ``specs/<identifier>.json`` (numpy RandomState per layer).
-See README.md in this directory for the procedure, all guesses and the measured scores.
+(hyperparameters + RNG seeds of the random filters + frozen per-channel normalisation statistics). Nothing is
+trained by gradient descent and there are no weight files: the network is rebuilt deterministically from
+``specs/<identifier>.json`` (numpy RandomState per layer). See README.md for the procedure, all guesses and scores.
 
 Layers (named nn.Identity taps on HMOMixture):
   layer1: 1st-layer outputs of all level-1 components, spatially aligned + concatenated      -> V1
   layer2: 2nd-layer outputs of the level-1 components with depth >= 2, aligned + concatenated -> V2
-  layer3: level-1 mixture output (30 components, 27 x 27), the input to the top layer        -> V4
-  layer4: level-2 (top) mixture output (30 single-layer components, 5 x 5)                    -> IT
+  layer3: level-1 mixture output (30 components, 27 x 27), before the level-1 z-score         -> V4
+  layer4: top mixture output (30 single-layer components, 5 x 5), after the top z-score       -> IT
 as in the paper (Fig. 2: top layer -> IT, penultimate layer 3 -> V4).
 """
 import functools
@@ -36,8 +36,8 @@ BIBTEX = """@article{yamins2014performance,
 # one spec per registered identifier; dropping a model = removing its line here, its registry line in
 # __init__.py, specs/<identifier>.json and region_layer_map/<identifier>.json
 SPECS = {
-    'hmo_yamins2014_v7': 'hmo_yamins2014_v7.json',  # most procedure-faithful reproduction
-    'hmo_yamins2014_v5': 'hmo_yamins2014_v5.json',  # best-scoring reproduction (guessed level-1 thresholds)
+    'hmo_yamins2014_v14': 'hmo_yamins2014_v14.json',  # v5's level 1, HvM-selected top
+    'hmo_yamins2014_v15': 'hmo_yamins2014_v15.json',  # most faithful level 1 (v7's), HvM-selected top
 }
 SPEC_DIR = os.path.join(os.path.dirname(__file__), 'specs')
 

@@ -63,3 +63,13 @@ def test_activations(identifier, stimuli):
     # layer3: level-1 channels x 27 x 27
     level1_channels = sum(c['layers'][-1]['fbcorr']['n_filters'] for c in spec['levels'][0]['components'])
     assert (assembly['layer'].values == 'layer3').sum() == level1_channels * 27 * 27
+
+
+@pytest.mark.parametrize('identifier', IDENTIFIERS)
+def test_frozen_zscores_loaded(identifier):
+    """Both levels carry frozen per-channel z-score statistics (level 1: input to the top; top: the IT read-out)."""
+    net = build_mixture(os.path.join(SPEC_DIR, SPECS[identifier]))
+    for level in (net.levels[0], net.levels[-1]):
+        assert level.out_norm
+        assert level.norm_mean.shape == level.norm_std.shape == (1, level.out_channels, 1, 1)
+        assert (level.norm_std > 0).all()

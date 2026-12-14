@@ -8,8 +8,9 @@ For dataset, ROIs, splits, ceilings, and scoring see [METHODS.md](METHODS.md). F
 
 ```python
 from brainscore_vision import _run_score
+
 score = _run_score("alexnet", "Zerbe2026_fmri_persubject.IT-tau-ridgecv")
-print(float(score.values))   # ceiled per-voxel correlation, averaged across 5 subjects
+print(float(score.values))  # ceiled per-voxel correlation, averaged across 5 subjects
 ```
 
 If this fails with `FileNotFoundError` on `~/laion-fmri/stimuli/...`, do the stimulus setup below — stimuli are gated by the dataset's Data Use Agreement.
@@ -49,12 +50,15 @@ Non-headline variants — fixed-alpha ridge, `cluster_k5` CV, per-OOD-category s
 
 ```python
 from brainscore_vision.benchmarks.laion_fmri.benchmark import (
-    LAIONfMRI, LAIONfMRIRSA, LAIONfMRIClusterCV,
+    LAIONfMRI,
+    LAIONfMRIRSA,
+    LAIONfMRIClusterCV,
 )
+
 LAIONfMRI("IT", "tau", metric_type="ridge")  # fixed alpha=1, faster
-LAIONfMRIClusterCV("V4")                      # 5-fold CLIP-cluster CV, shared pool
-LAIONfMRI("IT", "ood_gabor")                  # one OOD category
-LAIONfMRI("IT_full", "tau")                   # V4 ∪ IT region alias
+LAIONfMRIClusterCV("V4")  # 5-fold CLIP-cluster CV, shared pool
+LAIONfMRI("IT", "ood_gabor")  # one OOD category
+LAIONfMRI("IT_full", "tau")  # V4 ∪ IT region alias
 ```
 
 ## Score interpretation

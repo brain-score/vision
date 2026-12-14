@@ -1,4 +1,5 @@
 from brainscore_vision import metric_registry
+
 from .metric import ConfusionSimilarity, TasksConsistency
 
 BIBTEX = """@article {Maniquet2024.04.02.587669,
@@ -13,7 +14,5 @@ BIBTEX = """@article {Maniquet2024.04.02.587669,
         journal = {bioRxiv}
 }"""
 
-metric_registry['confusion_similarity'] = ConfusionSimilarity
-metric_registry['tasks_consistency'] = TasksConsistency
-
-
+metric_registry["confusion_similarity"] = ConfusionSimilarity
+metric_registry["tasks_consistency"] = TasksConsistency

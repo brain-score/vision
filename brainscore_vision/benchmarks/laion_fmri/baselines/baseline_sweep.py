@@ -21,7 +21,6 @@ sweep finishes even when a single config errors.
 
 from __future__ import annotations
 
-import os
 import sys
 import time
 import traceback
@@ -29,9 +28,8 @@ from pathlib import Path
 
 import pandas as pd
 
-
 REGIONS = ["V1", "V2", "V4", "IT"]
-SPLITS = ["tau", "ood"]                      # cluster_k5 demoted to API-only
+SPLITS = ["tau", "ood"]  # cluster_k5 demoted to API-only
 FAMILIES = ["LAION_fMRI", "LAION_fMRI_persubject"]
 MODELS = [
     # smaller baselines
@@ -48,10 +46,9 @@ MODELS = [
 ]
 
 # 20 headline benchmarks: 16 ridge + 4 shared RSA
-BENCHMARKS = (
-    [f"{fam}.{r}-{s}-ridge" for fam in FAMILIES for r in REGIONS for s in SPLITS]
-    + [f"LAION_fMRI.{r}-rdm-pearson" for r in REGIONS]
-)
+BENCHMARKS = [
+    f"{fam}.{r}-{s}-ridge" for fam in FAMILIES for r in REGIONS for s in SPLITS
+] + [f"LAION_fMRI.{r}-rdm-pearson" for r in REGIONS]
 
 # CSVs land next to this script so the published baseline lives with the code.
 OUT_DIR = Path(__file__).parent
@@ -88,7 +85,9 @@ def run_one(model_id: str, bench_id: str, idx: int = 0, total: int = 0) -> None:
         dt = time.time() - t0
         center = float(s.values)
         raw = float(s.attrs["raw"].values) if "raw" in s.attrs else float("nan")
-        ceiling = float(s.attrs["ceiling"].values) if "ceiling" in s.attrs else float("nan")
+        ceiling = (
+            float(s.attrs["ceiling"].values) if "ceiling" in s.attrs else float("nan")
+        )
         err = ""
         print(f"{tag}  score={center:+.4f}  ceil={ceiling:+.4f}  ({dt:.1f}s)")
     except Exception as e:
@@ -101,19 +100,29 @@ def run_one(model_id: str, bench_id: str, idx: int = 0, total: int = 0) -> None:
     family, after = bench_id.split(".", 1)
     region, rest = after.split("-", 1)
     split = rest.rsplit("-", 1)[0]
-    _append_row({
-        "model": model_id, "benchmark": bench_id,
-        "family": family, "region": region, "split": split,
-        "score": center, "raw_r": raw, "ceiling": ceiling,
-        "error": err, "seconds": round(dt, 1),
-    })
+    _append_row(
+        {
+            "model": model_id,
+            "benchmark": bench_id,
+            "family": family,
+            "region": region,
+            "split": split,
+            "score": center,
+            "raw_r": raw,
+            "ceiling": ceiling,
+            "error": err,
+            "seconds": round(dt, 1),
+        }
+    )
 
 
 def main() -> None:
     """Multi-cell sweep with in-process resume (kept for the original single-process use case)."""
     done = _resume_state()
     total = len(MODELS) * len(BENCHMARKS)
-    print(f"Sweep matrix: {len(MODELS)} models x {len(BENCHMARKS)} benchmarks = {total} cells")
+    print(
+        f"Sweep matrix: {len(MODELS)} models x {len(BENCHMARKS)} benchmarks = {total} cells"
+    )
     print(f"Already done: {len(done)} -> remaining: {total - len(done)}")
 
     overall_t0 = time.time()
@@ -127,7 +136,9 @@ def main() -> None:
     print(f"\nSweep complete in {elapsed:.1f} min.  Long CSV: {LONG_CSV}")
 
     df = pd.read_csv(LONG_CSV)
-    pivot = df.pivot_table(index=["family", "region", "split"], columns="model", values="score")
+    pivot = df.pivot_table(
+        index=["family", "region", "split"], columns="model", values="score"
+    )
     pivot = pivot.reindex(columns=MODELS)
     pivot.to_csv(PIVOT_CSV)
     print(f"Pivot:    {PIVOT_CSV}")

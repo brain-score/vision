@@ -1,16 +1,15 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Created on Fri Jun 21 23:15:17 2024
 
 @author: costantino_ai
 """
+
 from brainscore_core import Score
-from brainscore_vision.benchmarks import BenchmarkBase
+
+from brainscore_vision import load_dataset, load_metric, load_stimulus_set
 from brainscore_vision.benchmark_helpers.screen import place_on_screen
+from brainscore_vision.benchmarks import BenchmarkBase
 from brainscore_vision.model_interface import BrainModel
-from brainscore_vision import load_stimulus_set, load_metric, load_dataset
-from brainscore_vision.utils import LazyLoad
 
 BIBTEX = """@article {Maniquet2024.04.02.587669,
 	author = {Maniquet, Tim and de Beeck, Hans Op and Costantino, Andrea Ivan},
@@ -44,16 +43,16 @@ class _Maniquet2024ConfusionSimilarity(BenchmarkBase):
         Initializes the benchmark by setting up the necessary parameters.
         """
         # Initialize the metric for evaluating confusion similarity
-        self._metric = load_metric('confusion_similarity')
+        self._metric = load_metric("confusion_similarity")
 
         # Load training stimuli from the stimulus set registry
-        self._fitting_stimuli = load_stimulus_set('Maniquet2024-train')
+        self._fitting_stimuli = load_stimulus_set("Maniquet2024-train")
 
         # Load testing stimuli from the stimulus set registry
-        self._stimulus_set = load_stimulus_set('Maniquet2024-test')
+        self._stimulus_set = load_stimulus_set("Maniquet2024-test")
 
         # Load human behavioral data from the data registry
-        self._human_assembly = load_dataset('Maniquet2024')
+        self._human_assembly = load_dataset("Maniquet2024")
 
         # Set the visual degrees to which the human data was exposed
         self._visual_degrees = 8
@@ -62,10 +61,12 @@ class _Maniquet2024ConfusionSimilarity(BenchmarkBase):
         self._number_of_trials = 1
 
         # Call the parent class constructor to complete initialization
-        super(_Maniquet2024ConfusionSimilarity, self).__init__(
+        super().__init__(
             identifier="Maniquet2024-confusion_similarity",
-            version=1,
-            ceiling_func=lambda: Score(0.53526),  # use pre-computed from `self._metric._ceiling(self._human_assembly)`
+            version=2,
+            ceiling_func=lambda: Score(
+                0.83326
+            ),  # use pre-computed from `self._metric._ceiling(self._human_assembly)`
             parent="Maniquet2024",
             bibtex=BIBTEX,
         )
@@ -81,18 +82,24 @@ class _Maniquet2024ConfusionSimilarity(BenchmarkBase):
             float: The similarity score between the model and human data.
         """
         # Start the model on the task of predicting confusion probabilities
-        fitting_stimuli = place_on_screen(self._fitting_stimuli,
-                                          target_visual_degrees=candidate.visual_degrees(),
-                                          source_visual_degrees=self._visual_degrees)
+        fitting_stimuli = place_on_screen(
+            self._fitting_stimuli,
+            target_visual_degrees=candidate.visual_degrees(),
+            source_visual_degrees=self._visual_degrees,
+        )
         candidate.start_task(BrainModel.Task.probabilities, fitting_stimuli)
 
         # Prepare the stimulus set by placing it on a virtual screen at a scale appropriate for the model
-        stimulus_set = place_on_screen(self._stimulus_set,
-                                       target_visual_degrees=candidate.visual_degrees(),
-                                       source_visual_degrees=self._visual_degrees)
+        stimulus_set = place_on_screen(
+            self._stimulus_set,
+            target_visual_degrees=candidate.visual_degrees(),
+            source_visual_degrees=self._visual_degrees,
+        )
 
         # Model looks at the stimulus set and returns confusion probabilities
-        probabilities = candidate.look_at(stimulus_set, number_of_trials=self._number_of_trials)
+        probabilities = candidate.look_at(
+            stimulus_set, number_of_trials=self._number_of_trials
+        )
 
         # Compute the confusion similarity score between model probabilities and human assembly data
         raw_score = self._metric(probabilities, self._human_assembly)
@@ -124,16 +131,16 @@ class _Maniquet2024TasksConsistency(BenchmarkBase):
         up the parameters for the evaluation.
         """
         # Metric for evaluating the consistency of task performance
-        self._metric = load_metric('tasks_consistency')
+        self._metric = load_metric("tasks_consistency")
 
         # Load training stimuli from the stimulus set registry
-        self._fitting_stimuli = load_stimulus_set('Maniquet2024-train')
+        self._fitting_stimuli = load_stimulus_set("Maniquet2024-train")
 
         # Load testing stimuli from the stimulus set registry
-        self._stimulus_set = load_stimulus_set('Maniquet2024-test')
+        self._stimulus_set = load_stimulus_set("Maniquet2024-test")
 
         # Load human behavioral data from the data registry
-        self._human_assembly = load_dataset('Maniquet2024')
+        self._human_assembly = load_dataset("Maniquet2024")
 
         # Set the visual context to match human study conditions
         self._visual_degrees = 8
@@ -142,10 +149,12 @@ class _Maniquet2024TasksConsistency(BenchmarkBase):
         self._number_of_trials = 1
 
         # Initialize parent class with benchmark-specific metadata
-        super(_Maniquet2024TasksConsistency, self).__init__(
+        super().__init__(
             identifier="Maniquet2024-tasks_consistency",
             version=1,
-            ceiling_func=lambda: Score(0.99810),  # use pre-computed from `self._metric.ceiling(self._human_assembly)`
+            ceiling_func=lambda: Score(
+                0.99810
+            ),  # use pre-computed from `self._metric.ceiling(self._human_assembly)`
             parent="Maniquet2024",
             bibtex=BIBTEX,
         )

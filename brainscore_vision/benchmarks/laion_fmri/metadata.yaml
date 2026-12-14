@@ -124,11 +124,11 @@ benchmarks:
           square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
         ceiling_method: ncsnr noise ceiling, median voxel
-        ceiling_method_description: Per subject: median over the region's retained
-          (filtered) voxels of nc_12rep/100, i.e. the dataset's published ncsnr noise
+        ceiling_method_description: 'Per subject: median over the region''s retained
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
           ceiling, already on the explained-variance scale; benchmark ceiling = mean
           over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
-          overrides the loaded internal_consistency ceiler, which is unused.
+          overrides the loaded internal_consistency ceiler, which is unused.'
         consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half

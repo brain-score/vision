@@ -7,6 +7,7 @@ and tests the resulting measurements against primate `data <https://github.com/b
 This comparison is done by a :class:`~brainscore.metrics.Metric` which outputs a score of how well model and data match.
 This score is normalized with data ceilings and the benchmark returns this ceiled score.
 """
+import hashlib
 from abc import ABC
 
 from result_caching import store
@@ -92,6 +93,16 @@ class Benchmark(ABC):
         raise NotImplementedError()
 
 
+def _ceiling_key(identifier, version, scope: tuple) -> str:
+    """Fixed-length digest of (identifier, version, scope) for the stored ceiling.
+
+    The store turns each key value into a file name with ``str()`` and replaces
+    ``/`` with ``_``, so raw values can collide (``1`` and ``'1'``, ``'a/b'`` and
+    ``'a_b'``) or exceed the file name limit. ``repr`` keeps the types apart.
+    """
+    return hashlib.sha256(repr((identifier, version, scope)).encode()).hexdigest()[:16]
+
+
 class BenchmarkBase(Benchmark):
     """
     Helper class for implementing standard functions of the `Benchmark` interface.
@@ -116,12 +127,20 @@ class BenchmarkBase(Benchmark):
     def version(self):
         return self._version
 
+    # Part of the stored ceiling key, next to identifier and version. A wrapper
+    # that builds several children with one identifier (subjects, folds) gives
+    # each child a distinct scope: a tuple of parts, outermost first. A class
+    # attribute, so that a subclass that does not call ``__init__`` in the
+    # usual way still has the default.
+    _ceiling_scope = ()
+
     @property
     def ceiling(self):
-        return self._ceiling(identifier=self.identifier)
+        return self._ceiling(identifier=self.identifier, key=_ceiling_key(
+            self.identifier, self.version, tuple(self._ceiling_scope or ())))
 
     @store()
-    def _ceiling(self, identifier):
+    def _ceiling(self, identifier, key):
         return self._ceiling_func()
 
 

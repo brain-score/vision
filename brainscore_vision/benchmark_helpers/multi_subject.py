@@ -57,6 +57,18 @@ def _release(child) -> None:
                 pass
 
 
+def _scoped_child(wrapper, child, part: str):
+    """Give ``child`` its own stored-ceiling scope below ``wrapper``.
+
+    Children share the wrapper's identifier, so without a scope all of them and
+    the wrapper read one stored ceiling. The wrapper's own scope is the prefix,
+    so nested wrappers (folds of subjects) give one key per (fold, subject).
+    """
+    prefix = getattr(wrapper, "_ceiling_scope", None)
+    child._ceiling_scope = part if prefix is None else f"{prefix}+{part}"
+    return child
+
+
 def _child_raw_scalar(child_score) -> float:
     """Extract a scalar ``raw`` correlation from a child Score.
 
@@ -227,7 +239,7 @@ class KFoldNeuralBenchmark(BenchmarkBase):
         self._peak_aggregation = float(peak_aggregation)
 
         # Materialize one fold to extract region/bibtex/version metadata, then release.
-        sample = self._factory(0)
+        sample = self._fold(0)
         region = sample.region
         bibtex = getattr(sample, "bibtex", None)
         version = getattr(sample, "version", 1)
@@ -244,17 +256,20 @@ class KFoldNeuralBenchmark(BenchmarkBase):
         )
         self.region = region
 
+    def _fold(self, k: int):
+        return _scoped_child(self, self._factory(k), f"fold={k}")
+
     def preallocate_memory(self, candidate, raise_if_oom: bool = True):
         return _scaled_preallocate_memory(
             wrapper=self, candidate=candidate,
-            child_factory=lambda: self._factory(0),
+            child_factory=lambda: self._fold(0),
             raise_if_oom=raise_if_oom,
         )
 
     def _compute_ceiling(self) -> Score:
         values = np.empty(self._n_folds, dtype=np.float64)
         for k in range(self._n_folds):
-            child = self._factory(k)
+            child = self._fold(k)
             values[k] = float(child.ceiling.values)
             _release(child)
             del child
@@ -270,7 +285,7 @@ class KFoldNeuralBenchmark(BenchmarkBase):
         fold_ceilings = np.empty(self._n_folds, dtype=np.float64)
         fold_raws = np.empty(self._n_folds, dtype=np.float64)
         for k in range(self._n_folds):
-            child = self._factory(k)
+            child = self._fold(k)
             child_score = child(candidate)
             fold_scores.append(child_score)
             fold_ceilings[k] = float(child.ceiling.values)
@@ -340,7 +355,7 @@ class MultiSubjectNeuralBenchmark(BenchmarkBase):
 
         # Build one child to extract metadata, then release. Subsequent children
         # are instantiated on demand inside ceiling/__call__ and dropped after use.
-        sample = self._factory(self._subjects[0])
+        sample = self._subject(self._subjects[0])
         region = sample.region
         bibtex = getattr(sample, "bibtex", None)
         version = getattr(sample, "version", 1)
@@ -358,17 +373,20 @@ class MultiSubjectNeuralBenchmark(BenchmarkBase):
         )
         self.region = region
 
+    def _subject(self, sub_id: str):
+        return _scoped_child(self, self._factory(sub_id), f"subject={sub_id}")
+
     def preallocate_memory(self, candidate, raise_if_oom: bool = True):
         return _scaled_preallocate_memory(
             wrapper=self, candidate=candidate,
-            child_factory=lambda: self._factory(self._subjects[0]),
+            child_factory=lambda: self._subject(self._subjects[0]),
             raise_if_oom=raise_if_oom,
         )
 
     def _compute_ceiling(self) -> Score:
         values = np.empty(len(self._subjects), dtype=np.float64)
         for i, sub_id in enumerate(self._subjects):
-            child = self._factory(sub_id)
+            child = self._subject(sub_id)
             values[i] = float(child.ceiling.values)
             _release(child)
             del child
@@ -389,7 +407,7 @@ class MultiSubjectNeuralBenchmark(BenchmarkBase):
         ceil_values = np.empty(len(self._subjects), dtype=np.float64)
         raw_values = np.empty(len(self._subjects), dtype=np.float64)
         for i, sub_id in enumerate(self._subjects):
-            child = self._factory(sub_id)
+            child = self._subject(sub_id)
             child_score = child(candidate)
             per_subject_scores.append(child_score)
             ceil_values[i] = float(child.ceiling.values)

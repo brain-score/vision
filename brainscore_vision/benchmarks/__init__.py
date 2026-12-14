@@ -116,12 +116,18 @@ class BenchmarkBase(Benchmark):
     def version(self):
         return self._version
 
+    # Part of the stored ceiling key, next to identifier and version. A wrapper
+    # that builds several children with one identifier (subjects, folds) sets a
+    # distinct scope on each child. A class attribute, so that a subclass that
+    # does not call ``__init__`` in the usual way still has the default.
+    _ceiling_scope = None
+
     @property
     def ceiling(self):
-        return self._ceiling(identifier=self.identifier)
+        return self._ceiling(identifier=self.identifier, version=self.version, scope=self._ceiling_scope)
 
     @store()
-    def _ceiling(self, identifier):
+    def _ceiling(self, identifier, version, scope):
         return self._ceiling_func()
 
 

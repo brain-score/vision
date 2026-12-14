@@ -61,11 +61,12 @@ def _scoped_child(wrapper, child, part: str):
     """Give ``child`` its own stored-ceiling scope below ``wrapper``.
 
     Children share the wrapper's identifier, so without a scope all of them and
-    the wrapper read one stored ceiling. The wrapper's own scope is the prefix,
-    so nested wrappers (folds of subjects) give one key per (fold, subject).
+    the wrapper read one stored ceiling. The scope is a tuple with the wrapper's
+    own scope as its prefix, so nested wrappers (folds of subjects) give one key
+    per (fold, subject), and a part that holds a separator cannot collide.
     """
-    prefix = getattr(wrapper, "_ceiling_scope", None)
-    child._ceiling_scope = part if prefix is None else f"{prefix}+{part}"
+    prefix = tuple(getattr(wrapper, "_ceiling_scope", None) or ())
+    child._ceiling_scope = prefix + (part,)
     return child
 
 

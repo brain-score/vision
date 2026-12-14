@@ -157,7 +157,51 @@ def test_default_scope_keeps_one_entry_per_identifier_and_version(ceiling_cache)
     calls = Counter()
     first = _Stub(IDENTIFIER, 0.4, calls, key="first")
     second = _Stub(IDENTIFIER, 0.9, calls, key="second")
-    assert getattr(first, "_ceiling_scope", None) is None
+    assert not getattr(first, "_ceiling_scope", None)
     assert float(first.ceiling) == pytest.approx(0.4)
     assert float(second.ceiling) == pytest.approx(0.4)  # stored value, not recomputed
     assert calls == Counter({"first": 1})
+
+
+@pytest.mark.parametrize("versions", [("a/b", "a_b"), (1, "1"), (None, "None")])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_versions_that_print_alike_keep_own_ceilings(ceiling_cache, versions, reverse):
+    calls = Counter()
+    pairs = list(zip(versions, (0.3, 0.7)))
+    if reverse:
+        pairs.reverse()
+    for key, (version, value) in enumerate(pairs):
+        bench = _Stub(IDENTIFIER, value, calls, key=key, version=version)
+        assert float(bench.ceiling) == pytest.approx(value)
+    assert calls == Counter({0: 1, 1: 1})
+
+
+def test_long_version_is_stored(ceiling_cache):
+    calls = Counter()
+    version = "x" * 300
+    assert float(_Stub(IDENTIFIER, 0.6, calls, key=0, version=version).ceiling) == pytest.approx(0.6)
+    assert float(_Stub(IDENTIFIER, 0.6, calls, key=0, version=version).ceiling) == pytest.approx(0.6)
+    assert calls == Counter({0: 1})
+
+
+@pytest.mark.parametrize("subjects", [("a/b", "a_b"), ("a_b", "a/b")])
+def test_subject_ids_that_print_alike_keep_own_ceilings(ceiling_cache, subjects):
+    calls = Counter()
+    ceilings = dict(zip(subjects, (0.5, 0.9)))
+    bench = _multi_subject(calls, ceilings=ceilings)
+    ceiling = bench.ceiling
+    assert _values(ceiling.attrs["raw_subjects"]) == [0.5, 0.9]
+    assert float(ceiling) == pytest.approx(0.7)
+    for sub, value in ceilings.items():
+        assert float(bench._subject(sub).ceiling) == pytest.approx(value)
+    assert calls == Counter({(sub,): 1 for sub in subjects})
+
+
+def test_scope_parts_with_separator_do_not_collide(ceiling_cache):
+    calls = Counter()
+    joined = _Stub(IDENTIFIER, 0.3, calls, key="joined")
+    joined._ceiling_scope = ("fold=0+subject=a",)
+    parts = _Stub(IDENTIFIER, 0.8, calls, key="parts")
+    parts._ceiling_scope = ("fold=0", "subject=a")
+    assert float(joined.ceiling) == pytest.approx(0.3)
+    assert float(parts.ceiling) == pytest.approx(0.8)

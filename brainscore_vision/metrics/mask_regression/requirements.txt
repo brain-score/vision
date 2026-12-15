@@ -1,1 +1,2 @@
-tensorflow
+tensorflow>=2.20,<2.21
+ml_dtypes>=0.5.1,<0.6

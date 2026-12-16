@@ -1,6 +1,5 @@
-> **UMI v2 source candidate:** install this checkout with its pinned core using
-> `python -m pip install -r requirements-v2.txt -e .`, or install all four UMI
-> checkouts together. Candidate peer versions are not published on PyPI.
+> **Unified Model Interface:** this branch is installed together with `core`, `language` and `unified` from their
+> checkouts; see [the install page of unified](https://github.com/KartikP/brainscore-unified/blob/unified-model-interface-v2/docs/guides/install.md).
 
 [![Build Status](http://www.brain-score-jenkins.com:8080/job/vision/job/vision_unittests_daily/badge/icon)](http://www.brain-score-jenkins.com:8080/job/vision/job/vision_unittests_daily/)
 [![Documentation Status](https://readthedocs.org/projects/brain-score/badge/?version=latest)](https://brain-score.readthedocs.io/en/latest/?badge=latest)
@@ -34,7 +33,9 @@ To contribute, please [send in a pull request](https://github.com/brain-score/vi
 
 You will need Python = 3.11 and pip >= 18.1.
 
-`pip install brainscore-vision`
+`pip install brainscore-vision` installs the published Brain-Score 2.0 package from PyPI, not this branch.
+To install this checkout with the core that it pins, run `python -m pip install -r requirements-v2.txt -e .`
+in it.
 
 Test if the installation is successful by scoring a model on a public benchmark:
 

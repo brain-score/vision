@@ -2,6 +2,7 @@ from brainscore_vision.model_helpers.check_submission import check_models
 import functools
 import numpy as np
 import torch
+import transformers
 from transformers import YolosImageProcessor, YolosForObjectDetection
 from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from PIL import Image
@@ -32,7 +33,10 @@ def get_model_list():
 def get_model(name):
     assert name == 'yolos_tiny'
     image_size = 224  
-    processor = YolosImageProcessor.from_pretrained('hustvl/yolos-tiny')
+    # transformers 5 gives the name YolosImageProcessor to the torchvision processor and calls the PIL one,
+    # which gave the pixels before, YolosImageProcessorPil.
+    processor_class = getattr(transformers, 'YolosImageProcessorPil', YolosImageProcessor)
+    processor = processor_class.from_pretrained('hustvl/yolos-tiny')
     model = YolosForObjectDetection.from_pretrained('hustvl/yolos-tiny')
     preprocessing = functools.partial(load_preprocess_images, processor=processor, image_size=image_size)
     wrapper = Yolos_Tiny_PytorchWrapper(identifier=name, model=model, preprocessing=preprocessing)

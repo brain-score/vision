@@ -1,6 +1,7 @@
 from brainscore_vision.model_helpers.check_submission import check_models
 import functools
-from transformers import AutoFeatureExtractor, CvtForImageClassification
+import transformers
+from transformers import AutoFeatureExtractor, AutoImageProcessor, CvtForImageClassification
 from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from PIL import Image
 import numpy as np
@@ -15,7 +16,12 @@ def get_model(name):
     assert name == 'cvt_cvt-21-224-in1k_4_LucyV4'
     # https://huggingface.co/models?sort=downloads&search=cvt
     image_size = 224
-    processor = AutoFeatureExtractor.from_pretrained('microsoft/cvt-21')
+    # transformers 5 has no ConvNextFeatureExtractor, which AutoFeatureExtractor gives for this checkpoint;
+    # there the PIL image processor, its parent class, gives the same pixels.
+    if hasattr(transformers, 'ConvNextFeatureExtractor'):
+        processor = AutoFeatureExtractor.from_pretrained('microsoft/cvt-21')
+    else:
+        processor = AutoImageProcessor.from_pretrained('microsoft/cvt-21', use_fast=False)
     model = CvtForImageClassification.from_pretrained('microsoft/cvt-21')
     preprocessing = functools.partial(load_preprocess_images, processor=processor, image_size=image_size)
     wrapper = PytorchWrapper(identifier=name, model=model, preprocessing=preprocessing)

@@ -34,7 +34,9 @@ def get_model_list():
 def get_model(name):
     assert name == 'briaai_rmbg_1_4'
     image_size = 224  # Set the input size for the model
-    model = AutoModelForImageSegmentation.from_pretrained('briaai/rmbg-1.4', trust_remote_code=True)
+    # transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
+    model = AutoModelForImageSegmentation.from_pretrained('briaai/rmbg-1.4', trust_remote_code=True,
+                                                          dtype=torch.float32)
     preprocessing = functools.partial(load_preprocess_images, image_size=image_size)
     wrapper = briaa_rmbg_PytorchWrapper(identifier=name, model=model, preprocessing=preprocessing)
     wrapper.image_size = image_size

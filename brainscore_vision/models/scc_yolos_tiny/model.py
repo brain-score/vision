@@ -37,7 +37,8 @@ def get_model(name):
     # which gave the pixels before, YolosImageProcessorPil.
     processor_class = getattr(transformers, 'YolosImageProcessorPil', YolosImageProcessor)
     processor = processor_class.from_pretrained('hustvl/yolos-tiny')
-    model = YolosForObjectDetection.from_pretrained('hustvl/yolos-tiny')
+    # transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
+    model = YolosForObjectDetection.from_pretrained('hustvl/yolos-tiny', dtype=torch.float32)
     preprocessing = functools.partial(load_preprocess_images, processor=processor, image_size=image_size)
     wrapper = Yolos_Tiny_PytorchWrapper(identifier=name, model=model, preprocessing=preprocessing)
     wrapper.image_size = image_size

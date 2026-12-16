@@ -3,10 +3,12 @@ from brainscore_vision.model_helpers.activations.pytorch import load_preprocess_
 from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from brainscore_vision.model_helpers.check_submission import check_models
 from types import MethodType
+import torch
 from transformers import AutoModelForImageClassification
 
 
-model = AutoModelForImageClassification.from_pretrained("google/efficientnet-b7")
+# transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
+model = AutoModelForImageClassification.from_pretrained("google/efficientnet-b7", dtype=torch.float32)
 def get_model(name):
     """
     This method fetches an instance of a base model. The instance has to be callable and return a xarray object,

@@ -1,7 +1,8 @@
 import functools
 import numpy as np
 import torch
-from transformers import AutoModelForImageSegmentation
+from transformers import AutoModelForImageSegmentation, PreTrainedModel
+from transformers.dynamic_module_utils import get_class_from_dynamic_module
 from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from PIL import Image
 import torch.nn.functional as F
@@ -28,13 +29,33 @@ class briaa_rmbg_PytorchWrapper(PytorchWrapper):
         hook = layer.register_forward_hook(hook_function)
         return hook
 
+def with_post_init(model_class):
+    """A subclass of ``model_class`` whose instances run ``post_init`` where they lack ``all_tied_weights_keys``."""
+    class WithPostInit(model_class):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            if not hasattr(self, 'all_tied_weights_keys'):
+                self.post_init()
+
+    WithPostInit.__name__ = WithPostInit.__qualname__ = model_class.__name__
+    return WithPostInit
+
+
 def get_model_list():
     return ['briaai_rmbg_1_4']
 
 def get_model(name):
     assert name == 'briaai_rmbg_1_4'
     image_size = 224  # Set the input size for the model
-    model = AutoModelForImageSegmentation.from_pretrained('briaai/rmbg-1.4', trust_remote_code=True)
+    # transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
+    # transformers 5 also reads all_tied_weights_keys while it loads, which post_init sets
+    # (get_expanded_tied_weights_keys); BriaRMBG does not call post_init, so there a subclass calls it.
+    if hasattr(PreTrainedModel, 'get_expanded_tied_weights_keys'):
+        model_class = with_post_init(get_class_from_dynamic_module('briarmbg.BriaRMBG', 'briaai/rmbg-1.4'))
+        model = model_class.from_pretrained('briaai/rmbg-1.4', dtype=torch.float32)
+    else:
+        model = AutoModelForImageSegmentation.from_pretrained('briaai/rmbg-1.4', trust_remote_code=True,
+                                                              dtype=torch.float32)
     preprocessing = functools.partial(load_preprocess_images, image_size=image_size)
     wrapper = briaa_rmbg_PytorchWrapper(identifier=name, model=model, preprocessing=preprocessing)
     wrapper.image_size = image_size

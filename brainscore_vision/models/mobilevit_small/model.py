@@ -2,6 +2,7 @@ from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from brainscore_vision.model_helpers.activations.pytorch import load_images, load_preprocess_images
 from brainscore_vision.model_helpers.check_submission import check_models
 import ssl
+import torch
 from transformers import MobileViTForImageClassification
 import functools
 
@@ -13,7 +14,8 @@ Can be found on huggingface: https://huggingface.co/apple/mobilevit-small
 
 def get_model(name):
     assert name == 'mobilevit_small'
-    model = MobileViTForImageClassification.from_pretrained("apple/mobilevit-small")
+    # transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
+    model = MobileViTForImageClassification.from_pretrained("apple/mobilevit-small", dtype=torch.float32)
     preprocessing = functools.partial(load_preprocess_images, image_size=256)
     wrapper = PytorchWrapper(identifier='mobilevit_small', model=model,
                              preprocessing=preprocessing,

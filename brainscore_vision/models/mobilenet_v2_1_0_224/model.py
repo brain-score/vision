@@ -2,6 +2,7 @@ from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from brainscore_vision.model_helpers.activations.pytorch import load_images, load_preprocess_images
 from brainscore_vision.model_helpers.check_submission import check_models
 import ssl
+import torch
 from transformers import MobileNetV2ForImageClassification
 import functools
 
@@ -20,7 +21,8 @@ implementation.
 
 def get_model(name):
     assert name == 'mobilenet_v2_1_0_224'
-    model = MobileNetV2ForImageClassification.from_pretrained("Matthijs/mobilenet_v2_1.0_224")
+    # transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
+    model = MobileNetV2ForImageClassification.from_pretrained("Matthijs/mobilenet_v2_1.0_224", dtype=torch.float32)
 
     # this mobilenet was trained with 1001 classes where index 0 is the background class
     # (https://huggingface.co/docs/transformers/en/model_doc/mobilenet_v2)

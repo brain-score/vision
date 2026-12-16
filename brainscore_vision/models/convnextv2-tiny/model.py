@@ -17,8 +17,7 @@ def get_model(name):
     # https://huggingface.co/models?sort=downloads&search=cvt
     image_size = 224
     processor = AutoImageProcessor.from_pretrained("facebook/convnextv2-tiny-22k-224", use_fast=False)
-    # transformers 5 loads the dtype of the checkpoint by default; the scores use float32.
-    model = ConvNextV2ForImageClassification.from_pretrained("facebook/convnextv2-tiny-22k-224", dtype=torch.float32)
+    model = ConvNextV2ForImageClassification.from_pretrained("facebook/convnextv2-tiny-22k-224")
     print(model)
     preprocessing = functools.partial(load_preprocess_images, processor=processor, image_size=image_size)
     wrapper = PytorchWrapper(identifier=name, model=model, preprocessing=preprocessing)

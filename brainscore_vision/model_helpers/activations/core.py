@@ -6,6 +6,7 @@ from typing import Dict, Tuple, List, Union
 
 import functools
 import logging
+import weakref
 from collections import OrderedDict
 from collections.abc import Mapping
 from multiprocessing.pool import ThreadPool
@@ -749,6 +750,23 @@ class RowwiseMarkError(ValueError):
     """A preprocessing carries the rowwise mark, but two calls on the same batch give different values."""
 
 
+_PROBED = weakref.WeakSet()     # marked functions whose first-batch probe passed
+
+
+def _probed(function) -> bool:
+    try:
+        return function in _PROBED
+    except TypeError:       # not hashable
+        return False
+
+
+def _remember_probe(function):
+    try:
+        _PROBED.add(function)
+    except TypeError:       # no weak reference or not hashable: probed again at each use
+        pass
+
+
 def _rowwise(function) -> bool:
     """True when ``function`` carries the mark of a function without hidden state: its attribute
     ``__brainscore_rowwise__`` is the function itself. A partial, a wrapper or an override of a marked function has no
@@ -777,10 +795,14 @@ def _same_bits(first, second) -> bool:
 def _get_activations_batched(self, paths, layers, batch_size: int, require_variance: bool):
     """The present loop, with the preprocessing of the batches made in worker threads ahead of the network when the
     preprocessing carries the mark. With ``require_variance``, more than one trial or no mark, the present loop runs.
-    The first batch is prepared in this thread and in a worker: when the two differ, the mark is false, and
-    ``RowwiseMarkError`` is raised before the network runs. No fallback runs: the two calls can have changed the state
-    of the function, so a fallback could give other values than the function without the mark. No attribute of the
-    extractor changes, so a batch hook that reads the extractor or calls it again sees the extractor as it is."""
+    At the first use of a marked function, its first batch is prepared in this thread and in a worker: when the two
+    differ, the mark is false, and ``RowwiseMarkError`` is raised before the network runs. No fallback runs: the two
+    calls can have changed the state of the function, so a fallback could give other values than the function without
+    the mark. The check is a probe of the first batch of the first use, not a proof that the function has no state.
+    A function whose probe passed is not probed again, so a call of the same extractor from a batch hook (the corpus
+    pass of ``LayerPCA``, which turns its hook off for the time of that call) raises no error that the present loop
+    would not raise. No attribute of the extractor changes, so a batch hook that reads the extractor or calls it again
+    sees the extractor as it is."""
     prepare = self.preprocess
     batches = [paths[start:start + batch_size] for start in range(0, len(paths), batch_size)]
     if (require_variance or self._microsaccade_helper.number_of_trials != 1 or not batches
@@ -790,16 +812,20 @@ def _get_activations_batched(self, paths, layers, batch_size: int, require_varia
     def padded(batch):
         return prepare(self._pad(batch, batch_size)[0])
 
-    with Ahead(padded, batches[:1], workers=1) as check:
-        first = _without_stop(padded, batches[0])
-        if not _same_bits(first, check.next()):
-            raise RowwiseMarkError(
-                f"The preprocessing {getattr(prepare, '__qualname__', prepare)!r} carries the rowwise mark, but two "
-                f"calls on the first batch gave different values, so it has hidden state. Remove the mark from it.")
+    probe = not _probed(prepare)
+    if probe:
+        with Ahead(padded, batches[:1], workers=1) as check:
+            first = _without_stop(padded, batches[0])
+            if not _same_bits(first, check.next()):
+                raise RowwiseMarkError(
+                    f"The preprocessing {getattr(prepare, '__qualname__', prepare)!r} carries the rowwise mark, but two "
+                    f"calls on the first batch gave different values, so it has hidden state. Remove the mark from it.")
+        _remember_probe(prepare)
     layer_activations = None
-    with Ahead(padded, batches[1:]) as ready:
+    with Ahead(padded, batches[1:] if probe else batches) as ready:
         for index, batch_inputs in enumerate(tqdm(batches, unit_scale=batch_size, desc="activations")):
-            preprocessed_inputs, first = (first if index == 0 else ready.next()), None
+            preprocessed_inputs = first if probe and index == 0 else ready.next()
+            first = None
             inputs, num_padding = self._pad(batch_inputs, batch_size)
             preprocessed_inputs = self._microsaccade_helper.translate_images(
                 images=preprocessed_inputs, image_paths=inputs, trial_number=0, require_variance=False)

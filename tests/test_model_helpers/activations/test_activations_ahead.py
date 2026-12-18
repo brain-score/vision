@@ -211,3 +211,61 @@ def test_a_hook_that_calls_its_extractor_again(paths, monkeypatch):
     assert hooks_on == {False: True, True: True}
     assert values[True]['features'].shape == (PICTURES, 3)
     assert_same_bits(values[False], values[True])
+
+
+def nested_pca(preprocessing, monkeypatch):
+    """The case of the review: batch size 2, an identity network of width 5, ``LayerPCA`` with 3 components, outer
+    pictures a and b, corpus c, d and e."""
+    from brainscore_vision.model_helpers.activations import pca as vision_pca
+    monkeypatch.setenv('RESULTCACHING_DISABLE', '1')
+    monkeypatch.setattr(vision_pca, '_get_imagenet_val', lambda num_images: ['c', 'd', 'e'])
+    calls = []
+
+    def identity(inputs, layers):
+        calls.append(len(inputs))
+        return OrderedDict((layer, np.asarray(inputs, dtype=np.float64)) for layer in layers)
+    extractor = ActivationsExtractorHelper(get_activations=identity, preprocessing=preprocessing, batch_size=2)
+    layer_pca = vision_pca.LayerPCA(extractor, n_components=3)
+    layer_pca.handle = extractor.register_batch_activations_hook(layer_pca)
+
+    def hook_on():
+        return any(hook is layer_pca for hook in extractor._batch_activations_hooks.values())
+    return extractor, hook_on, calls
+
+
+def by_row(batch):
+    return np.array([[ord(path) * (column + 1) % 7 for column in range(5)] for path in batch], dtype=np.float64)
+
+
+def test_a_nested_call_after_a_passed_probe_raises_no_mark_error(monkeypatch):
+    @mark
+    def false_in_a_worker(batch):          # differs only in a worker, on a corpus batch
+        on_worker = threading.get_ident() != threading.main_thread().ident
+        return np.full((len(batch), 5), 1. if on_worker and batch[0] == 'c' else 0.)
+    extractor, hook_on, _ = nested_pca(false_in_a_worker, monkeypatch)
+    values = extractor._get_activations_batched(['a', 'b'], layers=['layer'], batch_size=2, require_variance=False)
+    assert hook_on()
+    assert values['layer'].shape == (2, 3)
+
+
+def test_a_nested_row_by_row_function_gives_the_values_without_the_mark(monkeypatch):
+    values = {}
+    for marked in (False, True):
+        function = mark(lambda batch: by_row(batch)) if marked else (lambda batch: by_row(batch))
+        extractor, hook_on, _ = nested_pca(function, monkeypatch)
+        values[marked] = extractor._get_activations_batched(['a', 'b'], layers=['layer'], batch_size=2,
+                                                            require_variance=False)
+        assert hook_on()
+    assert_same_bits(values[False], values[True])
+
+
+def test_a_direct_false_mark_raises_before_any_network_call(monkeypatch):
+    count = itertools.count(1)
+
+    @mark
+    def with_state(batch):
+        return by_row(batch) + next(count)
+    extractor, hook_on, calls = nested_pca(with_state, monkeypatch)
+    with pytest.raises(core.RowwiseMarkError):
+        extractor._get_activations_batched(['a', 'b'], layers=['layer'], batch_size=2, require_variance=False)
+    assert calls == [] and hook_on()

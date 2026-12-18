@@ -1,5 +1,6 @@
 """The picture loop prepares the batches ahead only for a marked preprocessing, and gives the values of the present
 loop bit for bit."""
+import dataclasses
 import functools
 import hashlib
 import inspect
@@ -269,3 +270,112 @@ def test_a_direct_false_mark_raises_before_any_network_call(monkeypatch):
     with pytest.raises(core.RowwiseMarkError):
         extractor._get_activations_batched(['a', 'b'], layers=['layer'], batch_size=2, require_variance=False)
     assert calls == [] and hook_on()
+
+
+def on_worker():
+    return threading.get_ident() != threading.main_thread().ident
+
+
+def codes(batch):
+    return np.array([[float(ord(path))] for path in batch])
+
+
+def identity_extractor(preprocessing):
+    def identity(inputs, layers):
+        return OrderedDict((layer, np.asarray(inputs, dtype=np.float64)) for layer in layers)
+    return ActivationsExtractorHelper(get_activations=identity, preprocessing=preprocessing, batch_size=2)
+
+
+def extract(extractor, paths):
+    return extractor._get_activations_batched(paths, layers=['layer'], batch_size=2, require_variance=False)
+
+
+@dataclasses.dataclass(unsafe_hash=True)
+class EqualWithOtherShift:
+    """Equal and of equal hash for any ``shift``; ``shift`` is added only in a worker."""
+    shift: int = dataclasses.field(compare=False)
+
+    def __call__(self, batch):
+        return codes(batch) + self.shift * on_worker()
+
+
+def test_an_equal_but_distinct_callable_is_probed():
+    first, second = mark(EqualWithOtherShift(0)), mark(EqualWithOtherShift(1))
+    assert first == second and hash(first) == hash(second)
+    extract(identity_extractor(first), ['a', 'b'])
+    with pytest.raises(core.RowwiseMarkError):
+        extract(identity_extractor(second), ['x', 'y'])
+
+
+@dataclasses.dataclass(unsafe_hash=True)
+class WithArray:
+    bias: np.ndarray = dataclasses.field(hash=False)
+
+    def __call__(self, batch):
+        return codes(batch) + self.bias
+
+
+def test_the_lookup_calls_no_equality_of_the_callable():
+    extract(identity_extractor(mark(WithArray(np.array([[1.], [2.]])))), ['a', 'b'])
+    second = WithArray(np.array([[3.], [4.]]))
+    expected = extract(identity_extractor(second), ['a', 'b'])
+    assert_same_bits(extract(identity_extractor(mark(second)), ['a', 'b']), expected)
+
+
+@dataclasses.dataclass
+class NotHashable:
+    """A plain dataclass: not hashable. With ``corpus_shift``, a worker adds it on a batch that starts with c."""
+    corpus_shift: float = 0.
+    main_calls: int = 0
+
+    def __call__(self, batch):
+        if not on_worker():
+            self.main_calls += 1
+        return codes(batch) + (self.corpus_shift if on_worker() and batch[0] == 'c' else 0.)
+
+
+def with_self_disabling_hook(extractor):
+    """A hook that turns itself off, calls its extractor on c and d one time, and turns itself on again."""
+    state = {'nested': None}
+
+    def hook(batch_activations):
+        if state['nested'] is None:
+            state['handle'].disable()
+            state['nested'] = extract(extractor, ['c', 'd'])['layer']
+            state['handle'].enable()
+        return OrderedDict((layer, values + state['nested'].sum()) for layer, values in batch_activations.items())
+    state['handle'] = extractor.register_batch_activations_hook(hook)
+    return lambda: any(registered is hook for registered in extractor._batch_activations_hooks.values())
+
+
+@pytest.mark.parametrize('corpus_shift', [0., 1.])
+def test_a_not_hashable_callable_is_not_probed_again_in_a_hook(corpus_shift):
+    preprocessing = NotHashable(corpus_shift)
+    with pytest.raises(TypeError):
+        hash(preprocessing)
+    extractor = identity_extractor(mark(preprocessing))
+    hook_on = with_self_disabling_hook(extractor)
+    values = extract(extractor, ['a', 'b'])
+    assert hook_on() and preprocessing.main_calls == 1      # the probe of the outer call only
+    if corpus_shift == 0.:
+        plain = identity_extractor(NotHashable())
+        with_self_disabling_hook(plain)
+        assert_same_bits(values, extract(plain, ['a', 'b']))
+
+
+class Slotted:
+    __slots__ = ('__brainscore_rowwise__', 'threads')
+
+    def __call__(self, batch):
+        self.threads.append(on_worker())
+        return codes(batch)
+
+
+def test_a_callable_without_weak_reference_takes_the_present_loop():
+    preprocessing = Slotted()
+    preprocessing.threads = []
+    preprocessing.__brainscore_rowwise__ = preprocessing
+    paths = ['a', 'b', 'c', 'd', 'e']
+    values = extract(identity_extractor(preprocessing), paths)
+    assert preprocessing.threads and not any(preprocessing.threads)
+    assert_same_bits(values, extract(identity_extractor(codes), paths))

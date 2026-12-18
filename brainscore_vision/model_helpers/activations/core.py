@@ -750,21 +750,26 @@ class RowwiseMarkError(ValueError):
     """A preprocessing carries the rowwise mark, but two calls on the same batch give different values."""
 
 
-_PROBED = weakref.WeakSet()     # marked functions whose first-batch probe passed
+# The marked callables whose first-batch probe passed, by identity as the mark: the key is ``id``, and an entry counts
+# only when its live value is the same object. So no ``__eq__`` or ``__hash__`` of a callable is called, and an object
+# that takes the ``id`` of a collected one is not taken for it.
+_PROBED = weakref.WeakValueDictionary()
 
 
 def _probed(function) -> bool:
-    try:
-        return function in _PROBED
-    except TypeError:       # not hashable
-        return False
+    return _PROBED.get(id(function)) is function
 
 
 def _remember_probe(function):
+    _PROBED[id(function)] = function
+
+
+def _weakly_referable(function) -> bool:
     try:
-        _PROBED.add(function)
-    except TypeError:       # no weak reference or not hashable: probed again at each use
-        pass
+        weakref.ref(function)
+    except TypeError:
+        return False
+    return True
 
 
 def _rowwise(function) -> bool:
@@ -794,19 +799,20 @@ def _same_bits(first, second) -> bool:
 
 def _get_activations_batched(self, paths, layers, batch_size: int, require_variance: bool):
     """The present loop, with the preprocessing of the batches made in worker threads ahead of the network when the
-    preprocessing carries the mark. With ``require_variance``, more than one trial or no mark, the present loop runs.
+    preprocessing carries the mark. With ``require_variance``, more than one trial, no mark, or a marked callable that
+    cannot have a weak reference (its probe could not be kept), the present loop runs.
     At the first use of a marked function, its first batch is prepared in this thread and in a worker: when the two
     differ, the mark is false, and ``RowwiseMarkError`` is raised before the network runs. No fallback runs: the two
     calls can have changed the state of the function, so a fallback could give other values than the function without
     the mark. The check is a probe of the first batch of the first use, not a proof that the function has no state.
-    A function whose probe passed is not probed again, so a call of the same extractor from a batch hook (the corpus
-    pass of ``LayerPCA``, which turns its hook off for the time of that call) raises no error that the present loop
-    would not raise. No attribute of the extractor changes, so a batch hook that reads the extractor or calls it again
+    A function whose probe passed (kept by identity) is not probed again, so a call of the same extractor from a batch
+    hook (the corpus pass of ``LayerPCA``, which turns its hook off for the time of that call) raises no error that the
+    present loop would not raise. No attribute of the extractor changes, so a batch hook that reads the extractor or calls it again
     sees the extractor as it is."""
     prepare = self.preprocess
     batches = [paths[start:start + batch_size] for start in range(0, len(paths), batch_size)]
     if (require_variance or self._microsaccade_helper.number_of_trials != 1 or not batches
-            or not _rowwise(prepare)):
+            or not _rowwise(prepare) or not _weakly_referable(prepare)):
         return _present_activations_batched(self, paths, layers, batch_size, require_variance)
 
     def padded(batch):

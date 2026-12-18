@@ -6,7 +6,9 @@ from typing import Dict, Tuple, List, Union
 
 import functools
 import logging
+import weakref
 from collections import OrderedDict
+from collections.abc import Mapping
 from multiprocessing.pool import ThreadPool
 
 import numpy as np
@@ -19,6 +21,7 @@ from brainscore_core.assembly_builder import (
 )
 from brainscore_core.supported_data_standards.brainio.assemblies import NeuroidAssembly, walk_coords
 from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
+from brainscore_vision.model_helpers.activations._ahead import Ahead, _without_stop
 from brainscore_vision.model_helpers.utils import fullname
 from brainscore_core.extraction_cache import (
     store_xarray, extraction_fingerprint, implementation_config, file_inputs,
@@ -736,3 +739,119 @@ def flatten(layer_output, return_index=False):
 
     index = cartesian_product_broadcasted(*[np.arange(s, dtype='int') for s in layer_output.shape[1:]])
     return flattened, index
+
+
+# The loop of the pictures is assigned after the class body: the store key of an extraction hashes the source text of the
+# class (``implementation_config`` of core), and this loop gives the values of the present loop, so the keys stay.
+_present_activations_batched = ActivationsExtractorHelper._get_activations_batched
+
+
+class RowwiseMarkError(ValueError):
+    """A preprocessing carries the rowwise mark, but two calls on the same batch give different values."""
+
+
+# The marked callables whose first-batch probe passed, by identity as the mark: the key is ``id``, and an entry counts
+# only when its live value is the same object. So no ``__eq__`` or ``__hash__`` of a callable is called, and an object
+# that takes the ``id`` of a collected one is not taken for it.
+_PROBED = weakref.WeakValueDictionary()
+
+
+def _probed(function) -> bool:
+    return _PROBED.get(id(function)) is function
+
+
+def _remember_probe(function):
+    _PROBED[id(function)] = function
+
+
+def _weakly_referable(function) -> bool:
+    try:
+        weakref.ref(function)
+    except TypeError:
+        return False
+    return True
+
+
+def _rowwise(function) -> bool:
+    """True when ``function`` carries the mark of a function without hidden state: its attribute
+    ``__brainscore_rowwise__`` is the function itself. A partial, a wrapper or an override of a marked function has no
+    mark."""
+    return getattr(function, '__brainscore_rowwise__', None) is function
+
+
+def _same_bits(first, second) -> bool:
+    """True when two prepared batches are equal bit for bit: arrays, tensors and strings, and lists, tuples and
+    mappings of them. A form that numpy cannot read counts as not equal."""
+    if type(first) is not type(second):
+        return False
+    if isinstance(first, (list, tuple)):
+        return len(first) == len(second) and all(map(_same_bits, first, second))
+    if isinstance(first, Mapping):
+        return first.keys() == second.keys() and all(_same_bits(first[key], second[key]) for key in first)
+    try:
+        first, second = np.asarray(first), np.asarray(second)
+    except Exception:
+        return False
+    if first.dtype != second.dtype or first.shape != second.shape or first.dtype.hasobject:
+        return False
+    return first.tobytes() == second.tobytes()
+
+
+def _get_activations_batched(self, paths, layers, batch_size: int, require_variance: bool):
+    """The present loop, with the preprocessing of the batches made in worker threads ahead of the network when the
+    preprocessing carries the mark. With ``require_variance``, more than one trial, no mark, or a marked callable that
+    cannot have a weak reference (its probe could not be kept), the present loop runs.
+    At the first use of a marked function, its first batch is prepared in this thread and in a worker: when the two
+    differ, the mark is false, and ``RowwiseMarkError`` is raised before the network runs. No fallback runs: the two
+    calls can have changed the state of the function, so a fallback could give other values than the function without
+    the mark. The check is a probe of the first batch of the first use, not a proof that the function has no state.
+    A function whose probe passed (kept by identity) is not probed again, so a call of the same extractor from a batch
+    hook (the corpus pass of ``LayerPCA``, which turns its hook off for the time of that call) raises no error that the
+    present loop would not raise. No attribute of the extractor changes, so a batch hook that reads the extractor or calls it again
+    sees the extractor as it is."""
+    prepare = self.preprocess
+    batches = [paths[start:start + batch_size] for start in range(0, len(paths), batch_size)]
+    if (require_variance or self._microsaccade_helper.number_of_trials != 1 or not batches
+            or not _rowwise(prepare) or not _weakly_referable(prepare)):
+        return _present_activations_batched(self, paths, layers, batch_size, require_variance)
+
+    def padded(batch):
+        return prepare(self._pad(batch, batch_size)[0])
+
+    probe = not _probed(prepare)
+    if probe:
+        with Ahead(padded, batches[:1], workers=1) as check:
+            first = _without_stop(padded, batches[0])
+            if not _same_bits(first, check.next()):
+                raise RowwiseMarkError(
+                    f"The preprocessing {getattr(prepare, '__qualname__', prepare)!r} carries the rowwise mark, but two "
+                    f"calls on the first batch gave different values, so it has hidden state. Remove the mark from it.")
+        _remember_probe(prepare)
+    layer_activations = None
+    with Ahead(padded, batches[1:] if probe else batches) as ready:
+        for index, batch_inputs in enumerate(tqdm(batches, unit_scale=batch_size, desc="activations")):
+            preprocessed_inputs = first if probe and index == 0 else ready.next()
+            first = None
+            inputs, num_padding = self._pad(batch_inputs, batch_size)
+            preprocessed_inputs = self._microsaccade_helper.translate_images(
+                images=preprocessed_inputs, image_paths=inputs, trial_number=0, require_variance=False)
+            activations = self.get_activations(preprocessed_inputs, layers)
+            assert isinstance(activations, OrderedDict)
+            activations = self._unpad(activations, num_padding)
+            batch_activations = OrderedDict(
+                (layer_name, np.concatenate([layer_output])) for layer_name, layer_output in activations.items())
+            for hook in self._batch_activations_hooks.copy().values():
+                batch_activations = hook(batch_activations)
+            if layer_activations is None:
+                layer_activations = OrderedDict(
+                    (layer_name, np.empty((len(paths),) + layer_output.shape[1:], dtype=layer_output.dtype))
+                    for layer_name, layer_output in batch_activations.items())
+            presentation_start = index * batch_size
+            presentation_end = presentation_start + batch_activations[layers[0]].shape[0]
+            for layer_name, layer_output in batch_activations.items():
+                layer_activations[layer_name][presentation_start:presentation_end] = layer_output
+    self._logger.debug("All batches written to preallocated arrays")
+    return layer_activations
+
+
+ActivationsExtractorHelper._get_activations_batched = _get_activations_batched

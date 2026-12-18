@@ -20,7 +20,7 @@ from brainscore_core.assembly_builder import (
 )
 from brainscore_core.supported_data_standards.brainio.assemblies import NeuroidAssembly, walk_coords
 from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
-from brainscore_vision.model_helpers.activations._ahead import Ahead
+from brainscore_vision.model_helpers.activations._ahead import Ahead, _without_stop
 from brainscore_vision.model_helpers.utils import fullname
 from brainscore_core.extraction_cache import (
     store_xarray, extraction_fingerprint, implementation_config, file_inputs,
@@ -791,7 +791,7 @@ def _get_activations_batched(self, paths, layers, batch_size: int, require_varia
         return prepare(self._pad(batch, batch_size)[0])
 
     with Ahead(padded, batches[:1], workers=1) as check:
-        first = padded(batches[0])
+        first = _without_stop(padded, batches[0])
         if not _same_bits(first, check.next()):
             raise RowwiseMarkError(
                 f"The preprocessing {getattr(prepare, '__qualname__', prepare)!r} carries the rowwise mark, but two "

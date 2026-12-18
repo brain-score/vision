@@ -146,6 +146,18 @@ def test_a_lost_mark_runs_the_present_loop(paths, lose):
     assert preprocessing.off_main_thread() == 0
 
 
+def test_a_stop_iteration_of_the_preprocessing_is_a_runtime_error(paths):
+    calls = []
+
+    @mark
+    def preprocessing(batch):
+        raise StopIteration('probe')
+    with pytest.raises(RuntimeError, match='StopIteration') as raised:
+        run(helper(preprocessing, calls=calls), paths)
+    assert isinstance(raised.value.__cause__, StopIteration)
+    assert calls == []
+
+
 def test_a_worker_error_is_raised_at_its_batch_with_its_type(paths):
     calls = []
     preprocessing = Preprocessing(fail_at=paths[9])      # batch 3

@@ -1,0 +1,5 @@
+{
+  "comment": "sha256 of inspect.getsource of each class, from the code before the picture loop moved after the class body (vision 3f13fa50). The store key of an extraction hashes this text; it must not change.",
+  "ActivationsExtractorHelper": "5f0f610c249eff0828f7cf3852b586146b5ac16b2fdb81d8f033929e14bec1e8",
+  "PytorchWrapper": "ad8eeba5cdd439f780cf7ad1bb77e3c3910e765ec61d7e8325f459b745cea9a4"
+}

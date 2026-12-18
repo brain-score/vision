@@ -20,7 +20,8 @@ class Ahead:
     """``prepare(item)`` of each item, in the order of ``items``, made in ``workers`` threads ahead of its use.
 
     At most ``workers + 1`` prepared items wait. ``next()`` gives the next prepared item. An error of ``prepare`` is
-    raised by the ``next()`` of its item, with its own type, after the items before it were given. ``next()`` after
+    raised by the ``next()`` of its item, with its own type, after the items before it were given; a ``StopIteration``
+    of ``prepare`` is raised as a ``RuntimeError`` from it, so that no loop takes it as its end. ``next()`` after
     the last item raises ``IndexError``, never ``StopIteration``. ``close()`` cancels the work that did not start and
     waits for the work that did. With ``workers=0`` each item is prepared by its ``next()``, in the calling thread.
     """
@@ -41,12 +42,12 @@ class Ahead:
         if self._pool is None:
             if not self._items:
                 raise IndexError('all prepared items are taken')
-            return self._prepare(self._items.popleft())
+            return _without_stop(self._prepare, self._items.popleft())
         if not self._waiting:
             raise IndexError('all prepared items are taken')
         waiting = self._waiting.popleft()
         try:
-            prepared = waiting.result()
+            prepared = _without_stop(waiting.result)
         except BaseException:
             self.close()
             raise
@@ -65,3 +66,10 @@ class Ahead:
 
     def __exit__(self, *exc_info):
         self.close()
+
+
+def _without_stop(function, *args):
+    try:
+        return function(*args)
+    except StopIteration as stop:
+        raise RuntimeError(f'the preparation of an item raised StopIteration: {stop!r}') from stop

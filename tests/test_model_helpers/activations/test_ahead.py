@@ -36,12 +36,17 @@ def test_error_at_its_item_with_its_type(workers):
     ahead.close()
 
 
-def test_a_stop_iteration_of_prepare_keeps_its_type():
+@pytest.mark.parametrize('workers', [0, 1])
+def test_a_stop_iteration_of_prepare_is_a_runtime_error(workers):
     def prepare(item):
-        raise StopIteration('inside prepare')
-    with Ahead(prepare, [1], workers=1) as ahead:
-        with pytest.raises(StopIteration):
+        if item == 1:
+            raise StopIteration('inside prepare')
+        return item
+    with Ahead(prepare, [0, 1], workers=workers) as ahead:
+        assert ahead.next() == 0
+        with pytest.raises(RuntimeError, match='StopIteration') as raised:
             ahead.next()
+    assert isinstance(raised.value.__cause__, StopIteration)
 
 
 @pytest.mark.parametrize('workers', [0, 2])

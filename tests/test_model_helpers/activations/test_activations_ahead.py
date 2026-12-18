@@ -6,7 +6,6 @@ import inspect
 import itertools
 import json
 import threading
-import warnings
 from collections import OrderedDict
 from pathlib import Path
 
@@ -143,7 +142,7 @@ def test_a_lost_mark_runs_the_present_loop(paths, lose):
     lost = {'partial': functools.partial(marked),
             'wrapper': functools.wraps(marked)(lambda batch: marked(batch)),
             'lambda': lambda batch: marked(batch)}[lose]
-    run(helper(lost), paths)
+    assert_same_bits(run(helper(lost), paths), run(helper(Preprocessing().function(marked=False)), paths))
     assert preprocessing.off_main_thread() == 0
 
 
@@ -165,24 +164,17 @@ def test_require_variance_and_trials_run_the_present_loop(paths):
     assert preprocessing.threads and preprocessing.off_main_thread() == 0
 
 
-def test_a_false_mark_warns_once_and_runs_the_present_loop(paths):
-    count = itertools.count(1)
+def test_a_false_mark_raises_and_runs_nothing_more(paths):
+    count, threads, calls = itertools.count(1), [], []
 
     @mark
     def preprocessing(batch):           # hidden state: each call adds its count
-        return Preprocessing()(batch) + next(count)
-    threads = []
-
-    @mark
-    def recorded(batch):
         threads.append(threading.get_ident())
-        return preprocessing(batch)
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter('always')
-        run(helper(recorded), paths)
-    assert len([warning for warning in caught if 'rowwise mark' in str(warning.message)]) == 1
-    assert len(threads) == 2 + 3        # the check, then the present loop in this thread
-    assert sum(thread != threading.main_thread().ident for thread in threads) == 1
+        return Preprocessing()(batch) + next(count)
+    with pytest.raises(core.RowwiseMarkError, match="preprocessing.*Remove the mark"):
+        run(helper(preprocessing, calls=calls), paths)
+    assert len(threads) == 2            # the check only
+    assert calls == []                  # the network did not run
 
 
 def test_a_hook_that_calls_its_extractor_again(paths, monkeypatch):

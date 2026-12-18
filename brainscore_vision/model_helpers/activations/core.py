@@ -6,7 +6,6 @@ from typing import Dict, Tuple, List, Union
 
 import functools
 import logging
-import warnings
 from collections import OrderedDict
 from collections.abc import Mapping
 from multiprocessing.pool import ThreadPool
@@ -746,6 +745,10 @@ def flatten(layer_output, return_index=False):
 _present_activations_batched = ActivationsExtractorHelper._get_activations_batched
 
 
+class RowwiseMarkError(ValueError):
+    """A preprocessing carries the rowwise mark, but two calls on the same batch give different values."""
+
+
 def _rowwise(function) -> bool:
     """True when ``function`` carries the mark of a function without hidden state: its attribute
     ``__brainscore_rowwise__`` is the function itself. A partial, a wrapper or an override of a marked function has no
@@ -774,9 +777,10 @@ def _same_bits(first, second) -> bool:
 def _get_activations_batched(self, paths, layers, batch_size: int, require_variance: bool):
     """The present loop, with the preprocessing of the batches made in worker threads ahead of the network when the
     preprocessing carries the mark. With ``require_variance``, more than one trial or no mark, the present loop runs.
-    The first batch is prepared in this thread and in a worker: when the two differ, one warning, and the present loop
-    runs. No attribute of the extractor changes, so a batch hook that reads the extractor or calls it again sees the
-    extractor as it is."""
+    The first batch is prepared in this thread and in a worker: when the two differ, the mark is false, and
+    ``RowwiseMarkError`` is raised before the network runs. No fallback runs: the two calls can have changed the state
+    of the function, so a fallback could give other values than the function without the mark. No attribute of the
+    extractor changes, so a batch hook that reads the extractor or calls it again sees the extractor as it is."""
     prepare = self.preprocess
     batches = [paths[start:start + batch_size] for start in range(0, len(paths), batch_size)]
     if (require_variance or self._microsaccade_helper.number_of_trials != 1 or not batches
@@ -789,10 +793,9 @@ def _get_activations_batched(self, paths, layers, batch_size: int, require_varia
     with Ahead(padded, batches[:1], workers=1) as check:
         first = padded(batches[0])
         if not _same_bits(first, check.next()):
-            warnings.warn(f"The preprocessing {getattr(prepare, '__qualname__', prepare)!r} carries the rowwise mark, "
-                          f"but two calls on the first batch gave different values. The batches are prepared one "
-                          f"after another, as without the mark.")
-            return _present_activations_batched(self, paths, layers, batch_size, require_variance)
+            raise RowwiseMarkError(
+                f"The preprocessing {getattr(prepare, '__qualname__', prepare)!r} carries the rowwise mark, but two "
+                f"calls on the first batch gave different values, so it has hidden state. Remove the mark from it.")
     layer_activations = None
     with Ahead(padded, batches[1:]) as ready:
         for index, batch_inputs in enumerate(tqdm(batches, unit_scale=batch_size, desc="activations")):

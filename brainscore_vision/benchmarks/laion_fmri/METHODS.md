@@ -58,7 +58,7 @@ Voxels with `nc_12rep < 30` are dropped before scoring (`NOISE_CEILING_THRESHOLD
 
 Per cross-subject medians of `nc_12rep`: V1 44 / V2 52 / V4 60 / IT 54 — roughly 2× NSD volumetric medians (5× in IT), attributable to multi-echo denoising and the 12-rep shared protocol.
 
-The benchmark's `ceiling_func` additionally computes an **internal-consistency** ceiling at scoring time from the rep-preserved test assembly — this is the value applied to ceil the raw score.
+The `-ridgecv` variants divide r² by the median `nc_12rep / 100` of the scored voxels. NC is the explainable variance, so it enters without a square root.
 
 ## Scoring
 

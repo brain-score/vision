@@ -1,16 +1,18 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Created on Sun Jun 23 00:44:19 2024
 
 @author: costantino_ai
 """
-import itertools
+
+import random
+
 import numpy as np
-from sklearn.metrics import confusion_matrix
-from scipy.stats import pearsonr
 from brainscore_core.metrics import Metric, Score
-from brainscore_core.supported_data_standards.brainio.assemblies import BehavioralAssembly
+from brainscore_core.supported_data_standards.brainio.assemblies import (
+    BehavioralAssembly,
+)
+from scipy.stats import pearsonr
+from sklearn.metrics import confusion_matrix
 
 
 class ConfusionSimilarity(Metric):
@@ -36,7 +38,7 @@ class ConfusionSimilarity(Metric):
         Returns:
             list: Sorted list of unique subject IDs.
         """
-        return list(sorted(set(assembly["subject_id"].values)))
+        return sorted(set(assembly["subject_id"].values))
 
     def _rollout_matrix(self, matrix, remove_diagonal=True):
         """
@@ -88,13 +90,13 @@ class ConfusionSimilarity(Metric):
 
     def _ceiling(self, assembly):
         """
-        Compute the noise ceiling of a confusion matrix using split-half correlations at the group level.
+        Compute the noise ceiling for the correlation of a model confusion matrix with that of all subjects.
 
         Args:
             assembly: (Human) Assembly with expected columns 'predicted'and 'image_label'.
 
         Returns:
-            score (float): Noise ceiling average.
+            score (float): Noise ceiling of the correlation.
         """
         # Get labels and subjects lists
         labels = list(set(assembly.image_label.values))
@@ -104,22 +106,31 @@ class ConfusionSimilarity(Metric):
         correlation_scores = []
 
         # Create confusion matrices for all participants
-        confmats = {sub:
-            confusion_matrix(
-            y_true=assembly.loc[assembly['subject_id'] == sub]["image_label"],
-            y_pred=assembly.loc[assembly['subject_id'] == sub]["prediction"],
-            labels=labels,
-        ) for sub in subjects}
+        confmats = {
+            sub: confusion_matrix(
+                y_true=assembly.loc[assembly["subject_id"] == sub]["image_label"],
+                y_pred=assembly.loc[assembly["subject_id"] == sub]["prediction"],
+                labels=labels,
+            )
+            for sub in subjects
+        }
 
-        # Run 100 split-half permutations
-        for i in range(100):
-
+        # Run 1000 split-half permutations
+        rng = random.Random(0)
+        for i in range(1000):
             # Get random half of participants
-            half_subjects = random.sample(list(subjects), k=len(subjects) // 2)
+            half_subjects = rng.sample(list(subjects), k=len(subjects) // 2)
 
             # Get average of confusion matrices for the two groups
             part_one = np.mean([confmats[subject] for subject in half_subjects], axis=0)
-            part_two = np.mean([confmats[subject] for subject in subjects if subject not in half_subjects], axis=0)
+            part_two = np.mean(
+                [
+                    confmats[subject]
+                    for subject in subjects
+                    if subject not in half_subjects
+                ],
+                axis=0,
+            )
 
             # Compute Pearson correlation between the two confusion matrices
             correlation_score = pearsonr(
@@ -128,8 +139,11 @@ class ConfusionSimilarity(Metric):
             )[0]
             correlation_scores.append(correlation_score)
 
-        # Average split-half correlations as a measure of reliability
-        ceiling = np.mean(correlation_scores)
+        split_half = np.mean(correlation_scores)
+        reliability = (
+            2 * split_half / (1 + split_half)
+        )  # Spearman-Brown, from half to all subjects
+        ceiling = np.sqrt(reliability)
 
         return ceiling
 
@@ -199,7 +213,7 @@ class TasksConsistency(Metric):
         Returns:
             list: Sorted list of unique subject IDs.
         """
-        return list(sorted(set(assembly["subject_id"].values)))
+        return sorted(set(assembly["subject_id"].values))
 
     def _extract_tasks(self, assembly):
         """
@@ -211,7 +225,7 @@ class TasksConsistency(Metric):
         Returns:
             list: Sorted list of unique task IDs.
         """
-        return list(sorted(set(assembly["task"].values)))
+        return sorted(set(assembly["task"].values))
 
     def _rollout_matrix(self, matrix, remove_diagonal=True):
         """
@@ -276,7 +290,6 @@ class TasksConsistency(Metric):
 
         # Perform 50 iterations for split-half correlation
         for i in range(50):
-
             # Randomly split the data assembly into two halves
             n_rows = int(np.round(len(assembly) / 2))
             half = np.random.randint(0, len(assembly), size=n_rows)
@@ -396,7 +409,9 @@ class TasksConsistency(Metric):
                 & (probabilities["manipulation_details"] == manipulation_details)
             ]
 
-            dnn_y_true, dnn_y_pred = self._label_from_probability(probabilities_filtered)
+            dnn_y_true, dnn_y_pred = self._label_from_probability(
+                probabilities_filtered
+            )
             dnn_acc = self._accuracy(dnn_y_true, dnn_y_pred)
             dnn_accs.append(dnn_acc)
 

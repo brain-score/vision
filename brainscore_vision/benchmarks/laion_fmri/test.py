@@ -16,7 +16,6 @@ import pytest
 
 from brainscore_vision import load_benchmark
 
-
 # ── Lean headline identifiers ─────────────────────────────────────────────
 # Kept as explicit lists (not generators over REGIONS / SIMPLE_SPLITS) so
 # this file's expected set is independent of the constants in benchmark.py —
@@ -58,7 +57,6 @@ class TestRegistry:
     def test_registry_matches_expected(self):
         """The registry's Zerbe2026_fmri* entries exactly equal the headline set."""
         from brainscore_vision import benchmark_registry
-        import brainscore_vision.benchmarks.laion_fmri  # populate
 
         registered = {k for k in benchmark_registry if k.startswith("Zerbe2026_fmri")}
         expected = set(_ALL_HEADLINE_VARIANTS)
@@ -144,9 +142,9 @@ class TestAlexNetSmoke:
     @pytest.mark.parametrize(
         "identifier",
         [
-            "Zerbe2026_fmri.V1-tau-ridgecv",                   # shared ridgecv
-            "Zerbe2026_fmri_persubject.IT-tau-ridgecv",        # persubject ridgecv
-            "Zerbe2026_fmri.IT-rdm-pearson",                   # shared RSA
+            "Zerbe2026_fmri.V1-tau-ridgecv",  # shared ridgecv
+            "Zerbe2026_fmri_persubject.IT-tau-ridgecv",  # persubject ridgecv
+            "Zerbe2026_fmri.IT-rdm-pearson",  # shared RSA
         ],
     )
     def test_model_runs(self, identifier):
@@ -172,8 +170,8 @@ class TestUncertaintyContract:
     @pytest.mark.parametrize(
         "identifier",
         [
-            "Zerbe2026_fmri.V1-tau-ridgecv",     # MultiSubjectNeuralBenchmark wrapper
-            "Zerbe2026_fmri.V1-rdm-pearson",     # _MultiSubjectRSABenchmark wrapper
+            "Zerbe2026_fmri.V1-tau-ridgecv",  # MultiSubjectNeuralBenchmark wrapper
+            "Zerbe2026_fmri.V1-rdm-pearson",  # _MultiSubjectRSABenchmark wrapper
         ],
     )
     def test_multisubject_wrapper_uncertainty(self, identifier):
@@ -216,6 +214,7 @@ class TestUncertaintyContract:
         score = benchmark(load_model("alexnet"))
         assert_valid_uncertainty(score)
         import math
+
         assert math.isnan(float(score.attrs["error"]))
         assert score.attrs.get("error_nan_reason")
 
@@ -234,32 +233,44 @@ class TestStimulusIdentifierConvention:
     def _identifier_templates(self):
         import re
         from pathlib import Path
+
         from brainscore_vision.benchmarks.laion_fmri import benchmark as bm
+
         source = Path(bm.__file__).read_text()
         templates = re.findall(r'stim\.identifier\s*=\s*f"([^"]+)"', source)
-        assert templates, "no stim.identifier assignments found -- has benchmark.py moved?"
+        assert templates, (
+            "no stim.identifier assignments found -- has benchmark.py moved?"
+        )
         return templates
 
     def test_every_synthesised_identifier_derives_from_a_registered_set(self):
         for template in self._identifier_templates():
-            assert '--' in template, (
+            assert "--" in template, (
                 f"synthesised stimulus identifier {template!r} has no '--<marker>'. "
                 f"It will not resolve a data-plugin revision, so caching is refused "
                 f"and every extraction recomputes. Name it "
-                f"'<registered identifier>--<marker>'.")
-            base = template.split('--')[0]
-            assert base == '{dataset_prefix}_stim_full', (
+                f"'<registered identifier>--<marker>'."
+            )
+            base = template.split("--")[0]
+            assert base == "{dataset_prefix}_stim_full", (
                 f"identifier {template!r} resolves against {base!r}, which is not the "
                 f"registered stimulus set this benchmark loads "
-                f"(load_stimulus_set(f'{{dataset_prefix}}_stim_full'))")
+                f"(load_stimulus_set(f'{{dataset_prefix}}_stim_full'))"
+            )
 
     def test_the_resolved_identifiers_are_actually_cacheable(self):
         from brainscore_vision.benchmark_helpers.cache_contract import (
-            assert_stimulus_identifier_is_cacheable)
+            assert_stimulus_identifier_is_cacheable,
+        )
+
         for template in self._identifier_templates():
-            concrete = (template.replace('{dataset_prefix}', 'Zerbe2026_fmri')
-                                .replace('{split}', 'tau').replace('{side}', 'train')
-                                .replace('{sub_tag}', 'sub-01').replace('{sub_id}', 'sub-01'))
+            concrete = (
+                template.replace("{dataset_prefix}", "Zerbe2026_fmri")
+                .replace("{split}", "tau")
+                .replace("{side}", "train")
+                .replace("{sub_tag}", "sub-01")
+                .replace("{sub_id}", "sub-01")
+            )
             assert_stimulus_identifier_is_cacheable(concrete)
 
 
@@ -273,15 +284,17 @@ class TestCKAWiring:
 
     @pytest.mark.parametrize("identifier", _CKA_VARIANTS)
     def test_registered(self, identifier):
-        from brainscore_vision import benchmark_registry
         import brainscore_vision.benchmarks.laion_fmri  # noqa: F401  (populates registry)
+        from brainscore_vision import benchmark_registry
+
         assert identifier in benchmark_registry
 
     @pytest.mark.parametrize("identifier", _CKA_VARIANTS)
     def test_constructs_without_data(self, identifier):
         """Must not touch the assemblies -- they are LazyLoad."""
-        from brainscore_vision import benchmark_registry
         import brainscore_vision.benchmarks.laion_fmri  # noqa: F401
+        from brainscore_vision import benchmark_registry
+
         benchmark = benchmark_registry[identifier]()
         assert benchmark.identifier == identifier
 
@@ -292,17 +305,19 @@ class TestCKAWiring:
         Must be a sibling of the other Zerbe variants (``Zerbe2026_fmri.IT``), not of
         the whole Zerbe node (``IT``), which would double Zerbe's weight in the region.
         """
-        from brainscore_vision import benchmark_registry
         import brainscore_vision.benchmarks.laion_fmri  # noqa: F401
+        from brainscore_vision import benchmark_registry
+
         benchmark = benchmark_registry[identifier]()
         assert benchmark.parent == identifier.rsplit("-cka", 1)[0]
 
     @pytest.mark.parametrize("identifier", _CKA_VARIANTS)
     def test_rdm_stage_is_bypassed(self, identifier):
         """CKA compares representations directly; forming an RDM first would be wrong."""
-        from brainscore_vision import benchmark_registry
         import brainscore_vision.benchmarks.laion_fmri  # noqa: F401
+        from brainscore_vision import benchmark_registry
         from brainscore_vision.benchmarks.laion_fmri.benchmark import _passthrough
+
         child = benchmark_registry[identifier]()._factory("sub-01")
         assert child._rdm is _passthrough, "RDM stage must be a pass-through for CKA"
 
@@ -311,8 +326,9 @@ class TestCKAWiring:
         """The biased estimator inflates with feature dimensionality (~0.16 vs
         ~-0.005 on independent data at 10k features), and model layers are far
         wider than the voxel count -- so registered variants must be unbiased."""
-        from brainscore_vision import benchmark_registry
         import brainscore_vision.benchmarks.laion_fmri  # noqa: F401
+        from brainscore_vision import benchmark_registry
+
         child = benchmark_registry[identifier]()._factory("sub-01")
         assert type(child._similarity).__name__ == "CKA"
         assert child._similarity._unbiased is True
@@ -321,5 +337,6 @@ class TestCKAWiring:
         """Persubject stimuli differ across subjects, so cross-subject
         comparison is undefined -- same restriction RSA has."""
         from brainscore_vision.benchmarks.laion_fmri.benchmark import LAIONfMRICKA
+
         with pytest.raises(ValueError, match="shared pool"):
             LAIONfMRICKA("IT", dataset_prefix="Zerbe2026_fmri_persubject")

@@ -9,7 +9,7 @@ Data design: ONE assembly per subject is registered in the data registry (e.g.
 `Zerbe2026_fmri_full_sub-01`); the benchmark loader iterates subjects, applies split +
 region + NC filters per subject, then concatenates the small filtered slices on the
 presentation dim only. Avoids materializing a 5+ GB NaN-padded cross-subject matrix
-in RAM (which OOMed during development). 
+in RAM (which OOMed during development).
 
 For cluster CV the `KFoldNeuralBenchmark` wrapper runs each of the 5 cluster folds as a
 child `TrainTestNeuralBenchmark` and aggregates with mean + per-fold detail in attrs.
@@ -18,42 +18,39 @@ child `TrainTestNeuralBenchmark` and aggregates with mean + per-fold detail in a
 from __future__ import annotations
 
 import gc
-from typing import Callable, Optional, Sequence
+from collections.abc import Callable, Sequence
 
 import numpy as np
 import pandas as pd
 import xarray as xr
-
 from brainscore_core.metrics import Score
 from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
+
 from brainscore_vision import load_dataset, load_metric, load_stimulus_set
-from brainscore_vision.benchmarks import BenchmarkBase
 from brainscore_vision.benchmark_helpers.multi_subject import (
-    _release,
+    WRAPPER_N_BOOTSTRAP,
     KFoldNeuralBenchmark,
     MultiSubjectNeuralBenchmark,
-    WRAPPER_N_BOOTSTRAP,
+    _release,
     block_diagonal_concat,
 )
 from brainscore_vision.benchmark_helpers.neural_common import (
-    TrainTestNeuralBenchmark,
     RSABenchmark,
+    TrainTestNeuralBenchmark,
     average_repetition,
     filter_reliable_neuroids,
-    place_on_screen,
-    timebins_from_assembly,
 )
+from brainscore_vision.benchmarks import BenchmarkBase
 from brainscore_vision.metric_helpers.bootstrap_error import (
     attach_error,
     declare_no_error,
 )
 from brainscore_vision.utils import LazyLoad
 
-
 # 21 log-spaced alphas covering 1e-10 to 1e10. Wider range than the brain-score
 # default ALPHA_LIST so RidgeCV catches extreme regularization needs for very
 # wide-feature models without disrupting other benchmarks' alpha conventions.
-LAION_ALPHA_LIST = [10.0 ** i for i in range(-10, 11)]
+LAION_ALPHA_LIST = [10.0**i for i in range(-10, 11)]
 
 
 # brainscore_core.submission.database.parse_bib accepts a single BibTeX entry.
@@ -145,8 +142,9 @@ def _resolve_split(split: str) -> tuple[str, tuple[str, ...] | None]:
     return split, None
 
 
-def _split_mask_for_subject(trials: pd.DataFrame, split: str,
-                              pool: str = "shared") -> tuple[np.ndarray, np.ndarray]:
+def _split_mask_for_subject(
+    trials: pd.DataFrame, split: str, pool: str = "shared"
+) -> tuple[np.ndarray, np.ndarray]:
     """Compute train/test masks for one subject's trials using the named re:vision pool.
 
     `pool="shared"` uses the cross-subject 1,492-image pool (Allen2022-style).
@@ -195,7 +193,9 @@ def _load_one_subject(
     # first drop the old `region` level from the MultiIndex (if present) before
     # assign_coords. Otherwise xarray refuses ("cannot drop or update coordinate that
     # would corrupt the index").
-    if "region" in (full.indexes.get("neuroid").names if "neuroid" in full.indexes else ()):
+    if "region" in (
+        full.indexes.get("neuroid").names if "neuroid" in full.indexes else ()
+    ):
         # Reset the index, drop region, rebuild without it
         kept_levels = [lv for lv in full.indexes["neuroid"].names if lv != "region"]
         full = full.reset_index("neuroid").drop_vars("region", errors="ignore")
@@ -203,14 +203,18 @@ def _load_one_subject(
             full = full.set_index(neuroid=kept_levels)
     elif "region" in full.coords:
         full = full.drop_vars("region")
-    full = full.assign_coords(region=("neuroid", np.full(full.sizes["neuroid"], region, dtype=object)))
+    full = full.assign_coords(
+        region=("neuroid", np.full(full.sizes["neuroid"], region, dtype=object))
+    )
     if "time_bin" in full.dims:
         full = full.isel(time_bin=0)
 
     trials = pd.DataFrame(
         {
             "label": full["stimulus_id"].values,
-            "repetition": full["repetition"].values if "repetition" in full.coords else 0,
+            "repetition": full["repetition"].values
+            if "repetition" in full.coords
+            else 0,
         }
     )
     # Pool depends on dataset_prefix:
@@ -248,7 +252,10 @@ def load_assembly(
     per_subject_slices: list[xr.DataArray] = []
     for sub_id in subjects:
         sliced = _load_one_subject(
-            sub_id=sub_id, region=region, split=split, side=side,
+            sub_id=sub_id,
+            region=region,
+            split=split,
+            side=side,
             dataset_prefix=dataset_prefix,
             noise_ceiling_threshold=noise_ceiling_threshold,
             noise_ceiling_coord=noise_ceiling_coord,
@@ -279,7 +286,9 @@ def load_assembly(
     # Attach the stimulus set, sliced to just the stimuli present on this side.
     full_stim = load_stimulus_set(f"{dataset_prefix}_stim_full")
     side_image_ids = set(combined["stimulus_id"].values.tolist())
-    stim = StimulusSet(full_stim[full_stim["stimulus_id"].isin(side_image_ids)].reset_index(drop=True))
+    stim = StimulusSet(
+        full_stim[full_stim["stimulus_id"].isin(side_image_ids)].reset_index(drop=True)
+    )
     # Persubject pool has subject-specific stim; tag identifier to avoid cache collisions. Shared pool keeps a flat key so the 5 child benchmarks hit one cached activation set.
     if "persubject" in dataset_prefix:
         try:
@@ -312,20 +321,20 @@ def _ncsnr_ceiling(assembly, nc_coord: str = "nc_12rep"):
     """Use the dataset's published ncsnr-based noise ceiling as the benchmark ceiling.
 
     LAION-fMRI ships per-voxel NC maps computed from the noise-ceiling-SNR (ncsnr)
-    statistic over repeated-stimulus variance. We convert the % R² value back to a
-    correlation (sqrt) and expose it as a Brain-Score Score, with per-neuroid raw
-    values preserved so `TrainTestNeuralBenchmark(alpha_coord='subject')` can slice
-    per subject.
+    statistic over repeated-stimulus variance. The % R² value is a reliability, the
+    scale that ``explained_variance`` divides r² by, so it is only rescaled to 0-1 and
+    exposed as a Brain-Score Score, with per-neuroid raw values preserved so
+    `TrainTestNeuralBenchmark(alpha_coord='subject')` can slice per subject.
 
     This sidesteps the cross-subject NaN-padding incompatibility with
     `internal_consistency`'s split-half Pearson approach, and uses the
     publication-grade ceiling estimator the LAION-fMRI authors themselves provide.
     """
     nc_pct = assembly[nc_coord].values.astype(np.float32)  # 0-100 (%R²)
-    nc_r = np.sqrt(np.clip(nc_pct, 0, 100) / 100.0)  # correlation scale
+    reliability = np.clip(nc_pct, 0, 100) / 100.0
 
     raw = xr.DataArray(
-        nc_r,
+        reliability,
         dims=("neuroid",),
         coords={
             "neuroid_id": ("neuroid", assembly["neuroid_id"].values),
@@ -333,7 +342,7 @@ def _ncsnr_ceiling(assembly, nc_coord: str = "nc_12rep"):
             "region": ("neuroid", assembly["region"].values),
         },
     )
-    aggregate = float(np.nanmedian(nc_r))
+    aggregate = float(np.nanmedian(reliability))
     score = Score(aggregate)
     score.attrs["raw"] = raw
     score.attrs["nc_coord"] = nc_coord
@@ -362,31 +371,54 @@ def _LAIONfMRI(
     # LAION-fMRI shared images have 4-12 reps each; without averaging the ridge fit
     # gets duplicate rows per stim and Brain-Score's row-aligned X/y matching fails.
     train_assembly = LazyLoad(
-        lambda region=region, split=split, dp=dataset_prefix, subs=subjects,
-        nct=noise_ceiling_threshold, ncc=noise_ceiling_coord:
-        load_assembly(region, split, side="train", average_repetitions=True,
-                      dataset_prefix=dp, subjects=subs,
-                      noise_ceiling_threshold=nct, noise_ceiling_coord=ncc)
+        lambda region=region, split=split, dp=dataset_prefix, subs=subjects, nct=noise_ceiling_threshold, ncc=noise_ceiling_coord: (
+            load_assembly(
+                region,
+                split,
+                side="train",
+                average_repetitions=True,
+                dataset_prefix=dp,
+                subjects=subs,
+                noise_ceiling_threshold=nct,
+                noise_ceiling_coord=ncc,
+            )
+        )
     )
     test_assembly = LazyLoad(
-        lambda region=region, split=split, dp=dataset_prefix, subs=subjects,
-        nct=noise_ceiling_threshold, ncc=noise_ceiling_coord:
-        load_assembly(region, split, side="test", average_repetitions=True,
-                      dataset_prefix=dp, subjects=subs,
-                      noise_ceiling_threshold=nct, noise_ceiling_coord=ncc)
+        lambda region=region, split=split, dp=dataset_prefix, subs=subjects, nct=noise_ceiling_threshold, ncc=noise_ceiling_coord: (
+            load_assembly(
+                region,
+                split,
+                side="test",
+                average_repetitions=True,
+                dataset_prefix=dp,
+                subjects=subs,
+                noise_ceiling_threshold=nct,
+                noise_ceiling_coord=ncc,
+            )
+        )
     )
     test_assembly_repetition = LazyLoad(
-        lambda region=region, split=split, dp=dataset_prefix, subs=subjects,
-        nct=noise_ceiling_threshold, ncc=noise_ceiling_coord:
-        load_assembly(region, split, side="test", average_repetitions=False,
-                      dataset_prefix=dp, subjects=subs,
-                      noise_ceiling_threshold=nct, noise_ceiling_coord=ncc)
+        lambda region=region, split=split, dp=dataset_prefix, subs=subjects, nct=noise_ceiling_threshold, ncc=noise_ceiling_coord: (
+            load_assembly(
+                region,
+                split,
+                side="test",
+                average_repetitions=False,
+                dataset_prefix=dp,
+                subjects=subs,
+                noise_ceiling_threshold=nct,
+                noise_ceiling_coord=ncc,
+            )
+        )
     )
 
     bench = TrainTestNeuralBenchmark(
         identifier=f"{dataset_prefix}.{region}-{split}-{identifier_metric_suffix}",
-        version=1,
-        ceiling_func=lambda: _ncsnr_ceiling(test_assembly_repetition, nc_coord=noise_ceiling_coord),
+        version=2,
+        ceiling_func=lambda: _ncsnr_ceiling(
+            test_assembly_repetition, nc_coord=noise_ceiling_coord
+        ),
         train_assembly=train_assembly,
         test_assembly=test_assembly,
         similarity_metric=similarity_metric,
@@ -441,9 +473,14 @@ def LAIONfMRI(
     similarity_metric = load_metric(f"dual_{metric_type}_split", alphas=alphas)
     if len(subjects) == 1:
         bench = _LAIONfMRI(
-            region=region, split=split, similarity_metric=similarity_metric,
-            identifier_metric_suffix=metric_type, dataset_prefix=dataset_prefix,
-            subjects=subjects, alpha_coord=None, per_voxel_ceilings=False,
+            region=region,
+            split=split,
+            similarity_metric=similarity_metric,
+            identifier_metric_suffix=metric_type,
+            dataset_prefix=dataset_prefix,
+            subjects=subjects,
+            alpha_coord=None,
+            per_voxel_ceilings=False,
             noise_ceiling_threshold=noise_ceiling_threshold,
             noise_ceiling_coord=noise_ceiling_coord,
         )
@@ -451,15 +488,22 @@ def LAIONfMRI(
 
     def _build_subject(sub_id):
         return _LAIONfMRI(
-            region=region, split=split, similarity_metric=similarity_metric,
-            identifier_metric_suffix=metric_type, dataset_prefix=dataset_prefix,
-            subjects=(sub_id,), alpha_coord=None, per_voxel_ceilings=False,
+            region=region,
+            split=split,
+            similarity_metric=similarity_metric,
+            identifier_metric_suffix=metric_type,
+            dataset_prefix=dataset_prefix,
+            subjects=(sub_id,),
+            alpha_coord=None,
+            per_voxel_ceilings=False,
             noise_ceiling_threshold=noise_ceiling_threshold,
             noise_ceiling_coord=noise_ceiling_coord,
         )
+
     identifier = f"{dataset_prefix}.{region}-{split}-{metric_type}"
     return MultiSubjectNeuralBenchmark(
-        identifier=identifier, subjects=subjects,
+        identifier=identifier,
+        subjects=subjects,
         per_subject_factory=_build_subject,
         peak_aggregation=_peak_aggregation_for_pool(dataset_prefix, subjects),
     )
@@ -510,32 +554,43 @@ def LAIONfMRIClusterCV(
     def _make_fold(k: int):
         if len(subjects) == 1:
             return _LAIONfMRI(
-                region=region, split=f"cluster_k5_{k}",
+                region=region,
+                split=f"cluster_k5_{k}",
                 similarity_metric=similarity_metric,
                 identifier_metric_suffix=metric_type,
-                dataset_prefix=dataset_prefix, subjects=subjects,
-                alpha_coord=None, per_voxel_ceilings=False,
+                dataset_prefix=dataset_prefix,
+                subjects=subjects,
+                alpha_coord=None,
+                per_voxel_ceilings=False,
                 noise_ceiling_threshold=noise_ceiling_threshold,
                 noise_ceiling_coord=noise_ceiling_coord,
             )
+
         def _build_subject(sub_id, _k=k):
             return _LAIONfMRI(
-                region=region, split=f"cluster_k5_{_k}",
+                region=region,
+                split=f"cluster_k5_{_k}",
                 similarity_metric=similarity_metric,
                 identifier_metric_suffix=metric_type,
-                dataset_prefix=dataset_prefix, subjects=(sub_id,),
-                alpha_coord=None, per_voxel_ceilings=False,
+                dataset_prefix=dataset_prefix,
+                subjects=(sub_id,),
+                alpha_coord=None,
+                per_voxel_ceilings=False,
                 noise_ceiling_threshold=noise_ceiling_threshold,
                 noise_ceiling_coord=noise_ceiling_coord,
             )
+
         return MultiSubjectNeuralBenchmark(
             identifier=f"{dataset_prefix}.{region}-cluster_k5_{k}-{metric_type}",
-            subjects=subjects, per_subject_factory=_build_subject,
+            subjects=subjects,
+            per_subject_factory=_build_subject,
             peak_aggregation=_peak_aggregation_for_pool(dataset_prefix, subjects),
         )
 
     identifier = f"{dataset_prefix}.{region}-cluster_k{n_folds}-{metric_type}"
-    return KFoldNeuralBenchmark(identifier=identifier, n_folds=n_folds, fold_factory=_make_fold)
+    return KFoldNeuralBenchmark(
+        identifier=identifier, n_folds=n_folds, fold_factory=_make_fold
+    )
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -563,14 +618,22 @@ def load_full_assembly_one_subject(
     model's activations cache stays correctly namespaced per subject.
     """
     train = load_assembly(
-        region=region, split="tau", side="train", average_repetitions=True,
-        dataset_prefix=dataset_prefix, subjects=(sub_id,),
+        region=region,
+        split="tau",
+        side="train",
+        average_repetitions=True,
+        dataset_prefix=dataset_prefix,
+        subjects=(sub_id,),
         noise_ceiling_threshold=noise_ceiling_threshold,
         noise_ceiling_coord=noise_ceiling_coord,
     )
     test = load_assembly(
-        region=region, split="tau", side="test", average_repetitions=True,
-        dataset_prefix=dataset_prefix, subjects=(sub_id,),
+        region=region,
+        split="tau",
+        side="test",
+        average_repetitions=True,
+        dataset_prefix=dataset_prefix,
+        subjects=(sub_id,),
         noise_ceiling_threshold=noise_ceiling_threshold,
         noise_ceiling_coord=noise_ceiling_coord,
     )
@@ -581,9 +644,11 @@ def load_full_assembly_one_subject(
     # stimulus_set DataFrames so combine via pandas.
     train_stim = train.attrs["stimulus_set"]
     test_stim = test.attrs["stimulus_set"]
-    merged = pd.concat([train_stim, test_stim], ignore_index=True).drop_duplicates(
-        subset="stimulus_id"
-    ).reset_index(drop=True)
+    merged = (
+        pd.concat([train_stim, test_stim], ignore_index=True)
+        .drop_duplicates(subset="stimulus_id")
+        .reset_index(drop=True)
+    )
     stim = StimulusSet(merged)
     # `<registered set>--<marker>`: the marker keeps this distinct from the
     # split-specific sets in the cache key, while `{dataset_prefix}_stim_full`
@@ -647,7 +712,9 @@ def _neutral_ceiler(assembly) -> Score:
     return Score(1.0)
 
 
-def _intersubject_cka_ceiling(subject_ids, load_subject, unbiased: bool = True) -> Score:
+def _intersubject_cka_ceiling(
+    subject_ids, load_subject, unbiased: bool = True
+) -> Score:
     """Pairwise inter-subject CKA: the empirical upper bound under *this* metric.
 
     Nili's RSA ceiling compares each subject's RDM against the **mean RDM** across
@@ -692,15 +759,20 @@ def _intersubject_cka_ceiling(subject_ids, load_subject, unbiased: bool = True) 
     )
     ceiling.attrs["ceiling_method"] = "pairwise_intersubject_cka"
     ceiling.attrs["ceiling_pairs"] = xr.DataArray(
-        pairs, dims=("pair",), coords={"pair": pair_labels},
+        pairs,
+        dims=("pair",),
+        coords={"pair": pair_labels},
     )
     # Per-subject leave-one-out: mean CKA of each subject against every other.
     # NOT a Nili-style lower bound -- Nili's downward bias comes from averaging
     # N-1 RDMs, which pairwise CKA never does. Stored for reference only.
-    loo = np.array([
-        np.mean([v for lbl, v in zip(pair_labels, pairs) if sid in lbl.split("|")])
-        for sid in ids
-    ], dtype=np.float64)
+    loo = np.array(
+        [
+            np.mean([v for lbl, v in zip(pair_labels, pairs) if sid in lbl.split("|")])
+            for sid in ids
+        ],
+        dtype=np.float64,
+    )
     ceiling.attrs["ceiling_variants"] = {
         "pairwise_intersubject_cka": float(pairs.mean()),
         "loo_per_subject_mean": float(loo.mean()),
@@ -709,7 +781,9 @@ def _intersubject_cka_ceiling(subject_ids, load_subject, unbiased: bool = True) 
         "split_half_within_subject": None,
     }
     ceiling.attrs["ceiling_loo_per_subject"] = xr.DataArray(
-        loo, dims=("subject",), coords={"subject": ids},
+        loo,
+        dims=("subject",),
+        coords={"subject": ids},
     )
     return ceiling
 
@@ -734,7 +808,7 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
         region: str,
         bibtex: str = BIBTEX,
         peak_aggregation: float = 1.0,
-        parent: Optional[str] = None,
+        parent: str | None = None,
     ):
         if not subjects:
             raise ValueError("_MultiSubjectRSABenchmark requires at least one subject.")
@@ -760,9 +834,13 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
         self.region = _MODEL_REGION_CANONICAL.get(region, region)
 
     def preallocate_memory(self, candidate, raise_if_oom: bool = True):
-        from brainscore_vision.benchmark_helpers.multi_subject import _scaled_preallocate_memory
+        from brainscore_vision.benchmark_helpers.multi_subject import (
+            _scaled_preallocate_memory,
+        )
+
         return _scaled_preallocate_memory(
-            wrapper=self, candidate=candidate,
+            wrapper=self,
+            candidate=candidate,
             child_factory=lambda: self._factory(self._subjects[0]),
             raise_if_oom=raise_if_oom,
         )
@@ -777,7 +855,9 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
             gc.collect()
         score = Score(values.mean())
         score.attrs["raw_subjects"] = xr.DataArray(
-            values, dims=("subject",), coords={"subject": self._subjects},
+            values,
+            dims=("subject",),
+            coords={"subject": self._subjects},
         )
         score.attrs["sem"] = (
             float(values.std(ddof=1) / np.sqrt(len(values))) if len(values) > 1 else 0.0
@@ -788,6 +868,7 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
 
     def __call__(self, candidate) -> Score:
         from brainscore_vision.benchmark_helpers.multi_subject import _child_raw_scalar
+
         per_subject_scores = []
         ceil_values = np.empty(len(self._subjects), dtype=np.float64)
         raw_values = np.empty(len(self._subjects), dtype=np.float64)
@@ -803,7 +884,9 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
         values = np.array([float(s.values) for s in per_subject_scores])
         score = Score(values.mean())
         raw_subjects = xr.DataArray(
-            values, dims=("subject",), coords={"subject": self._subjects},
+            values,
+            dims=("subject",),
+            coords={"subject": self._subjects},
             name=f"{self.identifier}_per_subject",
         )
         # Pre-set 'raw' as a scalar so attach_error won't overwrite it with the
@@ -815,10 +898,14 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
         )
         ceiling = Score(ceil_values.mean())
         ceiling.attrs["raw_subjects"] = xr.DataArray(
-            ceil_values, dims=("subject",), coords={"subject": self._subjects},
+            ceil_values,
+            dims=("subject",),
+            coords={"subject": self._subjects},
         )
         ceiling.attrs["sem"] = (
-            float(ceil_values.std(ddof=1) / np.sqrt(len(ceil_values))) if len(ceil_values) > 1 else 0.0
+            float(ceil_values.std(ddof=1) / np.sqrt(len(ceil_values)))
+            if len(ceil_values) > 1
+            else 0.0
         )
         # the recorder reads attrs['error'], not 'sem'; absent means a NULL column
         ceiling.attrs["error"] = ceiling.attrs["sem"]
@@ -827,11 +914,15 @@ class _MultiSubjectRSABenchmark(BenchmarkBase):
             score.attrs[sub_id] = s
         if len(values) > 1:
             score = attach_error(
-                score, raw_subjects, over=["subject"], n_bootstrap=WRAPPER_N_BOOTSTRAP,
+                score,
+                raw_subjects,
+                over=["subject"],
+                n_bootstrap=WRAPPER_N_BOOTSTRAP,
             )
         else:
             score = declare_no_error(
-                score, reason="single-subject RSA wrapper; nothing to resample at this layer",
+                score,
+                reason="single-subject RSA wrapper; nothing to resample at this layer",
             )
         return score
 
@@ -858,21 +949,25 @@ class _MultiSubjectCKABenchmark(_MultiSubjectRSABenchmark):
 
     def _load_subject_assembly(self, sub_id):
         child = self._factory(sub_id)
-        assembly = child._assembly          # LazyLoad materialises here
+        assembly = child._assembly  # LazyLoad materialises here
         _release(child)
         return assembly
 
     def _compute_ceiling(self) -> Score:
         return _intersubject_cka_ceiling(
-            self._subjects, self._load_subject_assembly, unbiased=self._unbiased,
+            self._subjects,
+            self._load_subject_assembly,
+            unbiased=self._unbiased,
         )
 
     def __call__(self, candidate) -> Score:
-        raw_scale = super().__call__(candidate)     # children are neutrally ceiled
+        raw_scale = super().__call__(candidate)  # children are neutrally ceiled
         ceiling = self._compute_ceiling()
         ceiling_value = float(ceiling.values)
         if not np.isfinite(ceiling_value) or ceiling_value <= 0:
-            raise ValueError(f"inter-subject CKA ceiling is not usable: {ceiling_value}")
+            raise ValueError(
+                f"inter-subject CKA ceiling is not usable: {ceiling_value}"
+            )
 
         score = Score(float(raw_scale.values) / ceiling_value)
         for key, value in raw_scale.attrs.items():
@@ -935,11 +1030,14 @@ def LAIONfMRICKA(
 
     def _build_subject(sub_id):
         assembly = LazyLoad(
-            lambda sid=sub_id, r=region, dp=dataset_prefix,
-            nct=noise_ceiling_threshold, ncc=noise_ceiling_coord:
-            load_full_assembly_one_subject(
-                sub_id=sid, region=r, dataset_prefix=dp,
-                noise_ceiling_threshold=nct, noise_ceiling_coord=ncc,
+            lambda sid=sub_id, r=region, dp=dataset_prefix, nct=noise_ceiling_threshold, ncc=noise_ceiling_coord: (
+                load_full_assembly_one_subject(
+                    sub_id=sid,
+                    region=r,
+                    dataset_prefix=dp,
+                    noise_ceiling_threshold=nct,
+                    noise_ceiling_coord=ncc,
+                )
             )
         )
         return RSABenchmark(
@@ -997,13 +1095,17 @@ def LAIONfMRIRSA(
         )
 
     model_region = _MODEL_REGION_CANONICAL.get(region, region)
+
     def _build_subject(sub_id):
         assembly = LazyLoad(
-            lambda sid=sub_id, r=region, dp=dataset_prefix,
-            nct=noise_ceiling_threshold, ncc=noise_ceiling_coord:
-            load_full_assembly_one_subject(
-                sub_id=sid, region=r, dataset_prefix=dp,
-                noise_ceiling_threshold=nct, noise_ceiling_coord=ncc,
+            lambda sid=sub_id, r=region, dp=dataset_prefix, nct=noise_ceiling_threshold, ncc=noise_ceiling_coord: (
+                load_full_assembly_one_subject(
+                    sub_id=sid,
+                    region=r,
+                    dataset_prefix=dp,
+                    noise_ceiling_threshold=nct,
+                    noise_ceiling_coord=ncc,
+                )
             )
         )
         return RSABenchmark(

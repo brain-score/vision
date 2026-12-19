@@ -4,7 +4,7 @@ benchmarks:
   Maniquet2024-confusion_similarity:
     common:
       dataset: Maniquet2024
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: 2024-07-06 (re-added 2024-07-10)
       citation: Maniquet et al. 2024, bioRxiv
       citation_description: Maniquet, T., Op de Beeck, H., & Costantino, A. I. (2024).
@@ -49,10 +49,11 @@ benchmarks:
         correlates category-level data, i.e. Pearson r between the 56 off-diagonal
         cells of the pooled human 8x8 confusion matrix (all conditions and mask states)
         and the model''s 8x8 confusion matrix on the test set.'
-      human_human_ceiling: 'N/A (split-half: 0.53526)'
+      human_human_ceiling: 'N/A (group ceiling: 0.83326)'
       human_human_ceiling_description: Not image level; Brain-Score uses a precomputed
-        group-level split-half confusion-matrix ceiling of 0.53526. Paper shows the
-        noise ceiling only as a shaded band in Fig 8A, with no number.
+        group-level confusion-matrix ceiling of 0.83326 (split-half correlation, Spearman-Brown
+        corrected, square-rooted). Paper shows the noise ceiling only as a shaded
+        band in Fig 8A, with no number.
     subjects:
       number_of_subjects: 231
       number_of_subjects_description: '231 recruited; 13 excluded; 218 analysed (Brain-Score
@@ -120,32 +121,36 @@ benchmarks:
         paper_reported_reliability_description: Not stated numerically (shown only
           as shaded noise-ceiling bands in Fig 7A and Fig 8A)
       ceiling:
-        ceiling_value: 0.53526
-        ceiling_value_description: 0.53526 (precomputed constant)
+        ceiling_value: 0.83326
+        ceiling_value_description: 0.83326 (precomputed constant). Version 1 used
+          0.53526, the uncorrected split-half correlation.
         ceiling_error: Not stated (no error attached)
-        ceiling_method: Subject split-half confusions, precomputed
-        ceiling_method_description: Per-subject 8x8 confusion matrices; 100 random
-          half-splits of subjects; average matrices within each half; Pearson r of
-          off-diagonal cells; mean over splits. Value is hard-coded (0.53526); _ceiling
-          calls random.sample without importing random, so it would fail if run.
+        ceiling_method: Subject split-half confusions, Spearman-Brown, sqrt, precomputed
+        ceiling_method_description: Per-subject 8x8 confusion matrices; 1000 random
+          half-splits of subjects (seed 0); average matrices within each half; Pearson
+          r of off-diagonal cells; mean over splits; Spearman-Brown correction to
+          all subjects; square root. Value is hard-coded (0.83326) and reproduced
+          by _ceiling.
         consistency_metric: Pearson r of half-group confusion cells
-        correction: none
-        correction_description: None (no Spearman-Brown correction)
-        number_of_splits: 100
+        correction: spearman_brown
+        correction_description: Spearman-Brown 2r/(1+r) extends the half-group reliability
+          to all subjects, whose pooled confusion matrix the model is compared with;
+          the square root turns that reliability into the ceiling of a correlation.
+        number_of_splits: 1000
         aggregation: Mean over split-half iterations
         unit_of_reliability: subject
         unit_of_reliability_description: Subjects (split into halves)
         reliability_threshold: N/A
         temporal: false
-        ceiling_summary: 'Stored split-half human consistency: about 0.54 for confusions,
-          about 1.0 for accuracy profile.'
+        ceiling_summary: 'Stored human consistency: about 0.83 for confusions (split-half,
+          corrected), about 1.0 for accuracy profile (split-half).'
         ceiling_summary_description: The human data are repeatedly split into two
           random halves, the same summary (confusion pattern or per-condition accuracy)
-          is computed for each half, and the halves are correlated; the average is
-          the ceiling. Brain-Score stores this as a fixed number and divides each
-          model's raw correlation by it. Human halves agree moderately on confusion
-          patterns (about 0.54) and almost perfectly on the per-condition accuracy
-          profile (about 1.0).
+          is computed for each half, and the halves are correlated and averaged. For
+          confusions that average (about 0.53) is corrected to the full group with
+          Spearman-Brown and square-rooted; for the accuracy profile it is used directly.
+          Brain-Score stores each ceiling as a fixed number and divides each model's
+          raw correlation by it.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: 'Accuracy ≥ 0.7 (paper; BS: no further filter)'
         unit_inclusion_criteria_description: Participants with mean accuracy >= 0.7
@@ -161,20 +166,20 @@ benchmarks:
         drift_handling: Not stated (accuracy stable across experiments)
         subject_variability_handling: Trials pooled across subjects
       description:
-        what_limits_reliability: Few errors in confusion cells keep the confusion
-          ceiling modest, about 0.54.
+        what_limits_reliability: Few errors in confusion cells keep the agreement
+          of human halves modest, about 0.53.
         what_limits_reliability_description: Each person did only one sub-experiment
           and saw each image once per condition, so each condition rests on a subset
           of participants and individual estimates are noisy. Because accuracy is
           high, the off-diagonal confusion cells hold few errors, which keeps the
-          confusion ceiling modest (about 0.54), while condition-level accuracy averages
-          many trials and is very stable (about 1.0). Uncontrolled online displays
-          add variability.
+          split-half agreement of the confusions modest (about 0.53; ceiling 0.83),
+          while condition-level accuracy averages many trials and is very stable (about
+          1.0). Uncontrolled online displays add variability.
     evaluation:
       mapping_and_comparison:
         mapping_method: 'Logistic readout (paper: fine-tuned heads)'
         mapping_hyperparameters: Logistic regression, C=1e-3
-        comparison_metric: Confusion-matrix Pearson r / 0.53526 ceiling
+        comparison_metric: Confusion-matrix Pearson r / 0.83326 ceiling
       data_splits:
         cross_validation: 'None: fixed train/test sets'
         split_unit: Stimulus set, 13,600 test
@@ -529,15 +534,15 @@ benchmarks:
           subjects
         reliability_threshold: N/A
         temporal: false
-        ceiling_summary: 'Stored split-half human consistency: about 0.54 for confusions,
-          about 1.0 for accuracy profile.'
+        ceiling_summary: 'Stored human consistency: about 0.83 for confusions (split-half,
+          corrected), about 1.0 for accuracy profile (split-half).'
         ceiling_summary_description: The human data are repeatedly split into two
           random halves, the same summary (confusion pattern or per-condition accuracy)
-          is computed for each half, and the halves are correlated; the average is
-          the ceiling. Brain-Score stores this as a fixed number and divides each
-          model's raw correlation by it. Human halves agree moderately on confusion
-          patterns (about 0.54) and almost perfectly on the per-condition accuracy
-          profile (about 1.0).
+          is computed for each half, and the halves are correlated and averaged. For
+          confusions that average (about 0.53) is corrected to the full group with
+          Spearman-Brown and square-rooted; for the accuracy profile it is used directly.
+          Brain-Score stores each ceiling as a fixed number and divides each model's
+          raw correlation by it.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: 'Accuracy ≥ 0.7 (paper; BS: no further filter)'
         unit_inclusion_criteria_description: Participants with mean accuracy >= 0.7
@@ -553,15 +558,15 @@ benchmarks:
         drift_handling: Not stated (accuracy stable across experiments)
         subject_variability_handling: Trials pooled across subjects
       description:
-        what_limits_reliability: Few errors in confusion cells keep the confusion
-          ceiling modest, about 0.54.
+        what_limits_reliability: Few errors in confusion cells keep the agreement
+          of human halves modest, about 0.53.
         what_limits_reliability_description: Each person did only one sub-experiment
           and saw each image once per condition, so each condition rests on a subset
           of participants and individual estimates are noisy. Because accuracy is
           high, the off-diagonal confusion cells hold few errors, which keeps the
-          confusion ceiling modest (about 0.54), while condition-level accuracy averages
-          many trials and is very stable (about 1.0). Uncontrolled online displays
-          add variability.
+          split-half agreement of the confusions modest (about 0.53; ceiling 0.83),
+          while condition-level accuracy averages many trials and is very stable (about
+          1.0). Uncontrolled online displays add variability.
     evaluation:
       mapping_and_comparison:
         mapping_method: 'Logistic readout (paper: fine-tuned heads)'

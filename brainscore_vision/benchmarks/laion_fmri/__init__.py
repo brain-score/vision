@@ -33,43 +33,60 @@ explicitly here.
 """
 
 from brainscore_vision import benchmark_registry
+
 from .benchmark import LAIONfMRI, LAIONfMRICKA, LAIONfMRIRSA
 
 # ── Per-subject pool ridgecv variants (HEADLINE) ──────────────────────────
 # Each subject's 5,833-image pool (1,121 shared + 4,712 subject-unique).
 # Exposes generalization to subject-specific stimulus distributions —
 # where weak models collapse and only strong models hold their score.
-benchmark_registry['Zerbe2026_fmri_persubject.V1-tau-ridgecv'] = lambda: LAIONfMRI('V1', 'tau', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.V1-ood-ridgecv'] = lambda: LAIONfMRI('V1', 'ood', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.V2-tau-ridgecv'] = lambda: LAIONfMRI('V2', 'tau', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.V2-ood-ridgecv'] = lambda: LAIONfMRI('V2', 'ood', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.V4-tau-ridgecv'] = lambda: LAIONfMRI('V4', 'tau', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.V4-ood-ridgecv'] = lambda: LAIONfMRI('V4', 'ood', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.IT-tau-ridgecv'] = lambda: LAIONfMRI('IT', 'tau', dataset_prefix='Zerbe2026_fmri_persubject')
-benchmark_registry['Zerbe2026_fmri_persubject.IT-ood-ridgecv'] = lambda: LAIONfMRI('IT', 'ood', dataset_prefix='Zerbe2026_fmri_persubject')
+benchmark_registry["Zerbe2026_fmri_persubject.V1-tau-ridgecv"] = lambda: LAIONfMRI(
+    "V1", "tau", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.V1-ood-ridgecv"] = lambda: LAIONfMRI(
+    "V1", "ood", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.V2-tau-ridgecv"] = lambda: LAIONfMRI(
+    "V2", "tau", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.V2-ood-ridgecv"] = lambda: LAIONfMRI(
+    "V2", "ood", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.V4-tau-ridgecv"] = lambda: LAIONfMRI(
+    "V4", "tau", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.V4-ood-ridgecv"] = lambda: LAIONfMRI(
+    "V4", "ood", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.IT-tau-ridgecv"] = lambda: LAIONfMRI(
+    "IT", "tau", dataset_prefix="Zerbe2026_fmri_persubject"
+)
+benchmark_registry["Zerbe2026_fmri_persubject.IT-ood-ridgecv"] = lambda: LAIONfMRI(
+    "IT", "ood", dataset_prefix="Zerbe2026_fmri_persubject"
+)
 
 # ── Shared pool ridgecv variants (cross-subject comparison) ───────────────
 # Same 1,492 images across every subject — comparable to Allen2022 / Hebart2023.
-benchmark_registry['Zerbe2026_fmri.V1-tau-ridgecv'] = lambda: LAIONfMRI('V1', 'tau')
-benchmark_registry['Zerbe2026_fmri.V1-ood-ridgecv'] = lambda: LAIONfMRI('V1', 'ood')
-benchmark_registry['Zerbe2026_fmri.V2-tau-ridgecv'] = lambda: LAIONfMRI('V2', 'tau')
-benchmark_registry['Zerbe2026_fmri.V2-ood-ridgecv'] = lambda: LAIONfMRI('V2', 'ood')
-benchmark_registry['Zerbe2026_fmri.V4-tau-ridgecv'] = lambda: LAIONfMRI('V4', 'tau')
-benchmark_registry['Zerbe2026_fmri.V4-ood-ridgecv'] = lambda: LAIONfMRI('V4', 'ood')
-benchmark_registry['Zerbe2026_fmri.IT-tau-ridgecv'] = lambda: LAIONfMRI('IT', 'tau')
-benchmark_registry['Zerbe2026_fmri.IT-ood-ridgecv'] = lambda: LAIONfMRI('IT', 'ood')
+benchmark_registry["Zerbe2026_fmri.V1-tau-ridgecv"] = lambda: LAIONfMRI("V1", "tau")
+benchmark_registry["Zerbe2026_fmri.V1-ood-ridgecv"] = lambda: LAIONfMRI("V1", "ood")
+benchmark_registry["Zerbe2026_fmri.V2-tau-ridgecv"] = lambda: LAIONfMRI("V2", "tau")
+benchmark_registry["Zerbe2026_fmri.V2-ood-ridgecv"] = lambda: LAIONfMRI("V2", "ood")
+benchmark_registry["Zerbe2026_fmri.V4-tau-ridgecv"] = lambda: LAIONfMRI("V4", "tau")
+benchmark_registry["Zerbe2026_fmri.V4-ood-ridgecv"] = lambda: LAIONfMRI("V4", "ood")
+benchmark_registry["Zerbe2026_fmri.IT-tau-ridgecv"] = lambda: LAIONfMRI("IT", "tau")
+benchmark_registry["Zerbe2026_fmri.IT-ood-ridgecv"] = lambda: LAIONfMRI("IT", "ood")
 
 # ── Shared pool RSA variants (representational alignment) ─────────────────
 # Per-subject RDM × model-RDM Spearman r, averaged across 5 subjects.
 # Only registered for the shared pool — Nili ceiling needs shared stimuli.
-benchmark_registry['Zerbe2026_fmri.V1-rdm-pearson'] = lambda: LAIONfMRIRSA('V1')
-benchmark_registry['Zerbe2026_fmri.V2-rdm-pearson'] = lambda: LAIONfMRIRSA('V2')
-benchmark_registry['Zerbe2026_fmri.V4-rdm-pearson'] = lambda: LAIONfMRIRSA('V4')
-benchmark_registry['Zerbe2026_fmri.IT-rdm-pearson'] = lambda: LAIONfMRIRSA('IT')
+benchmark_registry["Zerbe2026_fmri.V1-rdm-pearson"] = lambda: LAIONfMRIRSA("V1")
+benchmark_registry["Zerbe2026_fmri.V2-rdm-pearson"] = lambda: LAIONfMRIRSA("V2")
+benchmark_registry["Zerbe2026_fmri.V4-rdm-pearson"] = lambda: LAIONfMRIRSA("V4")
+benchmark_registry["Zerbe2026_fmri.IT-rdm-pearson"] = lambda: LAIONfMRIRSA("IT")
 
 # Linear CKA -- rides the same activation cache entry as the ridge/RSA variants
 # above, so these cost no additional forward pass once any Zerbe variant has run.
-benchmark_registry['Zerbe2026_fmri.V1-cka'] = lambda: LAIONfMRICKA('V1')
-benchmark_registry['Zerbe2026_fmri.V2-cka'] = lambda: LAIONfMRICKA('V2')
-benchmark_registry['Zerbe2026_fmri.V4-cka'] = lambda: LAIONfMRICKA('V4')
-benchmark_registry['Zerbe2026_fmri.IT-cka'] = lambda: LAIONfMRICKA('IT')
+benchmark_registry["Zerbe2026_fmri.V1-cka"] = lambda: LAIONfMRICKA("V1")
+benchmark_registry["Zerbe2026_fmri.V2-cka"] = lambda: LAIONfMRICKA("V2")
+benchmark_registry["Zerbe2026_fmri.V4-cka"] = lambda: LAIONfMRICKA("V4")
+benchmark_registry["Zerbe2026_fmri.IT-cka"] = lambda: LAIONfMRICKA("IT")

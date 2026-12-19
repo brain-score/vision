@@ -4,7 +4,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.V1-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -117,26 +117,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.864)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.864)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.V1-tau-ridge
-          records ceiling 0.864; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.864; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -149,11 +149,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -392,7 +392,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -420,7 +420,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.V1-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -533,26 +533,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.864)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.864)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.V1-ood-ridge
-          records ceiling 0.864; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.864; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -565,11 +565,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -808,7 +808,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -841,7 +841,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.V2-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -954,26 +954,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.829)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.829)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.V2-tau-ridge
-          records ceiling 0.829; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.829; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -986,11 +986,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -1229,7 +1229,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -1257,7 +1257,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.V2-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -1370,26 +1370,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.829)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.829)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.V2-ood-ridge
-          records ceiling 0.829; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.829; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -1402,11 +1402,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -1645,7 +1645,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -1678,7 +1678,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.V4-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -1793,26 +1793,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.799)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.799)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.V4-tau-ridge
-          records ceiling 0.799; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.799; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -1825,11 +1825,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -2062,7 +2062,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -2090,7 +2090,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.V4-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -2205,26 +2205,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.799)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.799)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.V4-ood-ridge
-          records ceiling 0.799; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.799; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -2237,11 +2237,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -2474,7 +2474,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -2507,7 +2507,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.IT-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -2621,26 +2621,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.748)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.748)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.IT-tau-ridge
-          records ceiling 0.748; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.748; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -2653,11 +2653,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -2896,7 +2896,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -2924,7 +2924,7 @@ benchmarks:
   Zerbe2026_fmri_persubject.IT-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -3038,26 +3038,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.748)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.748)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI_persubject.IT-ood-ridge
-          records ceiling 0.748; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.748; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -3070,11 +3070,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -3313,7 +3313,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -3346,7 +3346,7 @@ benchmarks:
   Zerbe2026_fmri.V1-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -3459,26 +3459,27 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.864)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.864)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.V1-tau-ridge
           records ceiling 0.864 (one shared-pool V1-tau row records 0.806); same for
-          tau/ood and both pools; may not match current code.
+          tau/ood and both pools; version 1 took the square root of NC, so it is not
+          comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -3491,11 +3492,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -3734,7 +3735,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -3762,7 +3763,7 @@ benchmarks:
   Zerbe2026_fmri.V1-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -3875,26 +3876,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.864)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.864)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.V1-ood-ridge
-          records ceiling 0.864; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.864; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -3907,11 +3908,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -4150,7 +4151,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -4183,7 +4184,7 @@ benchmarks:
   Zerbe2026_fmri.V2-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -4296,26 +4297,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.829)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.829)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.V2-tau-ridge
-          records ceiling 0.829; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.829; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -4328,11 +4329,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -4571,7 +4572,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -4599,7 +4600,7 @@ benchmarks:
   Zerbe2026_fmri.V2-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -4712,26 +4713,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.829)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.829)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.V2-ood-ridge
-          records ceiling 0.829; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.829; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -4744,11 +4745,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -4987,7 +4988,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -5020,7 +5021,7 @@ benchmarks:
   Zerbe2026_fmri.V4-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -5135,26 +5136,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.799)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.799)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.V4-tau-ridge
-          records ceiling 0.799; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.799; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -5167,11 +5168,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -5404,7 +5405,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -5432,7 +5433,7 @@ benchmarks:
   Zerbe2026_fmri.V4-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -5547,26 +5548,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.799)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.799)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.V4-ood-ridge
-          records ceiling 0.799; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.799; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -5579,11 +5580,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -5816,7 +5817,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -5849,7 +5850,7 @@ benchmarks:
   Zerbe2026_fmri.IT-tau-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -5963,26 +5964,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.748)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.748)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.IT-tau-ridge
-          records ceiling 0.748; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.748; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -5995,11 +5996,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -6238,7 +6239,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:
@@ -6266,7 +6267,7 @@ benchmarks:
   Zerbe2026_fmri.IT-ood-ridgecv:
     common:
       dataset: LAION-fMRI
-      benchmark_version: 1
+      benchmark_version: 2
       date_added: '2026-06-06'
       citation: Zerbe et al. 2026, VSS talk
       citation_description: 'Zerbe, J., Roth, J., Mell, M. M., Herholz, P., Knapen,
@@ -6380,26 +6381,26 @@ benchmarks:
           median nc_12rep: V1 44, V2 52, V4 60, IT 54 (% explainable variance).'
         signal_to_noise_ratio: Not stated (ncsnr maps released)
       ceiling:
-        ceiling_value: 'Runtime only (old: 0.748)'
+        ceiling_value: 'Runtime only (version 1, sqrt scale: 0.748)'
         ceiling_value_description: Not stated (computed at runtime from nc_12rep).
           For context, the repo baseline CSV under the pre-rename identifier LAION_fMRI.IT-ood-ridge
-          records ceiling 0.748; same for tau/ood and both pools; may not match current
-          code.
+          records ceiling 0.748; same for tau/ood and both pools; version 1 took the
+          square root of NC, so it is not comparable with version 2.
         ceiling_error: Runtime only (SEM, 5 subjects)
-        ceiling_method: sqrt ncsnr noise ceiling, median voxel
+        ceiling_method: ncsnr noise ceiling, median voxel
         ceiling_method_description: 'Per subject: median over the region''s retained
-          (filtered) voxels of sqrt(nc_12rep/100), i.e. the dataset''s published ncsnr
-          noise ceiling converted to correlation scale; benchmark ceiling = mean over
-          5 subjects. Ceiled score = (median voxel r)^2 / ceiling. METHODS.md claims
-          an internal-consistency ceiling, but ceiling_func overrides it and the loaded
-          internal_consistency ceiler is unused.'
-        consistency_metric: sqrt of ncsnr noise ceiling
+          (filtered) voxels of nc_12rep/100, i.e. the dataset''s published ncsnr noise
+          ceiling, already on the explained-variance scale; benchmark ceiling = mean
+          over 5 subjects. Ceiled score = (median voxel r)^2 / ceiling. ceiling_func
+          overrides the loaded internal_consistency ceiler, which is unused.'
+        consistency_metric: ncsnr noise ceiling (NC/100)
         correction: none
         correction_description: 'None in Brain-Score (no Spearman-Brown or split-half
-          correction). The published NC already contains a repeat-count term (mean
-          1/n_c) for 12-trial averages; Brain-Score only takes its square root and
-          makes no adjustment for the number of repeats actually averaged in its test
-          images. Score ceiled as explained variance: r^2 / ceiling.'
+          correction; the ceiling is an analytic reliability estimate). The published
+          NC already contains a repeat-count term (mean 1/n_c) for 12-trial averages;
+          Brain-Score uses it as is and makes no adjustment for the number of repeats
+          actually averaged in its test images. Score ceiled as explained variance:
+          r^2 / ceiling.'
         number_of_splits: N/A (analytic ncsnr)
         number_of_splits_description: N/A (analytic ncsnr estimate from repeats, no
           split-half resampling)
@@ -6412,11 +6413,11 @@ benchmarks:
           median voxel, averaged over subjects.
         ceiling_summary_description: Brain-Score does not estimate this ceiling from
           the benchmark's own split. It reuses the dataset authors' per-voxel reliability
-          map from the 881 images shown twelve times, converts each voxel's value
-          to a correlation-like bound, takes the median voxel in the region for each
-          subject, and averages the five subjects. Because it is a fixed property
-          of the voxels, the same ceiling applies to the tau and ood tests and to
-          both stimulus pools.
+          map from the 881 images shown twelve times, expresses each voxel's value
+          as the fraction of response variance that can be explained, takes the median
+          voxel in the region for each subject, and averages the five subjects. Because
+          it is a fixed property of the voxels, the same ceiling applies to the tau
+          and ood tests and to both stimulus pools.
       unit_inclusion_and_stability:
         unit_inclusion_criteria: Subject ROI mask + nc_12rep > 30%
         unit_inclusion_criteria_description: Voxels inside the subject's individually
@@ -6655,7 +6656,7 @@ benchmarks:
       - benchmark_code
       - brainscore_code
       note: 'Note: One answer also notes the squared-r over sqrt-NC scale mismatch;
-        supported by the code but not raised by the others.'
+        fixed in benchmark version 2, which uses NC without the square root.'
     - path: /reliability/unit_inclusion_and_stability/units_before_after_filtering
       status: undocumented
       sources:

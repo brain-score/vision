@@ -408,10 +408,27 @@ def _case_names(groups):
     return sorted(name for group in groups for name in group())
 
 
+def _reductions_keep_attrs():
+    return bool(xr.DataArray([1.], attrs={'pin': 1}).mean().attrs)
+
+
+# Owner decision 2026-12-20: a reduction outside Score takes the attribute default of the installed xarray. Later
+# xarray keeps the attributes after a reduction; these cases may then hold the attributes of their input.
+LATER_KEPT_ATTRS = {'internal_consistency_average_repetitions': {'stimulus_set', 'stimulus_set_identifier'}}
+
+
+def _without_kept_attrs(description, name):
+    if name not in LATER_KEPT_ATTRS or not _reductions_keep_attrs():
+        return description
+    assert set(description['attrs']) <= LATER_KEPT_ATTRS[name]
+    return {**description, 'attrs': {}}
+
+
 @pytest.mark.parametrize('name', _case_names(CASES))
 def test_operation(pins, name):
     operation = {key: value for group in CASES for key, value in group().items()}[name]
-    assert describe(operation(), sort_levels=name in SORTED_LEVELS) == pins['operations'][name]
+    description = describe(operation(), sort_levels=name in SORTED_LEVELS)
+    assert _without_kept_attrs(description, name) == pins['operations'][name]
 
 
 @pytest.mark.parametrize('name', _case_names(MONKEYPATCH_CASES))

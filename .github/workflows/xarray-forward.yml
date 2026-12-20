@@ -1,0 +1,62 @@
+name: xarray forward check
+# Runs the xarray pin tests and the tests of the repaired sites on the pinned xarray and on a later one, with vision
+# installed with the core of requirements-v2.txt and the later xarray installed over it. No pin changes. The later
+# cell also installs result_caching at the commit that repairs store_xarray for later xarray (the released 0.1.0
+# fails there on the legacy activation path). The tests need no credential and no download; tests marked as
+# private, slow or memory intense are left out.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feat/xarray-*']
+permissions:
+  contents: read
+jobs:
+  pins:
+    name: xarray ${{ matrix.xarray }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        xarray: ['2022.3.0', '2026.09.0']
+    env:
+      RESULTCACHING_DISABLE: '1'
+      RESULTCACHING_HOME: ${{ github.workspace }}/.result_caching_empty
+      BS_INSTALL_DEPENDENCIES: 'no'
+      # The same OpenBLAS kernel on each hosted runner: another CPU model makes OpenBLAS choose another kernel, which
+      # changes the last bits of np.corrcoef and, through exact ties, the rank correlations that the pins freeze.
+      OPENBLAS_CORETYPE: 'Haswell'
+      MARKERS: 'not private_access and not memory_intense and not slow and not travis_slow and not requires_gpu'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install vision with the pinned core, then xarray ${{ matrix.xarray }} over it
+        run: |
+          python -m pip install --upgrade pip setuptools
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-v2.txt
+          python -m pip install -e ".[test]"
+          python -m pip install "xarray==${{ matrix.xarray }}"
+      - name: Install result_caching with the store_xarray repair
+        if: ${{ matrix.xarray == '2026.09.0' }}
+        run: python -m pip install "result_caching @ git+https://github.com/brain-score/result_caching.git@33c4ac4056b075f5080d59f161ebe8d83a9ad171"
+      - name: Versions
+        run: |
+          python -c "import numpy, pandas, xarray, brainscore_core; print('xarray', xarray.__version__, 'numpy', numpy.__version__, 'pandas', pandas.__version__, 'core', brainscore_core.__file__)"
+          lscpu | grep -E '^(Model name|Flags):'
+          python -c "import numpy; numpy.show_config()"
+          python -c "import threadpoolctl; print(threadpoolctl.threadpool_info())"
+      - name: Pin tests
+        run: python -m pytest -p no:cacheprovider -q -rfE tests/test_xarray_pins.py
+      - name: Tests of the repaired sites
+        if: ${{ !cancelled() }}
+        run: >-
+          python -m pytest -p no:cacheprovider -q -rfE -m "$MARKERS"
+          tests/test_metric_helpers
+          tests/test_model_helpers/brain_transformation/test_temporal.py
+          tests/test_model_helpers/temporal/brain_transformation/test_temporal_ops.py
+          brainscore_vision/metrics/rdm/test.py
+          brainscore_vision/metrics/internal_consistency/test.py
+          brainscore_vision/benchmarks/laion_fmri/test.py

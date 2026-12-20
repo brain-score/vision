@@ -122,7 +122,8 @@ class _Bracci2019RSA(BenchmarkBase):
             centered_data_list.append(subject_centered_data)
 
         # Concatenate all the subject-centered data back into a single assembly
-        full_centered_assembly = xr.concat(centered_data_list, dim="neuroid")
+        full_centered_assembly = xr.concat(centered_data_list, dim="neuroid",
+                                           coords="different", compat="equals", join="outer")
 
         return full_centered_assembly
 

@@ -3,6 +3,7 @@ import numpy as np
 
 from brainscore_vision.benchmark_helpers.neural_common import Score
 from brainscore_vision.metric_helpers.transformations import standard_error_of_the_mean
+from brainscore_vision.utils._xarray_forms import levels_are_coordinates
 
 from .xarray_utils import apply_over_dims, recursive_op
 
@@ -52,7 +53,13 @@ class SpanOps:
         assembly_type = type(assembly)
         size = assembly.sizes[self.aggregated_dim]
         assembly = xr.DataArray(assembly)  # xarray cannot deal with stacking MultiIndex (pydata/xarray#1554)
+        later = levels_are_coordinates(assembly)
+        levels = [level for dim in self.source_dims if dim in assembly.indexes
+                  for level in assembly.indexes[dim].names if level not in (dim, None)]
         assembly = assembly.reset_index(self.source_dims)
+        if later:  # later xarray keeps each level at its place: put them last, in source_dims order, as 2022.3.0 does
+            assembly = assembly.drop_vars(levels).assign_coords(
+                {level: assembly.coords[level].variable for level in levels})
         assembly = assembly.rename({dim:dim+"_" for dim in self.source_dims})  # we'll call stacked timebins "presentation"
         assembly = assembly.stack({self.aggregated_dim : [dim+"_" for dim in self.source_dims]})
         if self.resample:

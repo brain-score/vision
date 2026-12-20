@@ -8,6 +8,7 @@ from brainscore_core.supported_data_standards.brainio.assemblies import DataAsse
 from brainscore_core import Score
 from brainscore_vision.benchmarks import BenchmarkBase
 from brainscore_vision.model_interface import BrainModel
+from brainscore_vision.utils._xarray_forms import levels_are_coordinates, plain_coords
 from .screen import place_on_screen
 
 
@@ -155,6 +156,8 @@ class TrainTestNeuralBenchmark(BenchmarkBase):
             score.attrs[Score.RAW_VALUES_KEY] = Score(np.mean([s.raw.values for s in scores_dict.values()]))
             score.attrs[Score.RAW_VALUES_KEY].attrs[Score.RAW_VALUES_KEY] = xr.concat(scores_dict.values(), 
                                                                                       dim=self.alpha_coord, 
+                                                                                      coords='different',
+                                                                                      compat='equals', join='outer',
                                                                                       combine_attrs='drop')
             
             # the ceiling is the overall ceiling aggregated across all neuroids irrespective of splits
@@ -415,6 +418,27 @@ def flatten_timebins_into_neuroids(assembly: DataArray) -> DataArray:
         1
     )
 
+    time_bin_start = assembly.coords['time_bin_start']
+    assert len(time_bin_start) == n_timebins, "time_bin_start length does not match number of time bins"
+    recording_times = np.tile(time_bin_start, reps=assembly.shape[1])
+    window_start = assembly.coords['time_bin_start'].values[0]
+    window_end = assembly.coords['time_bin_end'].values[-1]
+    flattened_coords = {
+        "recording_time": ("neuroid", recording_times),
+        "time_bin_start": ("time_bin", [window_start]),
+        "time_bin_end": ("time_bin", [window_end]),
+    }
+
+    if levels_are_coordinates(assembly):
+        # later xarray: each neuroid level repeated n_timebins times, as plain values; the constructor builds the
+        # index again, with recording_time after the levels as on xarray 2022.3.0
+        coords = plain_coords(assembly, without=("time_bin",))
+        coords.update({level: ("neuroid", np.repeat(coords[level][1], n_timebins))
+                       for level in assembly.indexes['neuroid'].names})
+        flattened_assembly = type(assembly)(flattened_data, dims=assembly.dims, coords={**coords, **flattened_coords})
+        flattened_assembly.attrs = attributes
+        return flattened_assembly
+
     # expand the presentation dim x n_timebins
     coords = {k: v for k, v in assembly.coords.items() if k != "time_bin"}
     old_index = coords['neuroid'].to_index()
@@ -422,21 +446,11 @@ def flatten_timebins_into_neuroids(assembly: DataArray) -> DataArray:
     np.repeat(old_index.to_numpy(), n_timebins),
     names=old_index.names
     )
-    time_bin_start = assembly.coords['time_bin_start']
-    assert len(time_bin_start) == n_timebins, "time_bin_start length does not match number of time bins"
-    recording_times = np.tile(time_bin_start, reps=assembly.shape[1])
-    window_start = assembly.coords['time_bin_start'].values[0]
-    window_end = assembly.coords['time_bin_end'].values[-1]
 
     flattened_assembly = type(assembly)(
         flattened_data,
         dims=assembly.dims,
-        coords={
-                "recording_time": ("neuroid", recording_times),
-                "time_bin_start": ("time_bin", [window_start]),
-                "time_bin_end": ("time_bin", [window_end]),
-                **coords
-        },
+        coords={**flattened_coords, **coords},
     )
     flattened_assembly.attrs = attributes
     return flattened_assembly

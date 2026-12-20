@@ -132,7 +132,8 @@ def load_full_assembly(region: str,
                          dataset_prefix=dataset_prefix,
                          noise_ceiling_threshold=noise_ceiling_threshold)
 
-    combined = type(train)(xr.concat([train, test], dim='presentation'))
+    combined = type(train)(xr.concat([train, test], dim='presentation',
+                                     coords='different', compat='equals', join='outer'))
 
     train_stimuli = train.stimulus_set
     test_stimuli = test.stimulus_set

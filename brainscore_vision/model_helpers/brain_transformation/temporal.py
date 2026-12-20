@@ -5,6 +5,7 @@ from typing import List, Tuple
 from brainscore_core.supported_data_standards.brainio.assemblies import merge_data_arrays, walk_coords, DataAssembly
 from brainscore_vision.model_helpers.utils import fullname
 from brainscore_vision.model_interface import BrainModel
+from brainscore_vision.utils._xarray_forms import levels_are_coordinates, plain_coords
 
 
 def iterable_to_list(arr):
@@ -118,7 +119,10 @@ def assembly_time_align(
     ret_data = np.stack(ret_data, -1)  # can be memory-intensive
 
     # create assembly
-    coords = {k: v for k, v in source.coords.items() if k != "time_bin"}
+    if levels_are_coordinates(source):  # later xarray: the levels as plain values, without those of time_bin
+        coords = plain_coords(source, without=("time_bin",))
+    else:
+        coords = {k: v for k, v in source.coords.items() if k != "time_bin"}
     ret = type(source)(
         ret_data,
         dims=source.dims,

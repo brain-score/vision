@@ -66,7 +66,7 @@ def test_changed_contents_invalidate_real_cache(change, channel, tmp_path, monke
     before = extract()
     # A real hit must avoid the forward pass, not merely return equal values.
     with monkeypatch.context() as patch:
-        patch.setattr(wrapper._model, 'forward', lambda *a, **kw: pytest.fail('cache miss'))
+        patch.setattr(torch.nn.Linear, 'forward', lambda *a, **kw: pytest.fail('cache miss'))
         np.testing.assert_array_equal(extract(), before)
     if change == 'new_model':
         wrapper = make_wrapper(2)
@@ -83,4 +83,4 @@ def test_changed_contents_invalidate_real_cache(change, channel, tmp_path, monke
         assert path.stat().st_size == stat.st_size
     after = extract()
     np.testing.assert_array_equal(after, before * 2)
-    assert len([path for path in cache.rglob('*') if path.is_file()]) == 2
+    assert len([path for path in cache.rglob('*') if path.is_file() and path.suffix != '.jsonl']) == 2

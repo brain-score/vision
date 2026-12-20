@@ -575,7 +575,7 @@ def load_full_assembly_one_subject(
         noise_ceiling_coord=noise_ceiling_coord,
     )
 
-    combined = xr.concat([train, test], dim="presentation")
+    combined = xr.concat([train, test], dim="presentation", coords="different", compat="equals", join="outer")
 
     # Build the stim_set covering both train + test stim. We can't `xr.concat`
     # stimulus_set DataFrames so combine via pandas.

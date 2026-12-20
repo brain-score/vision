@@ -156,6 +156,8 @@ class TrainTestNeuralBenchmark(BenchmarkBase):
             score.attrs[Score.RAW_VALUES_KEY] = Score(np.mean([s.raw.values for s in scores_dict.values()]))
             score.attrs[Score.RAW_VALUES_KEY].attrs[Score.RAW_VALUES_KEY] = xr.concat(scores_dict.values(), 
                                                                                       dim=self.alpha_coord, 
+                                                                                      coords='different',
+                                                                                      compat='equals', join='outer',
                                                                                       combine_attrs='drop')
             
             # the ceiling is the overall ceiling aggregated across all neuroids irrespective of splits

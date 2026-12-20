@@ -140,8 +140,9 @@ def apply_over_dims(callable, *asms, dims, njobs=-1):
         if not xarr:
             return
         else:
-            xarr = xr.concat(xarr, dim=dim)
-            attrs = {k: xr.concat(vs, dim=dim) for k,vs in attrs.items()}
+            xarr = xr.concat(xarr, dim=dim, coords='different', compat='equals', join='outer')
+            attrs = {k: xr.concat(vs, dim=dim, coords='different', compat='equals', join='outer')
+                     for k,vs in attrs.items()}
             xarr.coords[dim] = asms[0].coords[dim]
             for k,v in attrs.items():
                 attrs[k].coords[dim] = asms[0].coords[dim]

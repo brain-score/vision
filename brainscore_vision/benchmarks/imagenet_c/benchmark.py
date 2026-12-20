@@ -117,7 +117,7 @@ class Imagenet_C_Category(BenchmarkBase):
         scores = xr.concat([
             Imagenet_C_Type(self.stimulus_set, noise_type, self.noise_category)(candidate)
             for noise_type in self.noise_types
-        ], dim='presentation')
+        ], dim='presentation', coords='different', compat='equals', join='outer')
         assert len(set(scores['noise_type'].values)) == len(self.noise_types)
         center = np.mean(scores)
         error = np.std(scores)
@@ -146,7 +146,7 @@ class Imagenet_C_Type(BenchmarkBase):
         score = xr.concat([
             Imagenet_C_Individual(self.stimulus_set, noise_level, self.noise_type, self.noise_category)(candidate)
             for noise_level in range(1, 6)
-        ], dim='presentation')
+        ], dim='presentation', coords='different', compat='equals', join='outer')
         return score
 
 

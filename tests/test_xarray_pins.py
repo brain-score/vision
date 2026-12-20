@@ -444,11 +444,24 @@ def _without_extra_scalars(description, name):
     return {**description, 'coords': {**description['coords'], '': rest}}
 
 
+# Later xarray gives the text values of a level with a unicode dtype, not object. extract_coord builds its data from
+# these values; its caller (Split.build_splits) uses their length and the values themselves, which stay equal.
+LATER_TEXT_DATA = {'extract_coord', 'extract_coord_unique'}
+
+
+def _with_object_text_data(description, name):
+    if name not in LATER_TEXT_DATA or not description['data_dtype'].startswith('<U'):
+        return description
+    assert all(isinstance(value, str) for value in description['data']), f'{name}: data is not text'
+    return {**description, 'data_dtype': 'object'}
+
+
 @pytest.mark.parametrize('name', _case_names(CASES))
 def test_operation(pins, name):
     operation = {key: value for group in CASES for key, value in group().items()}[name]
     description = describe(operation(), sort_levels=name in SORTED_LEVELS)
     description = _without_extra_scalars(_without_kept_attrs(description, name), name)
+    description = _with_object_text_data(description, name)
     assert description == pins['operations'][name]
 
 
@@ -456,6 +469,15 @@ def test_operation(pins, name):
 def test_loader(pins, monkeypatch, name):
     operation = {key: value for group in MONKEYPATCH_CASES for key, value in group().items()}[name]
     assert _without_extra_scalars(describe(operation(monkeypatch)), name) == pins['operations'][name]
+
+
+def test_text_data_is_checked():
+    """The check of the text data accepts a unicode dtype only for text values."""
+    pin = {'data': ['a', 'b'], 'data_dtype': 'object'}
+    assert _with_object_text_data({**pin, 'data_dtype': '<U1'}, 'extract_coord') == pin
+    with pytest.raises(AssertionError):
+        _with_object_text_data({'data': ['a', 1], 'data_dtype': '<U1'}, 'extract_coord')
+    assert _with_object_text_data({**pin, 'data_dtype': '<U1'}, 'rdm') != pin
 
 
 def test_extra_scalars_are_checked():
@@ -476,10 +498,11 @@ def test_no_pin_without_case(pins):
 
 # The modules that take the later form where levels_are_coordinates is true, and the cases that reach them.
 LATER_FORM_MODULES = ['brainscore_vision.benchmark_helpers.neural_common', 'brainscore_vision.metrics.rdm.metric',
-                      'brainscore_vision.model_helpers.brain_transformation.temporal']
+                      'brainscore_vision.model_helpers.brain_transformation.temporal',
+                      'brainscore_vision.metric_helpers.temporal']
 LATER_FORM_CASES = ['flatten_timebins_into_neuroids', 'assembly_time_align_portion', 'assembly_time_align_center',
                     'rdm', 'rdm_neuroid_first', 'rdm_similarity', 'rdm_metric', 'rsa_ceiling',
-                    'bracci_human_ceiling']
+                    'bracci_human_ceiling', 'span_time']
 
 
 @pytest.mark.parametrize('name', LATER_FORM_CASES)

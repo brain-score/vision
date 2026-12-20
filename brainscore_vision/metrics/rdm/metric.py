@@ -75,13 +75,13 @@ class RDMSimilarity:
         self._comparison_coord = comparison_coord
 
     def __call__(self, rdm_assembly1, rdm_assembly2):
-        # align
-        rdm_assembly1 = self.multishape_preserved_sort(rdm_assembly1)
-        rdm_assembly2 = self.multishape_preserved_sort(rdm_assembly2)
-        assert (rdm_assembly1[self._comparison_coord].values == rdm_assembly2[self._comparison_coord].values).all()
+        # align on plain values: later xarray refuses most operations on the dimensions (presentation, presentation)
+        values1, comparison_values1 = self._sorted_values(rdm_assembly1)
+        values2, comparison_values2 = self._sorted_values(rdm_assembly2)
+        assert (comparison_values1 == comparison_values2).all()
 
-        triu1 = self._triangulars(rdm_assembly1.values)
-        triu2 = self._triangulars(rdm_assembly2.values)
+        triu1 = self._triangulars(values1)
+        triu2 = self._triangulars(values2)
         corr, p = spearmanr(triu1, triu2)
         return corr
 
@@ -94,6 +94,14 @@ class RDMSimilarity:
         # index and retrieve upper triangular
         triangular_indices = np.triu_indices(values.shape[0], k=1)
         return values[triangular_indices]
+
+    def _sorted_values(self, assembly):
+        """The values and the comparison values, sorted by the comparison values as `multishape_preserved_sort` does."""
+        comparison_dims = assembly[self._comparison_coord].dims
+        assert set(assembly.dims) == set(comparison_dims), "multi-dimensional case not implemented"
+        comparison_values = assembly[self._comparison_coord].values
+        indices = np.argsort(comparison_values)
+        return assembly.values[np.ix_(indices, indices)], comparison_values[indices]
 
     def multishape_preserved_sort(self, assembly):
         comparison_dims = assembly[self._comparison_coord].dims

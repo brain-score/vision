@@ -58,7 +58,7 @@ class RDM:
     def __call__(self, assembly):
         assert len(assembly.dims) == 2
         correlations = np.corrcoef(assembly) if assembly.dims[-1] == self._neuroid_dim else np.corrcoef(assembly.T).T
-        coords = {coord: coord_value for coord, coord_value in assembly.coords.items() if coord != self._neuroid_dim}
+        coords = {coord: coord_value for coord, coord_value in assembly.coords.items() if self._neuroid_dim not in coord_value.dims}
         dims = [dim if dim != self._neuroid_dim else assembly.dims[(i - 1) % len(assembly.dims)]
                 for i, dim in enumerate(assembly.dims)]
         similarities = DataAssembly(correlations, coords=coords, dims=dims)

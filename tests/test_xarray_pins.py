@@ -424,17 +424,50 @@ def _without_kept_attrs(description, name):
     return {**description, 'attrs': {}}
 
 
+# A squeeze of a dimension with a MultiIndex keeps each level as a scalar coordinate on later xarray, beside the scalar
+# dimension coordinate with the tuple of the level values that xarray 2022.3.0 gives. No caller depends on their
+# absence. On later xarray these cases may hold exactly these extra coordinates, with the values of the tuple.
+LATER_EXTRA_SCALARS = {'freeman_load_assembly': ('time_bin', ['time_bin_start', 'time_bin_end']),
+                       'temporal_aligned_one_bin': ('time_bin', ['time_bin_start', 'time_bin_end'])}
+
+
+def _without_extra_scalars(description, name):
+    if name not in LATER_EXTRA_SCALARS:
+        return description
+    dim, levels = LATER_EXTRA_SCALARS[name]
+    scalars = {entry[0]: entry for entry in description['coords'].get('', [])}
+    if not any(level in scalars for level in levels):
+        return description
+    assert sorted(level for level in levels if level in scalars) == sorted(levels), f'{name}: {sorted(scalars)}'
+    assert [scalars[level][2] for level in levels] == scalars[dim][2], f'{name}: levels differ from {dim}'
+    rest = [entry for entry in description['coords'][''] if entry[0] not in levels]
+    return {**description, 'coords': {**description['coords'], '': rest}}
+
+
 @pytest.mark.parametrize('name', _case_names(CASES))
 def test_operation(pins, name):
     operation = {key: value for group in CASES for key, value in group().items()}[name]
     description = describe(operation(), sort_levels=name in SORTED_LEVELS)
-    assert _without_kept_attrs(description, name) == pins['operations'][name]
+    description = _without_extra_scalars(_without_kept_attrs(description, name), name)
+    assert description == pins['operations'][name]
 
 
 @pytest.mark.parametrize('name', _case_names(MONKEYPATCH_CASES))
 def test_loader(pins, monkeypatch, name):
     operation = {key: value for group in MONKEYPATCH_CASES for key, value in group().items()}[name]
-    assert describe(operation(monkeypatch)) == pins['operations'][name]
+    assert _without_extra_scalars(describe(operation(monkeypatch)), name) == pins['operations'][name]
+
+
+def test_extra_scalars_are_checked():
+    """The check of the extra scalar coordinates accepts the levels of the tuple only, with its values."""
+    pin = {'coords': {'': [['time_bin', 'text or object', [70, 170], '{}']]}}
+    later = {'coords': {'': pin['coords'][''] + [['time_bin_start', 'int64', 70, '{}'],
+                                                 ['time_bin_end', 'int64', 170, '{}']]}}
+    assert _without_extra_scalars(later, 'temporal_aligned_one_bin') == pin
+    wrong = {'coords': {'': pin['coords'][''] + [['time_bin_start', 'int64', 71, '{}'],
+                                                 ['time_bin_end', 'int64', 170, '{}']]}}
+    with pytest.raises(AssertionError):
+        _without_extra_scalars(wrong, 'temporal_aligned_one_bin')
 
 
 def test_no_pin_without_case(pins):

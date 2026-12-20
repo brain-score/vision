@@ -5,6 +5,7 @@ from brainscore_core.supported_data_standards.brainio.assemblies import DataAsse
 from brainscore_core.metrics import Metric, Score
 from brainscore_vision.metric_helpers import Defaults as XarrayDefaults
 from brainscore_vision.metric_helpers.transformations import TestOnlyCrossValidation
+from brainscore_vision.utils._xarray_forms import levels_are_coordinates, plain_coords
 
 
 class RDMCrossValidated(Metric):
@@ -58,7 +59,11 @@ class RDM:
     def __call__(self, assembly):
         assert len(assembly.dims) == 2
         correlations = np.corrcoef(assembly) if assembly.dims[-1] == self._neuroid_dim else np.corrcoef(assembly.T).T
-        coords = {coord: coord_value for coord, coord_value in assembly.coords.items() if coord != self._neuroid_dim}
+        if levels_are_coordinates(assembly):  # later xarray: the levels as plain values, without those of neuroid
+            coords = plain_coords(assembly, without=(self._neuroid_dim,))
+        else:
+            coords = {coord: coord_value for coord, coord_value in assembly.coords.items()
+                      if coord != self._neuroid_dim}
         dims = [dim if dim != self._neuroid_dim else assembly.dims[(i - 1) % len(assembly.dims)]
                 for i, dim in enumerate(assembly.dims)]
         similarities = DataAssembly(correlations, coords=coords, dims=dims)

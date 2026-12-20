@@ -424,6 +424,29 @@ def test_no_pin_without_case(pins):
     assert sorted(pins['operations']) == _case_names(CASES + MONKEYPATCH_CASES)
 
 
+# The modules that take the later form where levels_are_coordinates is true, and the cases that reach them.
+LATER_FORM_MODULES = ['brainscore_vision.benchmark_helpers.neural_common', 'brainscore_vision.metrics.rdm.metric',
+                      'brainscore_vision.model_helpers.brain_transformation.temporal']
+LATER_FORM_CASES = ['flatten_timebins_into_neuroids', 'assembly_time_align_portion', 'assembly_time_align_center',
+                    'rdm', 'rdm_neuroid_first', 'rdm_similarity', 'rdm_metric', 'rsa_ceiling',
+                    'bracci_human_ceiling']
+
+
+@pytest.mark.parametrize('name', LATER_FORM_CASES)
+def test_later_form_gives_the_pins(pins, monkeypatch, name):
+    """The later form of each repaired site, run on the installed xarray, gives the frozen result."""
+    import importlib
+    for module in LATER_FORM_MODULES:
+        monkeypatch.setattr(importlib.import_module(module), 'levels_are_coordinates', lambda assembly: True)
+    operation = {key: value for group in CASES for key, value in group().items()}[name]
+    assert describe(operation()) == pins['operations'][name]
+
+
+def test_levels_are_coordinates_needs_a_multi_index():
+    from brainscore_vision.utils._xarray_forms import levels_are_coordinates
+    assert not levels_are_coordinates(DataAssembly([1, 2], coords={'x': [0, 1]}, dims=['x']))
+
+
 # The arguments that the concat sites of a score path write out: the defaults of xarray 2022.3.0, which later xarray
 # changes. On xarray 2022.3.0 they are the defaults of the installed xarray.
 CONCAT_ARGUMENTS = {'coords': 'different', 'compat': 'equals', 'join': 'outer'}

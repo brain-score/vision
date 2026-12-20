@@ -75,10 +75,18 @@ class RDMSimilarity:
         self._comparison_coord = comparison_coord
 
     def __call__(self, rdm_assembly1, rdm_assembly2):
-        # align on plain values: later xarray refuses most operations on the dimensions (presentation, presentation)
-        values1, comparison_values1 = self._sorted_values(rdm_assembly1)
-        values2, comparison_values2 = self._sorted_values(rdm_assembly2)
-        assert (comparison_values1 == comparison_values2).all()
+        if levels_are_coordinates(rdm_assembly1) or levels_are_coordinates(rdm_assembly2):
+            # later xarray: align on plain values; it refuses most operations on the dimensions
+            # (presentation, presentation)
+            values1, comparison_values1 = self._sorted_values(rdm_assembly1)
+            values2, comparison_values2 = self._sorted_values(rdm_assembly2)
+            assert (comparison_values1 == comparison_values2).all()
+        else:
+            # align
+            rdm_assembly1 = self.multishape_preserved_sort(rdm_assembly1)
+            rdm_assembly2 = self.multishape_preserved_sort(rdm_assembly2)
+            assert (rdm_assembly1[self._comparison_coord].values == rdm_assembly2[self._comparison_coord].values).all()
+            values1, values2 = rdm_assembly1.values, rdm_assembly2.values
 
         triu1 = self._triangulars(values1)
         triu2 = self._triangulars(values2)

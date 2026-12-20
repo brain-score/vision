@@ -492,6 +492,26 @@ def test_later_form_gives_the_pins(pins, monkeypatch, name):
     assert describe(operation()) == pins['operations'][name]
 
 
+def test_rdm_similarity_calls_an_overridden_sort():
+    """On xarray 2022.3.0 the comparison sorts each RDM with `multishape_preserved_sort`, as before: a subclass that
+    overrides it changes the result."""
+    from brainscore_vision.metrics.rdm.metric import RDM, RDMSimilarity
+    from brainscore_vision.utils._xarray_forms import levels_are_coordinates
+    rdm = RDM()(presentation_neuroid())
+    if levels_are_coordinates(rdm):
+        pytest.skip('later xarray compares two RDMs on their plain values')
+
+    class Reversing(RDMSimilarity):
+        def multishape_preserved_sort(self, assembly):
+            result = super().multishape_preserved_sort(assembly)
+            return -result if assembly.attrs.get('reverse') else result
+
+    flagged = rdm.copy()
+    flagged.attrs['reverse'] = True
+    assert RDMSimilarity()(rdm, flagged) == pytest.approx(1)
+    assert Reversing()(rdm, flagged) == -0.9999999999999999
+
+
 def test_levels_are_coordinates_needs_a_multi_index():
     from brainscore_vision.utils._xarray_forms import levels_are_coordinates
     assert not levels_are_coordinates(DataAssembly([1, 2], coords={'x': [0, 1]}, dims=['x']))

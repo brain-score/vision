@@ -12,9 +12,9 @@ jobs:
   coordinated:
     name: UMI v2
     # Update the workflow and runner revision together.
-    uses: KartikP/brainscore-unified/.github/workflows/offline-tests.yml@6fd89a9450dd39275efc5527b9f8d9ac32be74c2
+    uses: KartikP/brainscore-unified/.github/workflows/offline-tests.yml@edf86b891872740412fe80efc034b9c199e90abc
     with:
       candidate: vision
       candidate_repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       candidate_revision: ${{ github.event.pull_request.head.sha || github.sha }}
-      unified_revision: 6fd89a9450dd39275efc5527b9f8d9ac32be74c2
+      unified_revision: edf86b891872740412fe80efc034b9c199e90abc

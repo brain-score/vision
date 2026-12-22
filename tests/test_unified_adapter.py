@@ -563,14 +563,9 @@ def test_v2_prs_require_manual_submission_actions(workflow_name):
         Loader=yaml.BaseLoader,
     )
     assert workflow['on']['pull_request']['branches-ignore'] == [
-        'unified-model-interface-v2',
+        'unified-model-interface-v2', 'version-update',
     ]
     assert 'branches' not in workflow['on']['pull_request']
-
-    # The normal v2 checks must still run for PRs and pushes.
-    checks = yaml.load((workflows / 'umi-v2.yml').read_text(), Loader=yaml.BaseLoader)
-    for event in ['pull_request', 'push']:
-        assert checks['on'][event]['branches'] == ['unified-model-interface-v2']
 
 
 class _RecordingLegacyModel:

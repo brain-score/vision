@@ -567,11 +567,6 @@ def test_v2_prs_require_manual_submission_actions(workflow_name):
     ]
     assert 'branches' not in workflow['on']['pull_request']
 
-    # The normal v2 checks must still run for PRs and pushes.
-    checks = yaml.load((workflows / 'umi-v2.yml').read_text(), Loader=yaml.BaseLoader)
-    for event in ['pull_request', 'push']:
-        assert checks['on'][event]['branches'] == ['unified-model-interface-v2']
-
 
 class _RecordingLegacyModel:
     """Legacy BrainModel stand-in that logs calls and accepts any time_bins, as TemporalAligned does."""

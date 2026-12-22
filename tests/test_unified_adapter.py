@@ -563,7 +563,7 @@ def test_v2_prs_require_manual_submission_actions(workflow_name):
         Loader=yaml.BaseLoader,
     )
     assert workflow['on']['pull_request']['branches-ignore'] == [
-        'unified-model-interface-v2', 'version-update',
+        'unified-model-interface-v2',
     ]
     assert 'branches' not in workflow['on']['pull_request']
 

@@ -20,7 +20,7 @@ name: Check if PR is automergeable
 
 on:
   pull_request:
-    branches-ignore: [unified-model-interface-v2, version-update]
+    branches-ignore: [unified-model-interface-v2]
     types: [labeled, synchronize]
   status:
 

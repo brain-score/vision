@@ -375,7 +375,7 @@ def split_training_test_images(crossdomain_data_dictionary):
             background_ids_silhouette_img = test_images.background_id.values
 
         elif crossdomain in SILHOUETTE_DOMAINS:
-            test_indices = np.where(np.in1d(crossdomain_data.background_id, background_ids_silhouette_img))
+            test_indices = np.where(np.isin(crossdomain_data.background_id, background_ids_silhouette_img))
             test_images = crossdomain_data[test_indices]
         else:
             test_images, _ = reduce_data_num_images(data_complete=crossdomain_data, number_images=OOD_TEST_IMAGES_NUM)

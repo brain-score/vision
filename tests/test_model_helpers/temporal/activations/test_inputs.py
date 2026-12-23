@@ -1,7 +1,9 @@
 import os
 import numpy as np
+import pytest
+from PIL import Image as PILImage
 
-from brainscore_vision.model_helpers.activations.temporal.inputs import Video, Image
+from brainscore_vision.model_helpers.activations.temporal.inputs import Video, Image, video as video_module
 
 
 """This module tests model_helpers.activations.temporal.inputs
@@ -101,3 +103,26 @@ def test_video():
 def test_image():
     img = Image.from_path(img_path)
     assert img.set_size((10, 12)).to_numpy().shape[:2] == (12, 10)
+
+
+@pytest.mark.parametrize('frame_count', ['from the file', -2 ** 63])
+def test_still_image_gives_equal_frames_and_integer_indices(tmp_path, monkeypatch, frame_count):
+    # OpenCV reports -2**63 frames for some still images. The largest index is then below int64:
+    # numpy 1 answers with an object array, numpy 2 raises an OverflowError.
+    pixels = np.random.default_rng(0).integers(0, 256, (12, 16, 3), dtype=np.uint8)
+    path = str(tmp_path / 'still.png')
+    PILImage.fromarray(pixels).save(path)
+    if frame_count != 'from the file':
+        fps = 25.
+        monkeypatch.setattr(video_module, 'get_video_stats',
+                            lambda _: (fps, frame_count / fps * 1000, (16, 12)))
+    seen = []
+    get_frames = video_module.VideoFromImage.get_frames
+    monkeypatch.setattr(video_module.VideoFromImage, 'get_frames',
+                        lambda self, indices: seen.append(indices) or get_frames(self, indices))
+
+    frames = Video.from_img_path(path, 500, 30).to_numpy()
+
+    np.testing.assert_array_equal(frames, np.repeat(pixels[np.newaxis], 15, axis=0))
+    assert frames.dtype == np.uint8
+    assert [indices.dtype for indices in seen] == [np.dtype(int)]

@@ -117,7 +117,9 @@ def load_assembly(dataset):
     # convert condition float to string to avoid xarray indexing errors.
     # See https://app.travis-ci.com/github/brain-score/brain-score/builds/256059224
     assembly = cast_coordinate_type(assembly, coordinate='condition', newtype=str)
-    assembly.attrs['stimulus_set']['condition'] = assembly.attrs['stimulus_set']['condition'].astype(str)
+    # object dtype: the text dtype of pandas 3 would keep a missing condition as NaN in place of the text 'nan'
+    condition = assembly.attrs['stimulus_set']['condition']
+    assembly.attrs['stimulus_set']['condition'] = condition.astype(object).map(str).astype(object)
     return assembly
 
 

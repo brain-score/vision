@@ -1,12 +1,15 @@
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 from pytest import approx
 
 from brainscore_core.supported_data_standards.brainio.assemblies import BehavioralAssembly
+from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
 from brainscore_vision import benchmark_registry, load_benchmark
 from brainscore_vision.benchmark_helpers import PrecomputedFeatures
+from brainscore_vision.benchmarks.geirhos2021 import benchmark as geirhos_benchmark
 from brainscore_vision.benchmarks.geirhos2021.benchmark import DATASETS, cast_coordinate_type
 from brainscore_core.supported_data_standards.brainio import s3
 
@@ -49,6 +52,37 @@ from brainscore_core.supported_data_standards.brainio import s3
 ])
 def test_benchmark_registry(benchmark):
     assert benchmark in benchmark_registry
+
+
+@pytest.fixture(params=[False, True], ids=['object text', 'text dtype of pandas 3'])
+def text_form(request):
+    if int(pd.__version__.split('.')[0]) >= 3:  # always has its text dtype
+        yield
+        return
+    with pd.option_context('future.infer_string', request.param):
+        yield
+
+
+@pytest.mark.parametrize('dataset, kept, expected', [
+    ('uniform-noise', [0.1, 0.35], ['0.1', '0.35']),
+    ('low-pass', [1, 3], ['1', '3']),
+    ('contrast', ['c50', 'c05'], ['c50', 'c05']),
+    ('edge', [np.nan, np.nan], ['nan', 'nan']),  # a data set without conditions
+])
+def test_loaded_conditions_are_text(monkeypatch, text_form, dataset, kept, expected):
+    conditions = kept + geirhos_benchmark.EXCLUDE_CONDITIONS.get(dataset, [])
+    images = [f'image{i}' for i in range(len(conditions))]
+    assembly = BehavioralAssembly(images, coords={
+        'image_id': ('presentation', images), 'truth': ('presentation', images),
+        'condition': ('presentation', conditions)}, dims=['presentation'])
+    dtype = object if isinstance(kept[0], str) else None  # as core loads the column
+    assembly.attrs['stimulus_set'] = StimulusSet({
+        'image_id': images, 'condition': pd.Series(conditions, dtype=dtype)})
+    monkeypatch.setattr(geirhos_benchmark, 'load_dataset', lambda identifier: assembly)
+    loaded = geirhos_benchmark.load_assembly(dataset)
+    column = loaded.stimulus_set['condition']
+    assert column.dtype == object and column.tolist() == expected
+    assert loaded['condition'].values.tolist() == expected
 
 
 class TestBehavioral:

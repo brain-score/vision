@@ -94,7 +94,7 @@ class _Malania2007Base(BenchmarkBase):
         self._fitting_stimuli = brainscore_vision.load_stimulus_set(f'Malania2007.{self.condition}'.rstrip('-threshold_elevation') + '_fit')
 
         self._metric = load_metric('threshold_elevation',
-                                   independent_variable='image_label',
+                                   independent_variable='vernier_offset_arcsec',
                                    baseline_condition=self.baseline_condition,
                                    test_condition=self.condition,
                                    threshold_accuracy=0.75)
@@ -151,7 +151,7 @@ class _Malania2007VernierAcuity(BenchmarkBase):
                                  for condition in self.conditions}
 
         self._metric = load_metric('threshold',
-                                   independent_variable='image_label',
+                                   independent_variable='vernier_offset_arcsec',
                                    threshold_accuracy=0.75)
 
         self._visual_degrees = 2.986667
@@ -182,7 +182,7 @@ class _Malania2007VernierAcuity(BenchmarkBase):
             model_response = candidate.look_at(stimulus_set, number_of_trials=self._number_of_trials,
                                                require_variance=True)
 
-            raw_score = self._metric(model_response, self._assemblies[condition])
+            raw_score = self._metric(model_response, self._assemblies[condition]['baseline_assembly'])
             # Adjust score to ceiling
             ceiling = self.ceiling
             score = raw_score / ceiling

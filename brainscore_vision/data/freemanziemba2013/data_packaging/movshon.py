@@ -158,7 +158,7 @@ def fields_from_image_name(image_name):
     # sample image file name: noise-320x320-im13-smp8
     integer_fields = ['family', 'sample']
     mapping = {"noise": "noise", "tex": "texture"}
-    pattern = "^(?P<texture_type>[^-]+)-(?P<resolution>[^-]+)-im(?P<texture_family>[0-9]*)-smp(?P<sample>[0-9]+)\.png$"
+    pattern = r"^(?P<texture_type>[^-]+)-(?P<resolution>[^-]+)-im(?P<texture_family>[0-9]*)-smp(?P<sample>[0-9]+)\.png$"
     match = re.match(pattern, image_name)
     assert match
     fields = match.groupdict()

@@ -98,7 +98,7 @@ class Grating:
         self.stimulus = np.ones(size_px, dtype=np.uint8) * self.gray
 
         self.envelope = np.ones(size_px)
-        if sig is 0:
+        if sig == 0:
             self.update_tex()
         else:
             self.set_gaussian_envelope(sig)

@@ -85,3 +85,11 @@ def test_no_source_imports_a_removed_module():
     root = Path(brainscore_vision.__file__).parent
     removed = re.compile(r'^\s*(?:import|from)\s+(?:imp|distutils|pkg_resources)\b', re.MULTILINE)
     assert not [str(path) for path in root.rglob('*.py') if removed.search(path.read_text(encoding='utf-8'))]
+
+
+def test_no_requirements_name_a_removed_module():
+    # `imp` was a module of Python, so a package of that name is not what a plugin needs
+    root = Path(brainscore_vision.__file__).parent
+    removed = re.compile(r'^\s*imp\b', re.MULTILINE)
+    files = sorted(root.rglob('requirements*.txt'))
+    assert files and not [str(path) for path in files if removed.search(path.read_text(encoding='utf-8'))]

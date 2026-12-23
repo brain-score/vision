@@ -1,7 +1,30 @@
 import numpy as np
+import pandas as pd
 import pytest
 
+from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
 from brainscore_vision import load_stimulus_set, load_dataset
+from brainscore_vision.data.scialom2024 import force_stimulus_set_column_to_str
+
+
+@pytest.mark.parametrize('text_dtype_of_pandas_3', [False, True])
+@pytest.mark.parametrize('values, expected', [
+    ([12, 100], ['12', '100']),
+    ([12.0, np.nan], ['12.0', 'nan']),
+    (['rgb', np.nan], ['rgb', 'nan']),
+])
+def test_columns_become_object_text(values, expected, text_dtype_of_pandas_3):
+    dtype = object if isinstance(values[0], str) else None  # as core loads the column
+    column = pd.Series(values, dtype=dtype)
+    stimulus_set = StimulusSet({'percentage_elements': column, 'condition': column, 'other': [1, 2]})
+    if int(pd.__version__.split('.')[0]) >= 3:  # always has its text dtype
+        converted = force_stimulus_set_column_to_str(stimulus_set)
+    else:
+        with pd.option_context('future.infer_string', text_dtype_of_pandas_3):
+            converted = force_stimulus_set_column_to_str(stimulus_set)
+    for name in ['percentage_elements', 'condition']:
+        assert converted[name].dtype == object and converted[name].tolist() == expected
+    assert converted['other'].tolist() == [1, 2]
 
 
 @pytest.mark.private_access

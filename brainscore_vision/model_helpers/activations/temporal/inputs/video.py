@@ -1,5 +1,4 @@
 import cv2
-from decord import VideoReader
 import numpy as np
 from PIL import Image as PILImage
 from typing import Tuple, Union
@@ -113,6 +112,11 @@ class Video(Stimulus):
         return video
     
     def get_frames(self, indices):
+        try:
+            from decord import VideoReader  # only this method needs it
+        except ImportError as error:
+            raise ImportError("The frames of a video file need the package eva-decord. "
+                              "brainscore_vision installs it on Linux only.") from error
         reader = VideoReader(self._path)
         frames = reader.get_batch(indices).asnumpy()
         del reader

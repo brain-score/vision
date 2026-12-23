@@ -1,4 +1,3 @@
-import h5py
 import logging
 import numpy as np
 import os
@@ -102,6 +101,11 @@ class LayerPCA:
 
 
 def _get_imagenet_val(num_images):
+    try:
+        import h5py  # only this function needs it
+    except ImportError as error:
+        raise ImportError("The principal components of a layer need the package h5py, "
+                          "which reads the ImageNet validation images.") from error
     _logger = logging.getLogger(fullname(_get_imagenet_val))
     num_classes = 1000
     num_images_per_class = (num_images - 1) // num_classes

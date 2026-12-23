@@ -2,9 +2,9 @@ import functools
 from brainscore_vision.model_helpers.activations.pytorch import load_preprocess_images
 from brainscore_vision.model_helpers.activations.pytorch import PytorchWrapper
 from brainscore_vision.model_helpers.check_submission import check_models
+from brainscore_vision.model_helpers.utils.source import load_source
 from brainscore_core.supported_data_standards.brainio.s3 import load_weight_file
 import torch
-import imp
 
 model_path = load_weight_file(bucket="brainscore-storage", folder_name="brainscore-vision/models",
                                     relative_path="mobilenet_v2_0.5_192/mobilenet_v2_0.py",
@@ -14,7 +14,7 @@ model_weight_path = load_weight_file(bucket="brainscore-storage", folder_name="b
                                     relative_path="mobilenet_v2_0.5_192/mobilenet_v2_0.5_192_frozen.pth",
                                     version_id="null",
                                     sha1="e5aa083caa4833fccd48af0c578a45064824dd7f")
-MainModel = imp.load_source('MainModel',model_path.as_posix())
+MainModel = load_source('MainModel',model_path.as_posix())
 
 
 # This custom wrapper handles background class removal, and is used in related mobilenets

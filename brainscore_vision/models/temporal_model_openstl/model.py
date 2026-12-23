@@ -1,5 +1,4 @@
 import os
-import imp
 import numpy as np
 from collections import OrderedDict
 
@@ -11,6 +10,7 @@ from openstl.utils import reshape_patch
 
 from brainscore_vision.model_helpers.activations.temporal.model import PytorchWrapper
 from brainscore_vision.model_helpers.activations.temporal.utils import download_weight_file
+from brainscore_vision.model_helpers.utils.source import load_source
 
 
 # We only use models trained on KITTI dataset, because it is the most ecological, 
@@ -75,7 +75,7 @@ class MIMWrapper(LSTMWrapper):
 
 
 def _get_config(name, parent_dir):
-    config = imp.load_source(name, os.path.join(parent_dir, f"{name}.py")).__dict__
+    config = load_source(name, os.path.join(parent_dir, f"{name}.py")).__dict__
     config = {k: v for k, v in config.items() if not k.startswith("__")}
     return config
 

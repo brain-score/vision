@@ -6,8 +6,9 @@ from brainscore_core.supported_data_standards.brainio.s3 import load_assembly_fr
 
 def force_stimulus_set_column_to_str(stimulus_set, columns=('percentage_elements', 'condition')):
     # a function to convert the data type of an entire column to string
+    # object dtype: the text dtype of pandas 3 would keep a missing value as NaN in place of the text 'nan'
     for column in columns:
-        stimulus_set[column] = stimulus_set[column].astype(str)
+        stimulus_set[column] = stimulus_set[column].astype(object).map(str).astype(object)
     return stimulus_set
 
 

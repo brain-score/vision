@@ -292,7 +292,7 @@ def calc_bandwidth(orientation_curve, orientation, filt_type='hanning', thrsh=0.
             bw = np.nan
     except:
         bw = np.nan
-    if mode is 'half':
+    if mode == 'half':
         bw = bw / 2
     return bw, pref_or_fit, or_full[180:360], or_curve_full[180:360]
 

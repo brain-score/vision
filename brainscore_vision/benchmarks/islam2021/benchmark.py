@@ -10,7 +10,7 @@ from brainscore_vision.metrics.dimensionality import Dimensionality
 
 BIBTEX = """@inproceedings{
             islam2021shape,
-            title={Shape or Texture: Understanding Discriminative Features in {\{}CNN{\}}s},
+            title={Shape or Texture: Understanding Discriminative Features in {\\{}CNN{\\}}s},
             author={Md Amirul Islam and Matthew Kowal and Patrick Esser and Sen Jia and Bj{\"o}rn Ommer and Konstantinos G. Derpanis and Neil Bruce},
             booktitle={International Conference on Learning Representations},
             year={2021},

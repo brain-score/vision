@@ -1,5 +1,5 @@
 # encoding: utf8
-"""
+r"""
 PyTorch implementation of the HMAX model of human vision. For more information
 about HMAX, check:
     http://maxlab.neuro.georgetown.edu/hmax.html

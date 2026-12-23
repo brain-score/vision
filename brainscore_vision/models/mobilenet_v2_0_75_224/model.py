@@ -1,10 +1,10 @@
 import functools
 from brainscore_vision.model_helpers.activations.pytorch import load_preprocess_images
 from brainscore_vision.model_helpers.check_submission import check_models
+from brainscore_vision.model_helpers.utils.source import load_source
 from brainscore_core.supported_data_standards.brainio.s3 import load_weight_file
 from brainscore_vision.models.mobilenet_v2_0_5_192.model import MobilenetPytorchWrapper
 import torch
-import imp
 
 model_path = load_weight_file(bucket="brainscore-storage", folder_name="brainscore-vision/models",
                                     relative_path="mobilenet_v2_0.75_224/mobilenet.py",
@@ -14,7 +14,7 @@ model_weight_path = load_weight_file(bucket="brainscore-storage", folder_name="b
                                     relative_path="mobilenet_v2_0.75_224/mobilenet.pth",
                                     version_id="null",
                                     sha1="df37e28722d56b91d2151c2d06b5b4bc1aef2390")
-MainModel = imp.load_source('MainModel', model_path.as_posix())
+MainModel = load_source('MainModel', model_path.as_posix())
 
 def get_model(name):
     """

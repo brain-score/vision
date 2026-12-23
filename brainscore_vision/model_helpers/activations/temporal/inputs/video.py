@@ -143,7 +143,8 @@ class Video(Stimulus):
 
         # padding: repeat the first/last frame
         original_num_frames = int(self._original_duration * self._original_fps/1000 - EPS)  # EPS to avoid last frame OOB error
-        sample_indices = np.clip(sample_indices, 0, original_num_frames-1)
+        # OpenCV can report a frame count of about -2**63 for a still image; one less does not fit in int64
+        sample_indices = np.clip(sample_indices, 0, max(original_num_frames, 0) - 1)
 
         # actual sampling
         frames = self.get_frames(sample_indices)

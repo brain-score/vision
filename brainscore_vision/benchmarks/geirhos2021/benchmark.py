@@ -99,7 +99,7 @@ class _Geirhos2021Accuracy(BenchmarkBase):
         choice_labels = list(sorted(choice_labels))
         candidate.start_task(BrainModel.Task.label, choice_labels)
         labels = candidate.look_at(self._stimulus_set, number_of_trials=10)
-        score = self._metric(labels, target=self._stimulus_set['truth'].values)
+        score = self._metric(labels, target=self._stimulus_set['truth'].to_numpy())
         return score
 
 
@@ -117,7 +117,8 @@ def load_assembly(dataset):
     # convert condition float to string to avoid xarray indexing errors.
     # See https://app.travis-ci.com/github/brain-score/brain-score/builds/256059224
     assembly = cast_coordinate_type(assembly, coordinate='condition', newtype=str)
-    assembly.attrs['stimulus_set']['condition'] = assembly.attrs['stimulus_set']['condition'].astype(str)
+    # `map(str)` instead of `astype(str)`: the latter does not convert NaN on pandas 3, unlike numpy in the line above
+    assembly.attrs['stimulus_set']['condition'] = assembly.attrs['stimulus_set']['condition'].map(str)
     return assembly
 
 

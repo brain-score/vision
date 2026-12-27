@@ -24,9 +24,9 @@ class TestImagenetC:
                 assert fitting_stimuli == 'imagenet'  # shortcut
 
             def look_at(self, stimuli, number_of_trials=1):
-                labels = -np.ones_like(stimuli['stimulus_id'].values)
+                labels = -np.ones_like(stimuli['stimulus_id'].to_numpy())
                 return BehavioralAssembly([labels], coords={
-                    **{column: ('presentation', stimuli[column].values) for column in stimuli.columns},
+                    **{column: ('presentation', stimuli[column].to_numpy()) for column in stimuli.columns},
                     **{'choice': ('choice', ['dummy'])}}, dims=['choice', 'presentation'])
 
         candidate = Static()
@@ -47,9 +47,9 @@ class TestImagenetC_Category:
                 assert fitting_stimuli == 'imagenet'  # shortcut
 
             def look_at(self, stimuli, number_of_trials=1):
-                labels = -np.ones_like(stimuli['stimulus_id'].values)
+                labels = -np.ones_like(stimuli['stimulus_id'].to_numpy())
                 return BehavioralAssembly([labels], coords={
-                    **{column: ('presentation', stimuli[column].values) for column in stimuli.columns},
+                    **{column: ('presentation', stimuli[column].to_numpy()) for column in stimuli.columns},
                     **{'choice': ('choice', ['dummy'])}}, dims=['choice', 'presentation'])
 
         candidate = Static()

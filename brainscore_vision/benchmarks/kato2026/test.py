@@ -133,8 +133,8 @@ class _AlwaysWrongModel:
     def look_at(self, stimuli, number_of_trials=1):
         labels = ['kato2026_others'] * len(stimuli)
         return BehavioralAssembly([labels], coords={
-            'stimulus_id': ('presentation', stimuli['stimulus_id'].values),
-            'truth': ('presentation', stimuli['truth'].values)}, dims=['choice', 'presentation'])
+            'stimulus_id': ('presentation', stimuli['stimulus_id'].to_numpy()),
+            'truth': ('presentation', stimuli['truth'].to_numpy())}, dims=['choice', 'presentation'])
 
 
 @pytest.mark.private_access

@@ -367,8 +367,8 @@ class ProbabilitiesMapping(BrainModel):
 
     class ProbabilitiesClassifier:
         def __init__(self, classifier_c=1e-3):
-            self._classifier = sklearn.linear_model.LogisticRegression(
-                multi_class='multinomial', solver='newton-cg', C=classifier_c)
+            self._classifier_c = classifier_c
+            self._classifier = sklearn.linear_model.LogisticRegression(solver='newton-cg')
             self._label_mapping = None
             self._scaler = None
 
@@ -376,6 +376,13 @@ class ProbabilitiesMapping(BrainModel):
             self._scaler = sklearn.preprocessing.StandardScaler().fit(X)
             X = self._scaler.transform(X)
             Y, self._label_mapping = self.labels_to_indices(Y.values)
+            # We always want the L2-regularized softmax (multinomial) classifier. For two classes, sklearn instead fits
+            # a single weight vector w = w1 - w0. The softmax solution has w1 = -w0 = w / 2 and thus half the penalty
+            # (|w0|^2 + |w1|^2 = |w|^2 / 2), so doubling C (the inverse penalty) yields the same probabilities.
+            c = 2 * self._classifier_c if len(self._label_mapping) == 2 else self._classifier_c
+            # scikit-learn 1.10 deprecates `C` in favor of `alpha` = 1 / C
+            has_alpha = 'alpha' in self._classifier.get_params()
+            self._classifier.set_params(**(dict(alpha=1 / c) if has_alpha else dict(C=c)))
             self._classifier.fit(X, Y)
             return self
 

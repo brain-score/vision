@@ -1,0 +1,7 @@
+from brainscore_vision import benchmark_registry
+from .benchmark import AlTahan2025RotationXErrorConsistency, AlTahan2025RotationYErrorConsistency, \
+    AlTahan2025RotationZErrorConsistency
+
+benchmark_registry['AlTahan2025rotation_x-error_consistency'] = AlTahan2025RotationXErrorConsistency
+benchmark_registry['AlTahan2025rotation_y-error_consistency'] = AlTahan2025RotationYErrorConsistency
+benchmark_registry['AlTahan2025rotation_z-error_consistency'] = AlTahan2025RotationZErrorConsistency

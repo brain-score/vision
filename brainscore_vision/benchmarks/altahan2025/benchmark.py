@@ -21,20 +21,21 @@ VISUAL_DEGREES = 5  # images and masks were presented at 5 degrees of visual ang
 
 class _AlTahan2025ErrorConsistency(BenchmarkBase):
     """
-    Do models misclassify the same images of rotated 3D objects as humans?
+    Do models misclassify the same images of transformed 3D objects as humans?
 
-    16-way object categorization of rendered objects, rotated around a single axis (8 angles, 160 images each).
-    Error consistency is computed for every participant within each angle and then averaged, so that a model
-    cannot score merely by finding the same angles difficult as humans do.
+    16-way object categorization of rendered objects that are either rotated around a single axis (8 angles) or placed
+    on different backgrounds (8 backgrounds), with 160 images each.
+    Error consistency is computed for every participant within each angle or background and then averaged, so that a
+    model cannot score merely by finding the same angles or backgrounds difficult as humans do.
     """
 
-    def __init__(self, axis: str):
+    def __init__(self, experiment: str):
         self._metric = load_metric('error_consistency')
-        self._assembly = LazyLoad(lambda: load_dataset(f'AlTahan2025.rotation_{axis}'))
+        self._assembly = LazyLoad(lambda: load_dataset(f'AlTahan2025.{experiment}'))
         self._visual_degrees = VISUAL_DEGREES
         self._number_of_trials = 1
         super(_AlTahan2025ErrorConsistency, self).__init__(
-            identifier=f'AlTahan2025rotation_{axis}-error_consistency', version=1,
+            identifier=f'AlTahan2025{experiment}-error_consistency', version=1,
             ceiling_func=self._compute_ceiling,
             parent='AlTahan2025',
             bibtex=BIBTEX)
@@ -102,12 +103,16 @@ def pairwise_error_consistency(assembly) -> Score:
 
 
 def AlTahan2025RotationXErrorConsistency():
-    return _AlTahan2025ErrorConsistency('x')
+    return _AlTahan2025ErrorConsistency('rotation_x')
 
 
 def AlTahan2025RotationYErrorConsistency():
-    return _AlTahan2025ErrorConsistency('y')
+    return _AlTahan2025ErrorConsistency('rotation_y')
 
 
 def AlTahan2025RotationZErrorConsistency():
-    return _AlTahan2025ErrorConsistency('z')
+    return _AlTahan2025ErrorConsistency('rotation_z')
+
+
+def AlTahan2025BackgroundChangeErrorConsistency():
+    return _AlTahan2025ErrorConsistency('background_change')

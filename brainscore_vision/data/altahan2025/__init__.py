@@ -62,3 +62,20 @@ data_registry['AlTahan2025.rotation_z'] = lambda: load_assembly_from_s3(
     bucket=BUCKET,
     cls=BehavioralAssembly,
     stimulus_set_loader=lambda: load_stimulus_set('AlTahan2025.rotation_z'))
+
+# change of background
+stimulus_set_registry['AlTahan2025.background_change'] = lambda: load_stimulus_set_from_s3(
+    identifier='AlTahan2025.background_change',
+    bucket=BUCKET,
+    csv_sha1='73c9e763cc80d5ddc39ad73f682cb6104fa987d3',
+    zip_sha1='551fd23cfd6f329bb79309da3e66c5cd2b1a6342',
+    csv_version_id='HFucBV1cerBIT9hQTypvz33QmmLZi.1z',
+    zip_version_id='wBG0RBnYY5.QZdquYYnAc9f4JE967Jb5')
+
+data_registry['AlTahan2025.background_change'] = lambda: load_assembly_from_s3(
+    identifier='AlTahan2025.background_change',
+    version_id='Lynb6Pnjibu8Yjxu7q_YnQfj58dB.rms',
+    sha1='097ddb2079a097ea5861caf0205b14d53dfd3661',
+    bucket=BUCKET,
+    cls=BehavioralAssembly,
+    stimulus_set_loader=lambda: load_stimulus_set('AlTahan2025.background_change'))

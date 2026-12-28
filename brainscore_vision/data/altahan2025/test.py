@@ -3,7 +3,7 @@ import pytest
 
 from brainscore_vision import load_dataset, load_stimulus_set
 
-NUM_SUBJECTS = {'rotation_x': 39, 'rotation_y': 36, 'rotation_z': 37}
+NUM_SUBJECTS = {'rotation_x': 39, 'rotation_y': 36, 'rotation_z': 37, 'background_change': 39}
 DATASETS = list(NUM_SUBJECTS)
 CATEGORIES = {'airplane', 'bear', 'bicycle', 'bird', 'boat', 'bottle', 'car', 'cat', 'chair', 'clock', 'dog',
               'elephant', 'keyboard', 'knife', 'oven', 'truck'}
@@ -16,7 +16,10 @@ class TestStimulusSet:
         stimulus_set = load_stimulus_set(f'AlTahan2025.{dataset}')
         assert len(stimulus_set) == stimulus_set['stimulus_id'].nunique() == 1280
         assert set(stimulus_set['truth']) == CATEGORIES
-        assert set(stimulus_set['angle']) == {0, 45, 90, 135, 180, 225, 270, 315}
+        if dataset == 'background_change':
+            assert set(stimulus_set['background']) == {1, 2, 3, 4, 5, 6, 7, 8}
+        else:
+            assert set(stimulus_set['angle']) == {0, 45, 90, 135, 180, 225, 270, 315}
         assert (stimulus_set.groupby(['truth', 'condition']).size() == 10).all()
 
     def test_images_exist(self, dataset):

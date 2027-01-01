@@ -27,9 +27,9 @@ leaderboard focused:
       LAIONfMRI('IT_full', 'tau'), LAIONfMRIRSA('IT_full'), ...
   - V3 — not in Brain-Score's canonical region set; skipped here
 
-NOTE: Brain-Score's plugin discovery does a literal text-grep for
-`benchmark_registry['<identifier>']` lines, so each variant must be listed
-explicitly here.
+NOTE: Brain-Score's plugin discovery does a literal text-grep for lines that
+assign a quoted identifier in `benchmark_registry`, so each variant must be
+listed explicitly here.
 """
 
 from brainscore_vision import benchmark_registry

@@ -34,7 +34,8 @@ To capture a model's activations, you can use the following steps:
    (drag and drop in browser is likely easiest; you might have to ask an admin to upload.)
    In the upload, make sure to make the file(s) publicly accessible: 
    under Permissions > Predefined ACLs > Grant public-read access
-5. add filename to [`test_setup.sh`](https://github.com/brain-score/brain-score/blob/master/test_setup.sh) 
+5. download the file in your unit test with `s3.download_file_if_not_exists` (see e.g. 
+   [here](https://github.com/brain-score/vision/blob/master/brainscore_vision/benchmarks/baker2022/test.py)) 
 6. write your unit test (see e.g. 
-   [here](https://github.com/brain-score/brain-score/blob/9ba55450a9d1c2b695c393df92aba2102ccdb169/tests/test_benchmarks/test_geirhos2021.py#L73) 
+   [here](https://github.com/brain-score/vision/blob/9ba55450a9d1c2b695c393df92aba2102ccdb169/tests/test_benchmarks/test_geirhos2021.py#L73) 
    for an example)

@@ -17,6 +17,9 @@ models:
         kind: other
         url: https://github.com/dicarlolab/vonenet
         citation: dicarlolab/vonenet repository
+      proposal_5a48ce3e03a7f526_other:
+        kind: other
+        url: https://kartikp.com
     model:
       display_name: VOneAlexNet
       architecture:
@@ -32,6 +35,7 @@ models:
       supervision:
         type: supervised
         description: ImageNet-1k classification with a fixed V1-like VOneBlock front-end
+      visual_degrees: 8.0
     training:
       process: Back-end trained on ImageNet-1k with the fixed VOneBlock front-end
         (published VOneAlexNet weights)
@@ -151,3 +155,7 @@ models:
       status: probable
       sources:
       - dapello2020
+    - path: /model/visual_degrees
+      status: probable
+      sources:
+      - proposal_5a48ce3e03a7f526_other

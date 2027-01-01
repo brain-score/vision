@@ -1,0 +1,27 @@
+name: Approve website submissions
+
+# Gives the required approval to pull requests that the Brain-Score App opens for website submissions.
+# The approval is automatic: it does not mean that a person read the code.
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  approve:
+    # 248765933 is the account number of the App. The number stays the same when the App is renamed.
+    if: >-
+      github.event.pull_request.user.id == 248765933 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'web_submission_')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Approve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr review "$PR_NUMBER" --approve --repo "$GITHUB_REPOSITORY"

@@ -372,10 +372,10 @@ def attach_stimulus_set_meta(assembly : DataAssembly, stimulus_set : Stimulus):
     stimulus_paths = [lstrip_local(path) for path in stimulus_paths]
     assembly_paths = [lstrip_local(path) for path in assembly['stimulus_path'].values]
     assert (np.array(assembly_paths) == np.array(stimulus_paths)).all()  # check that the paths are the same
-    assembly['stimulus_path'] = stimulus_set['stimulus_id'].values
+    assembly['stimulus_path'] = stimulus_set['stimulus_id'].to_numpy()
     assembly = assembly.rename({'stimulus_path': 'stimulus_id'})
     for column in stimulus_set.columns:
-        assembly[column] = 'stimulus_id', stimulus_set[column].values
+        assembly[column] = 'stimulus_id', stimulus_set[column].to_numpy()
     assembly = assembly.stack(presentation=('stimulus_id',))
     return assembly
 

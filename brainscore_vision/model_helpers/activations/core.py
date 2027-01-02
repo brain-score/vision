@@ -717,7 +717,7 @@ def attach_stimulus_set_meta(assembly, stimulus_set, number_of_trials: int, requ
         replication_factor = 1
     repeated_stimulus_paths = np.repeat(stimulus_paths, replication_factor)
     assert (np.array(assembly_paths) == np.array(repeated_stimulus_paths)).all()
-    repeated_stimulus_ids = np.repeat(stimulus_set['stimulus_id'].values, replication_factor)
+    repeated_stimulus_ids = np.repeat(stimulus_set['stimulus_id'].to_numpy(), replication_factor)
 
     assembly = assembly.reset_index('presentation')
     assembly['stimulus_path'] = ('presentation', repeated_stimulus_ids)
@@ -725,7 +725,8 @@ def attach_stimulus_set_meta(assembly, stimulus_set, number_of_trials: int, requ
 
     all_columns = []
     for column in stimulus_set.columns:
-        repeated_values = np.repeat(stimulus_set[column].values, replication_factor)
+        # `to_numpy` instead of `values`: pandas 3 returns string columns as extension arrays, which xarray cannot concat
+        repeated_values = np.repeat(stimulus_set[column].to_numpy(), replication_factor)
         assembly = assembly.assign_coords({column: ('presentation', repeated_values)})  # assign multiple coords at once
         all_columns.append(column)
 

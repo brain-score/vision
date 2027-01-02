@@ -47,6 +47,6 @@ class Objectnet(BenchmarkBase):
         predictions = candidate.look_at(stimulus_set, number_of_trials=NUMBER_OF_TRIALS)
         score = self._similarity_metric(
             predictions.sortby('filename'),
-            self._stimulus_set.sort_values('filename')['synset'].values
+            self._stimulus_set.sort_values('filename')['synset'].to_numpy()
         )
         return score

@@ -22,9 +22,9 @@ class TestImagenet2012:
                 sorted_x = source_image_ids[np.argsort(source_image_ids)]
                 sorted_index = np.searchsorted(sorted_x, stimuli_image_ids)
                 aligned_source = source.loc[sorted_index]
-                labels = aligned_source['synset'].values
+                labels = aligned_source['synset'].to_numpy()
                 return BehavioralAssembly([labels], coords={
-                    **{column: ('presentation', aligned_source[column].values) for column in aligned_source.columns},
+                    **{column: ('presentation', aligned_source[column].to_numpy()) for column in aligned_source.columns},
                     **{'choice': ('choice', ['dummy'])}}, dims=['choice', 'presentation'])
 
         candidate = GroundTruth()

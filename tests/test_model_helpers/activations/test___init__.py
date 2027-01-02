@@ -1,13 +1,15 @@
 import functools
 import numpy as np
 import os
+import pandas as pd
 import pytest
 import xarray as xr
 from pathlib import Path
 
+from brainscore_core.supported_data_standards.brainio.assemblies import NeuroidAssembly
 from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
 from brainscore_vision.model_helpers.activations import PytorchWrapper
-from brainscore_vision.model_helpers.activations.core import flatten
+from brainscore_vision.model_helpers.activations.core import attach_stimulus_set_meta, flatten
 from brainscore_vision.model_helpers.activations.pca import LayerPCA
 
 
@@ -429,6 +431,23 @@ def test_merge_large_layers():
     assert len(activations['neuroid']) == 394272
     assert len(set(activations['neuroid_id'].values)) == len(activations['neuroid'])
     assert set(activations['layer'].values) == {'conv', 'relu'}
+
+
+def test_attach_stimulus_set_meta_arrow_strings():
+    """ pandas 3 stores strings in pyarrow (if installed); xarray can only concat assemblies with numpy coordinates """
+    pytest.importorskip('pyarrow', exc_type=ImportError)  # pyarrow may be installed, but not support this numpy
+    stimulus_ids = pd.array(['a', 'b', 'c'], dtype='string[pyarrow]')
+    stimulus_set = StimulusSet({'stimulus_id': stimulus_ids, 'image_label': stimulus_ids[[2, 1, 0]]})
+    stimulus_set.stimulus_paths = {stimulus_id: f'{stimulus_id}.png' for stimulus_id in stimulus_ids}
+    assembly = NeuroidAssembly(np.arange(6).reshape(3, 2), coords={
+        'stimulus_path': ('presentation', ['a.png', 'b.png', 'c.png']),
+        'microsaccade_shift_x_pixels': ('presentation', np.zeros(3)),
+        'neuroid_id': ('neuroid', [0, 1]),
+        'layer': ('neuroid', ['layer', 'layer'])}, dims=['presentation', 'neuroid'])
+    assembly = attach_stimulus_set_meta(assembly, stimulus_set, number_of_trials=1)
+    np.testing.assert_array_equal(assembly.sel(image_label='a').values.squeeze(), [4, 5])
+    np.testing.assert_array_equal(assembly.sortby('image_label')['stimulus_id'].values, ['c', 'b', 'a'])
+    assert xr.concat([assembly, assembly], dim='presentation').shape == (6, 2)
 
 
 class TestFlatten:

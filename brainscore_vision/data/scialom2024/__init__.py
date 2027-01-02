@@ -7,7 +7,7 @@ from brainscore_core.supported_data_standards.brainio.s3 import load_assembly_fr
 def force_stimulus_set_column_to_str(stimulus_set, columns=('percentage_elements', 'condition')):
     # a function to convert the data type of an entire column to string
     for column in columns:
-        stimulus_set[column] = stimulus_set[column].astype(str)
+        stimulus_set[column] = stimulus_set[column].map(str)  # unlike `astype(str)`, also converts NaN on pandas 3
     return stimulus_set
 
 

@@ -50,7 +50,7 @@ class PrecomputedTests:
         expected_stimulus_paths = list(map(lambda f: Path(f).name, expected_stimulus_paths))
         assert set(precomputed_paths) == set(expected_stimulus_paths)
         for column in stimulus_set.columns:
-            precomputed_features[column] = 'presentation', stimulus_set[column].values
+            precomputed_features[column] = 'presentation', stimulus_set[column].to_numpy()
         precomputed_features = PrecomputedFeatures(precomputed_features,
                                                    visual_degrees=10,  # doesn't matter, features are already computed
                                                    )
@@ -83,7 +83,7 @@ class PrecomputedTests:
             expected_stimulus_paths = list(map(lambda f: Path(f).name, expected_stimulus_paths))
             assert set(precomputed_paths) == set(expected_stimulus_paths)
             for column in stimulus_set.columns:
-                precomputed_features[current_stimulus][column] = 'presentation', stimulus_set[column].values
+                precomputed_features[current_stimulus][column] = 'presentation', stimulus_set[column].to_numpy()
 
         precomputed_features = PrecomputedFeatures(precomputed_features, visual_degrees=8)
         # score

@@ -118,7 +118,7 @@ def assembly_time_align(
     ret_data = np.stack(ret_data, -1)  # can be memory-intensive
 
     # create assembly
-    coords = {k: v for k, v in source.coords.items() if k != "time_bin"}
+    coords = {k: v for k, v in source.coords.items() if "time_bin" not in v.dims}
     ret = type(source)(
         ret_data,
         dims=source.dims,

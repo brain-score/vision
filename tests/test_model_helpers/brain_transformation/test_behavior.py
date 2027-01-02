@@ -3,14 +3,16 @@ import os
 
 import numpy as np
 import pytest
+import scipy.optimize
+import scipy.special
 from pytest import approx
 
 import brainscore_vision
-from brainscore_core.supported_data_standards.brainio.assemblies import BehavioralAssembly
+from brainscore_core.supported_data_standards.brainio.assemblies import BehavioralAssembly, NeuroidAssembly
 from brainscore_core.supported_data_standards.brainio.stimuli import StimulusSet
 from brainscore_vision.benchmark_helpers.screen import place_on_screen
 from brainscore_vision.model_helpers.activations import PytorchWrapper
-from brainscore_vision.model_helpers.brain_transformation import ModelCommitment
+from brainscore_vision.model_helpers.brain_transformation import ModelCommitment, ProbabilitiesMapping
 from brainscore_vision.model_interface import BrainModel
 
 
@@ -134,6 +136,52 @@ class TestProbabilitiesMapping:
                                              probabilities.sel(stimulus_id='rgb2', choice='label2').values)
         assert probabilities.sel(stimulus_id='rgb1', choice='label1') + \
                probabilities.sel(stimulus_id='rgb1', choice='label2') == approx(1)
+
+    def test_classifier_is_multinomial(self):
+        """
+        The readout is an L2-regularized softmax classifier for any number of classes, including two. Compare against
+        directly minimizing that objective, so that the test does not depend on the scikit-learn version.
+        Re-using the classifier makes sure that no settings carry over from one fit to the next.
+        """
+        classifier_c = 1e-3
+        classifier = ProbabilitiesMapping.ProbabilitiesClassifier(classifier_c=classifier_c)
+        for num_classes in [2, 3, 2]:
+            features, labels = self._mock_features(num_classes=num_classes)
+            probabilities = classifier.fit(features, labels).predict_proba(features)
+            expected = self._softmax_regression(features.values, labels.values, classifier_c=classifier_c)
+            np.testing.assert_array_equal(probabilities['choice'].values, np.unique(labels.values))
+            np.testing.assert_allclose(probabilities.values, expected, atol=1e-3)
+
+    def _mock_features(self, num_classes, num_stimuli=120, num_neuroids=30):
+        random_state = np.random.RandomState(0)
+        class_indices = np.minimum(np.arange(num_stimuli) % (num_classes + 1), num_classes - 1)  # unbalanced classes
+        class_means = random_state.normal(size=(num_classes, num_neuroids))
+        features = class_means[class_indices] + random_state.normal(size=(num_stimuli, num_neuroids))
+        features = NeuroidAssembly(features, coords={
+            'stimulus_id': ('presentation', np.arange(num_stimuli)),
+            'image_label': ('presentation', [f'label{index}' for index in class_indices]),
+            'neuroid_id': ('neuroid', np.arange(num_neuroids)),
+            'layer': ('neuroid', ['layer'] * num_neuroids)}, dims=['presentation', 'neuroid'])
+        return features, features['image_label']
+
+    def _softmax_regression(self, X, labels, classifier_c):
+        X = (X - X.mean(axis=0)) / X.std(axis=0)
+        targets = (labels[:, np.newaxis] == np.unique(labels)[np.newaxis, :]).astype(float)
+        weights_shape = (X.shape[1] + 1, targets.shape[1])  # last row is the (unregularized) intercept
+        X = np.concatenate([X, np.ones((len(X), 1))], axis=1)
+
+        def loss_and_gradient(weights):
+            weights = weights.reshape(weights_shape)
+            penalized = weights.copy()
+            penalized[-1] = 0
+            log_probabilities = scipy.special.log_softmax(X @ weights, axis=1)
+            loss = -classifier_c * (targets * log_probabilities).sum() + .5 * (penalized ** 2).sum()
+            gradient = classifier_c * X.T @ (np.exp(log_probabilities) - targets) + penalized
+            return loss, gradient.ravel()
+
+        result = scipy.optimize.minimize(loss_and_gradient, np.zeros(weights_shape).ravel(), jac=True,
+                                         method='L-BFGS-B', options=dict(ftol=1e-15, gtol=1e-10, maxiter=10000))
+        return scipy.special.softmax(X @ result.x.reshape(weights_shape), axis=1)
 
 
 class TestOddOneOut:
